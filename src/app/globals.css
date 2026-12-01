@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterDisplay-500.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Local";
+  src: url("/fonts/Inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Local";
+  src: url("/fonts/Inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0e0e0e;
+  --paper: #ffffff;
+  --accent: #ff4d17;
+  --muted: #6e6e6a;
+  --hairline: rgba(14, 14, 14, 0.14);
+  --pill-bg: #ebebe8;
+  --media-bg: #dadad6;
+}
+
+html {
+  background-color: #ffffff;
+  color: #0e0e0e;
+  font-family: "Inter Display", "Inter Local", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #0e0e0e;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: "Inter Display", "Inter Local", "Inter", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exact template hover link transition */
+.link-accent {
+  color: #0e0e0e;
+  transition: color 0.2s cubic-bezier(0.44, 0, 0.56, 1);
+}
+.link-accent:hover {
+  color: #ff4d17;
+}
