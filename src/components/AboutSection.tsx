@@ -96,7 +96,7 @@ export default function AboutSection() {
             </div>
             <div className="flex items-center justify-between gap-4">
               <span className="font-medium text-[#0E0E0E]">
-                MCA (Jharkhand) · BCA (Marwari College, Ranchi)
+                MCA &amp; BCA — Marwari College, Ranchi
               </span>
               <span className="text-[#6E6E6A] shrink-0 tabular-nums">
                 2018 – 2024

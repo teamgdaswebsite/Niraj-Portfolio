@@ -64,6 +64,7 @@ body {
   color: #0e0e0e;
   transition: color 0.2s cubic-bezier(0.44, 0, 0.56, 1);
 }
+
 .link-accent:hover {
   color: #ff4d17;
 }
