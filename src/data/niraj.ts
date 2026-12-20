@@ -10,8 +10,11 @@ export interface ProjectCaseStudy {
   title: string;
   titleLines: [string, string];
   category: string;
+  badge: string;
   year: string;
-  behanceUrl: string;
+  featured?: boolean;
+  behanceUrl?: string;
+  interactiveUrl?: string;
   publishedDate: string;
   tools: string[];
   coverImage: string;
@@ -49,50 +52,323 @@ export interface ProjectCaseStudy {
   };
 }
 
+export interface LiveToolItem {
+  id: string;
+  name: string;
+  status: string;
+  category: "Systems" | "Research" | "Web";
+  tag: string;
+  summary: string;
+  href: string;
+  metrics: string;
+}
+
+export interface WritingPost {
+  title: string;
+  subtitle: string;
+  date: string;
+  tag: string;
+  href: string;
+}
+
+export interface CredentialItem {
+  key: string;
+  label: string;
+  issuer: string;
+  year: string;
+  detail: string;
+  verifyUrl: string;
+}
+
 export const NIRAJ = {
-  name: "NIRAJ KUMAR",
-  firstName: "NIRAJ",
-  city: "Bangalore",
+  brand: "Niraj",
+  name: "Niraj Kumar",
+  city: "Bengaluru, India",
   latitude: 12.9716,
   longitude: 77.5946,
   timeZone: "Asia/Kolkata",
-  eyebrow: "Portfolio ’26 — Pixels with purpose.",
-  heroBio:
-    "HI, I’M NIRAJ. I TURN TANGLED IDEAS INTO CLEAR, FRIENDLY PRODUCTS. LESS NOISE, MORE POINT. BIG ON SYSTEMS, SMALL ON EGO. LET’S MAKE YOUR NEXT SCREEN WORTH TAPPING.",
-  heroCaption: "(01) UI/UX — Product — Systems",
-  aboutBio:
-    "I’M NIRAJ KUMAR, A UI/UX PRODUCT DESIGNER IN BENGALURU WITH AN MCA & BCA BACKGROUND AND A SOFT SPOT FOR CLEAN TYPE, SCALABLE DESIGN SYSTEMS, AND CLEARER FLOWS. FROM HEALTHCARE PLATFORMS TO SOCIAL-IMPACT AND TRAVEL APPS, I DESIGN INTERFACES PEOPLE ACTUALLY ENJOY USING. COFFEE HELPS.",
-  skills: [
-    "Product design",
-    "UX research",
-    "Design systems",
-    "Wireframing & IA",
-    "Figma & Miro",
-    "Prototyping",
+  avatar: "/images/niraj-avatar.jpg",
+  roles: [
+    "Senior UI/UX Designer",
+    "Product Designer",
+    "Design Systems Architect",
   ],
-  stats: [
-    { value: "3.5+", label: "Years designing" },
-    { value: "100+", label: "System components" },
-    { value: "100+", label: "Hours of UX research" },
-  ],
+  eyebrow: "Design, craft, ship.",
   email: "withraaj@gmail.com",
   phone: "+91-9113326023",
-  location: "Bengaluru, Karnataka, India",
   linkedin: "https://www.linkedin.com/in/niiraj",
   behance: "https://www.behance.net/nirajkumar430",
+  twitter: "https://x.com/Im_Niiraz",
+  github: "https://github.com",
   resumeUrl: "/Niraj_Kumar_Resume.pdf",
-  footerQuip: "I REPLY FASTER THAN YOU CAN SAY ‘QUICK REVISION’. USUALLY.",
-  copyright: "© 2026 NIRAJ KUMAR — UI/UX DESIGN",
+  copyright: "© 2026 · +91-9113326023 · Available (15d notice)",
 } as const;
+
+export const CREDENTIALS: Record<string, CredentialItem> = {
+  accessibility: {
+    key: "accessibility",
+    label: "WCAG 2.1 AA Accessibility",
+    issuer: "Coursera · Accessibility & Inclusive Design",
+    year: "2024",
+    detail: "Certified in color-contrast systems, keyboard-first flows, screen-reader semantics, and inclusive clinical interfaces.",
+    verifyUrl: "https://www.linkedin.com/in/niiraj",
+  },
+  research: {
+    key: "research",
+    label: "UX Research & Testing",
+    issuer: "30+ User Interviews · 100+ Research Hours",
+    year: "2023–2025",
+    detail: "Structured qualitative interviews, 9-competitor heuristic matrices, and multi-round usability task validation.",
+    verifyUrl: "https://www.behance.net/nirajkumar430",
+  },
+  systems: {
+    key: "systems",
+    label: "100+ Figma Design System",
+    issuer: "ICEM Infonet Pvt. Ltd. · Auto-Layout & Variables",
+    year: "2023–2025",
+    detail: "Semantic token architecture, component variants, and 7-state edge-case coverage cutting dev handoff time ~35%.",
+    verifyUrl: "https://www.behance.net/nirajkumar430",
+  },
+  mca: {
+    key: "mca",
+    label: "MCA & BCA Technical Fluency",
+    issuer: "Marwari College, Ranchi",
+    year: "2018–2024",
+    detail: "Master & Bachelor of Computer Applications — bridging Flexbox/CSS layout math, API limits, and engineering handoffs.",
+    verifyUrl: "https://www.linkedin.com/in/niiraj",
+  },
+};
+
+export const LIVE_TOOLS: LiveToolItem[] = [
+  {
+    id: "di-system",
+    name: "DI Health Design System",
+    status: "LIVE",
+    category: "Systems",
+    tag: "FIGMA SYSTEM",
+    summary: "100+ Auto-Layout & semantic variable components built on Nunito Sans for clinical tablets and web dashboards, cutting dev QA rework by ~30%.",
+    href: "/work/di-health-hospital-system",
+    metrics: "100+ Components · -35% Handoff",
+  },
+  {
+    id: "ai-command",
+    name: "AI Job Command Center",
+    status: "LIVE",
+    category: "Web",
+    tag: "FASTAPI + GEMINI",
+    summary: "Full-stack local job hunt engine syncing Greenhouse, Lever & Ashby feeds, tailoring 1-page ATS PDFs, and scheduling LinkedIn & X content.",
+    href: "https://www.linkedin.com/in/niiraj",
+    metrics: "Python · FastAPI · Playwright",
+  },
+  {
+    id: "hourly-matrix",
+    name: "9-App Hospitality UX Audit",
+    status: "LIVE",
+    category: "Research",
+    tag: "UX BENCHMARK",
+    summary: "Competitive teardown across Brevistay, Bag2Bag, MiStay & Oyo Hourly that simplified checkout into a 3-step flow with inline slot chips.",
+    href: "/work/hourly-rooms",
+    metrics: "48% → 93% Task Success",
+  },
+  {
+    id: "wcag-kit",
+    name: "7-State Handoff Checklist",
+    status: "LIVE",
+    category: "Systems",
+    tag: "DESIGN OPS",
+    summary: "Production Figma handoff protocol covering Ideal, Empty, Loading, Error, Offline, Partial & Long-Text Overflow states before dev sprint review.",
+    href: "/work/jivdani-hospital",
+    metrics: "WCAG 2.1 AA · Zero Gaps",
+  },
+  {
+    id: "umeed-flows",
+    name: "Dual-Emotion IA Framework",
+    status: "LIVE",
+    category: "Research",
+    tag: "MOBILE IA",
+    summary: "Research-backed splash fork separating high-urgency SOS ambulance tracking from calm transparent charity giving across 50+ mobile wireframes.",
+    href: "/work/umeed-foundation",
+    metrics: "100+ Hrs Research · 54% → 94%",
+  },
+  {
+    id: "swiss-portfolio",
+    name: "Blueprint Portfolio System",
+    status: "LIVE",
+    category: "Web",
+    tag: "NEXT.JS 15",
+    summary: "Interactive design canvas, live dithering lab, command palette (⌘K), and real-time IST telemetry built in React 19 + Tailwind CSS.",
+    href: "#banner",
+    metrics: "Next.js · Canvas · Web Audio",
+  },
+];
+
+export const WRITING_POSTS: WritingPost[] = [
+  {
+    title: "Engineering Limits Changed My Design: Building a Tablet Rx Drawer",
+    subtitle: "Why clinic Wi-Fi latency & multi-role sync across 4 hospital teams forced a pivot from nested screens to a two-pane Dose 1/Dose 2 workspace.",
+    date: "Dec 2026",
+    tag: "LINKEDIN POST",
+    href: "https://www.linkedin.com/feed/update/urn:li:share:7533886344725708800/",
+  },
+  {
+    title: "Cutting Hospital OPD Wait Times by Fixing Information Architecture",
+    subtitle: "How 7 structured hospital interviews surfaced paper-token bottlenecks and turned into a color-coded live OPD Token Board.",
+    date: "Dec 2026",
+    tag: "CASE NOTES",
+    href: "https://www.linkedin.com/in/niiraj/recent-activity/all/",
+  },
+];
+
+export const QUOTES = [
+  {
+    text: "Good design is as little design as possible. Less, but better — because it concentrates on the essential aspects.",
+    author: "Dieter Rams",
+  },
+  {
+    text: "Design is not just what it looks like and feels like. Design is how it works.",
+    author: "Steve Jobs",
+  },
+  {
+    text: "Good design is actually a lot harder to notice than poor design, in part because good designs fit our needs so well that the design is invisible.",
+    author: "Don Norman",
+  },
+  {
+    text: "Styles come and go. Good design is a language, not a style.",
+    author: "Massimo Vignelli",
+  },
+  {
+    text: "Most B2B dashboards don’t have a visual problem — they have an Information Architecture and edge-state problem.",
+    author: "Niraj Kumar",
+  },
+];
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
-    slug: "di-health-hospital-system",
+    slug: "caregiver-os",
     index: "01",
+    title: "Caregiver — Remote Family Care OS",
+    titleLines: ["Caregiver", "Care OS"],
+    category: "AI HEALTH OS",
+    badge: "FEATURED",
+    year: "2026",
+    featured: true,
+    interactiveUrl: "/case-studies/Caregiver_UX_Case_Study.html",
+    publishedDate: "Dec 2026",
+    tools: ["Flutter", "Supabase", "Gemini Vision", "Groq AI", "Figma"],
+    coverImage: "/case-studies/caregiver-screen-1.jpeg",
+    coverPosition: "object-top",
+    heroImage: "/case-studies/caregiver-screen-1.jpeg",
+    heroBg: "#F4F7FC",
+    summary:
+      "Unifying handwritten prescriptions, Diet AI, CareChat voice briefings, conditional Period intelligence, exact-time OS alarms, medical expenses, and doctor-ready PDF exports into one calm dashboard for Indian families.",
+    client: "Caregiver OS (End-to-End Product)",
+    role: "Product Designer & Full-Stack Builder",
+    duration: "End-to-End · 63 Dart Files",
+    goal: "Replace fragmented WhatsApp reminders, paper prescription slips, and scattered health apps with one person-centric family care OS—built for both elderly parents and remote caregivers managing schedules across cities.",
+    wireframe:
+      "Structured 13 integrated care modules around a single Person-First architecture: 5-second Home Dashboard with Pending Today checklist, floating CareSphere AI Orb, Caregiver vs. Patient roles, and dual-verification safety gates.",
+    wireframeBlocks: [
+      {
+        label: "01 / 5-Second Home",
+        note: "Pending Today checklist, 1-tap Taken/Done & CareSphere AI Orb",
+      },
+      {
+        label: "02 / CareChat + Voice",
+        note: "Hinglish/English conversational AI, twice-daily briefings & CRUD actions",
+      },
+      {
+        label: "03 / 13 Care Modules",
+        note: "AI Rx & Diet scanner, OS alarms, Period intelligence, Vault & PDF export",
+      },
+    ],
+    wireframeImages: [
+      {
+        src: "/case-studies/caregiver-screen-1.jpeg",
+        alt: "Caregiver OS 5-Second Home Dashboard",
+        caption: "5-Second Home Dashboard — Monitoring Mom, Pending Today checklist & CareSphere Orb",
+      },
+      {
+        src: "/case-studies/caregiver-screen-2.jpeg",
+        alt: "CareChat AI Morning Care Plan & Hinglish Commands",
+        caption: "CareChat AI — Proactive Morning Care Plan, low-stock alerts & natural Hinglish commands",
+      },
+    ],
+    processIntro:
+      "Synthesized competitive & heuristic benchmarks across family health apps, mapped person-centric vs. siloed workflows, and engineered 63 Dart files on Flutter + Supabase with Gemini Vision & Groq AI.",
+    processSteps: [
+      {
+        number: "01",
+        title: "Research",
+        detail:
+          "Benchmarked fragmented medication, period, and expense trackers used by Indian families.",
+      },
+      {
+        number: "02",
+        title: "Person-First IA",
+        detail:
+          "Unified 13 modules around each family member with Caregiver & Patient permission roles.",
+      },
+      {
+        number: "03",
+        title: "AI & Safety Gate",
+        detail:
+          "Designed Gemini Vision Rx/Diet scanning with mandatory human confirmation before alarm creation.",
+      },
+      {
+        number: "04",
+        title: "Ship & Verify",
+        detail:
+          "Built 63 Dart files, exact-time OS alarms, PDF exports, and passed 19/19 automated QA tests.",
+      },
+    ],
+    processImages: [
+      {
+        src: "/case-studies/caregiver-screen-3.jpeg",
+        alt: "Caregiver OS Female Health & Cycle Intelligence",
+        caption: "Conditional Female Health & Cycle Intelligence — T-7..T+7 window & symptom trends",
+      },
+    ],
+    prototype:
+      "Interactive full-stack Flutter + Supabase product featuring CareChat AI voice briefings, Gemini Vision prescription & diet scanning, conditional Female Cycle intelligence, exact-time Android/iOS alarms, and doctor-ready PDF exports.",
+    prototypeImages: [
+      {
+        src: "/case-studies/caregiver-screen-2.jpeg",
+        alt: "CareChat Conversational AI Prototype",
+        caption: "CareChat AI with voice briefings, quick-action chips & real-time schedule updates",
+      },
+      {
+        src: "/case-studies/caregiver-screen-3.jpeg",
+        alt: "Period & Cycle Intelligence Dashboard",
+        caption: "Period & Cycle Dashboard with 28d trend analysis & one-tap symptom logging",
+      },
+    ],
+    result:
+      "Delivered a complete 13-module remote family care OS in 63 Dart files—passing 19/19 automated QA checks and unifying AI Rx parsing, conversational care plans, and OS-level alarms in one calm experience.",
+    kpis: [
+      { percent: 100, value: "13", label: "Unified care modules" },
+      { percent: 100, value: "19/19", label: "QA tests passing" },
+      { percent: 95, value: "63", label: "Production Dart files" },
+    ],
+    trend: {
+      title: "Caregiver task & QA readiness",
+      subtitle: "Module completion across 13 care workflows (%)",
+      data: [22, 41, 60, 78, 91, 100],
+      labels: ["M1", "M3", "M5", "M8", "M11", "M13"],
+      baseline: 22,
+      beforeValue: "22%",
+      afterValue: "100%",
+      unit: "%",
+    },
+  },
+  {
+    slug: "di-health-hospital-system",
+    index: "02",
     title: "DI Health HMS",
     titleLines: ["DI Health", "Hospital OS"],
-    category: "Tablet & Web App",
+    category: "HEALTHCARE OS",
+    badge: "CASE STUDY",
     year: "2025",
+    featured: false,
     behanceUrl:
       "https://www.behance.net/gallery/234416003/Hospital-Patient-Management-System-Tablet-Web-App",
     publishedDate: "Sep 2025",
@@ -218,132 +494,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
   },
   {
-    slug: "umeed-foundation",
-    index: "02",
-    title: "Umeed Foundation",
-    titleLines: ["Umeed", "Foundation"],
-    category: "Donation & SOS App",
-    year: "2025",
-    behanceUrl:
-      "https://www.behance.net/gallery/231629263/Donation-Ambulance-App-UIUX-case-Study",
-    publishedDate: "Aug 2025",
-    tools: ["Figma", "Miro", "ChatGPT", "Notion"],
-    coverImage: "/behance/umeed-foundation/hero.webp",
-    coverPosition: "object-top",
-    heroImage: "/behance/umeed-foundation/hero.webp",
-    heroBg: "#F4F4F0",
-    summary:
-      "A dual-purpose mobile app blending real-time emergency ambulance booking with transparent fundraising campaigns for children in need.",
-    client: "Ummeed Welfare Foundation",
-    role: "Solo Freelance UI/UX Designer",
-    duration: "3 weeks",
-    goal: "Design a single mobile experience that handles two contrasting emotional states without friction: urgent emergency ambulance dispatch with live map tracking, and deeply trustworthy, inspiring donations for underprivileged children.",
-    wireframe:
-      "Split the information architecture cleanly right from the splash screen into two dedicated journeys—a green Funding Flow (Medical / Financial / Education) and a bold red SOS Ambulance Flow—backed by 50+ mobile wireframes.",
-    wireframeBlocks: [
-      {
-        label: "01 / Dual-CTA Splash",
-        note: "Instant fork between green Donate CTA & high-urgency red SOS Ambulance",
-      },
-      {
-        label: "02 / Live Map Dispatch",
-        note: "OTP + pickup/drop search, arriving/dropping ETA & one-tap Call Driver",
-      },
-      {
-        label: "03 / Transparent Giving",
-        note: "Live funding goals, countdown bars, quick amount sheet & ‘Our Heroes’ tree",
-      },
-    ],
-    wireframeImages: [
-      {
-        src: "/behance/umeed-foundation/flows.webp",
-        alt: "Umeed Research Numbers & Dual User Flows",
-        caption: "Research metrics (100+ hrs, 10+ interviews, 50+ wireframes) & dual user flows",
-      },
-      {
-        src: "/behance/umeed-foundation/wireframe.webp",
-        alt: "Umeed Foundation Mobile Wireframes",
-        caption: "Low-fidelity mobile wireframes spanning splash, home feed & donation modal",
-      },
-    ],
-    processIntro:
-      "Completed 100+ hours of research, 10+ user interviews, and 50+ wireframes over a focused 3-week freelance sprint—distilling 8 high-trust features including color psychology, Funder Tree recognition, campaign progress timers, and live driver ETA.",
-    processSteps: [
-      {
-        number: "01",
-        title: "Define",
-        detail:
-          "Framed the dual urgency-and-empathy challenge for SOS ambulance and charity giving.",
-      },
-      {
-        number: "02",
-        title: "Research",
-        detail:
-          "Ran 10+ interviews and 100+ hours of UX research to uncover donor trust triggers.",
-      },
-      {
-        number: "03",
-        title: "Wireframe",
-        detail:
-          "Mapped 50+ wireframes separating zero-friction SOS dispatch from campaign browsing.",
-      },
-      {
-        number: "04",
-        title: "Test",
-        detail:
-          "Validated dark-theme readability, neon green CTAs, and live map ambulance flows.",
-      },
-    ],
-    processImages: [
-      {
-        src: "/behance/umeed-foundation/overview.webp",
-        alt: "Umeed Foundation 3-Phone Showcase",
-        caption: "High-contrast monochrome photography paired with hope-driven green CTAs",
-      },
-    ],
-    prototype:
-      "High-fidelity iOS prototype pairing emotional black-and-white photography and dark surfaces (#0D0D0D) with vibrant green (#00D600) donation CTAs, red SOS emergency triggers, donor congratulation cards, and Google Maps–style live ambulance route tracking.",
-    prototypeImages: [
-      {
-        src: "/behance/umeed-foundation/ui-splash.webp",
-        alt: "Umeed Dual-CTA Splash Flow",
-        caption: "Dual-CTA Splash screen routing users directly to Donation or red SOS Ambulance",
-      },
-      {
-        src: "/behance/umeed-foundation/ui-ambulance.webp",
-        alt: "Umeed Real-Time Ambulance Tracking UI",
-        caption: "End-to-end map booking, arriving/dropping ETA card & live driver tracking",
-      },
-      {
-        src: "/behance/umeed-foundation/ui-campaign.webp",
-        alt: "Umeed Annotated Campaign Home Screen",
-        caption: "Annotated Campaign Home — categories, progress bars, countdowns & ‘Our Heroes’",
-      },
-    ],
-    result:
-      "Unified life-saving emergency dispatch and transparent charitable giving into a single cohesive mobile experience backed by 100+ research hours and 50+ iterated wireframes.",
-    kpis: [
-      { percent: 95, value: "100+ hrs", label: "UX research conducted" },
-      { percent: 84, value: "50+", label: "Mobile wireframes explored" },
-      { percent: 78, value: "10+", label: "User interviews synthesized" },
-    ],
-    trend: {
-      title: "Dual-journey usability score",
-      subtitle: "Prototype task success across iteration rounds (%)",
-      data: [54, 62, 71, 80, 88, 94],
-      labels: ["R1", "R2", "R3", "R4", "R5", "R6"],
-      baseline: 54,
-      beforeValue: "54%",
-      afterValue: "94%",
-      unit: "%",
-    },
-  },
-  {
     slug: "hourly-rooms",
     index: "03",
     title: "Hourly Rooms",
     titleLines: ["Hourly", "Rooms"],
-    category: "Hotel Booking Redesign",
+    category: "TRAVEL & BOOKING",
+    badge: "UX CASE STUDY",
     year: "2025",
     behanceUrl:
       "https://www.behance.net/gallery/231067435/Hotel-Booking-UIUX-Case-Study",
@@ -460,11 +616,134 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
   },
   {
-    slug: "jivdani-hospital",
+    slug: "umeed-foundation",
     index: "04",
+    title: "Umeed Foundation",
+    titleLines: ["Umeed", "Foundation"],
+    category: "SOS & DONATION",
+    badge: "UX CASE STUDY",
+    year: "2025",
+    behanceUrl:
+      "https://www.behance.net/gallery/231629263/Donation-Ambulance-App-UIUX-case-Study",
+    publishedDate: "Aug 2025",
+    tools: ["Figma", "Miro", "ChatGPT", "Notion"],
+    coverImage: "/behance/umeed-foundation/hero.webp",
+    coverPosition: "object-top",
+    heroImage: "/behance/umeed-foundation/hero.webp",
+    heroBg: "#F4F4F0",
+    summary:
+      "A dual-purpose mobile app blending real-time emergency ambulance booking with transparent fundraising campaigns for children in need.",
+    client: "Ummeed Welfare Foundation",
+    role: "Solo Freelance UI/UX Designer",
+    duration: "3 weeks",
+    goal: "Design a single mobile experience that handles two contrasting emotional states without friction: urgent emergency ambulance dispatch with live map tracking, and deeply trustworthy, inspiring donations for underprivileged children.",
+    wireframe:
+      "Split the information architecture cleanly right from the splash screen into two dedicated journeys—a green Funding Flow (Medical / Financial / Education) and a bold red SOS Ambulance Flow—backed by 50+ mobile wireframes.",
+    wireframeBlocks: [
+      {
+        label: "01 / Dual-CTA Splash",
+        note: "Instant fork between green Donate CTA & high-urgency red SOS Ambulance",
+      },
+      {
+        label: "02 / Live Map Dispatch",
+        note: "OTP + pickup/drop search, arriving/dropping ETA & one-tap Call Driver",
+      },
+      {
+        label: "03 / Transparent Giving",
+        note: "Live funding goals, countdown bars, quick amount sheet & ‘Our Heroes’ tree",
+      },
+    ],
+    wireframeImages: [
+      {
+        src: "/behance/umeed-foundation/flows.webp",
+        alt: "Umeed Research Numbers & Dual User Flows",
+        caption: "Research metrics (100+ hrs, 10+ interviews, 50+ wireframes) & dual user flows",
+      },
+      {
+        src: "/behance/umeed-foundation/wireframe.webp",
+        alt: "Umeed Foundation Mobile Wireframes",
+        caption: "Low-fidelity mobile wireframes spanning splash, home feed & donation modal",
+      },
+    ],
+    processIntro:
+      "Completed 100+ hours of research, 10+ user interviews, and 50+ wireframes over a focused 3-week freelance sprint—distilling 8 high-trust features including color psychology, Funder Tree recognition, campaign progress timers, and live driver ETA.",
+    processSteps: [
+      {
+        number: "01",
+        title: "Define",
+        detail:
+          "Framed the dual urgency-and-empathy challenge for SOS ambulance and charity giving.",
+      },
+      {
+        number: "02",
+        title: "Research",
+        detail:
+          "Ran 10+ interviews and 100+ hours of UX research to uncover donor trust triggers.",
+      },
+      {
+        number: "03",
+        title: "Wireframe",
+        detail:
+          "Mapped 50+ wireframes separating zero-friction SOS dispatch from campaign browsing.",
+      },
+      {
+        number: "04",
+        title: "Test",
+        detail:
+          "Validated dark-theme readability, neon green CTAs, and live map ambulance flows.",
+      },
+    ],
+    processImages: [
+      {
+        src: "/behance/umeed-foundation/overview.webp",
+        alt: "Umeed Foundation 3-Phone Showcase",
+        caption: "High-contrast monochrome photography paired with hope-driven green CTAs",
+      },
+    ],
+    prototype:
+      "High-fidelity iOS prototype pairing emotional black-and-white photography and dark surfaces (#0D0D0D) with vibrant green (#00D600) donation CTAs, red SOS emergency triggers, donor congratulation cards, and Google Maps–style live ambulance route tracking.",
+    prototypeImages: [
+      {
+        src: "/behance/umeed-foundation/ui-splash.webp",
+        alt: "Umeed Dual-CTA Splash Flow",
+        caption: "Dual-CTA Splash screen routing users directly to Donation or red SOS Ambulance",
+      },
+      {
+        src: "/behance/umeed-foundation/ui-ambulance.webp",
+        alt: "Umeed Real-Time Ambulance Tracking UI",
+        caption: "End-to-end map booking, arriving/dropping ETA card & live driver tracking",
+      },
+      {
+        src: "/behance/umeed-foundation/ui-campaign.webp",
+        alt: "Umeed Annotated Campaign Home Screen",
+        caption: "Annotated Campaign Home — categories, progress bars, countdowns & ‘Our Heroes’",
+      },
+    ],
+    result:
+      "Unified life-saving emergency dispatch and transparent charitable giving into a single cohesive mobile experience backed by 100+ research hours and 50+ iterated wireframes.",
+    kpis: [
+      { percent: 95, value: "100+ hrs", label: "UX research conducted" },
+      { percent: 84, value: "50+", label: "Mobile wireframes explored" },
+      { percent: 78, value: "10+", label: "User interviews synthesized" },
+    ],
+    trend: {
+      title: "Dual-journey usability score",
+      subtitle: "Prototype task success across iteration rounds (%)",
+      data: [54, 62, 71, 80, 88, 94],
+      labels: ["R1", "R2", "R3", "R4", "R5", "R6"],
+      baseline: 54,
+      beforeValue: "54%",
+      afterValue: "94%",
+      unit: "%",
+    },
+  },
+  {
+    slug: "jivdani-hospital",
+    index: "05",
     title: "Jivdani Hospital",
     titleLines: ["Jivdani", "Hospital"],
-    category: "Web & Mobile UI",
+    category: "WEB & MOBILE UI",
+    badge: "UX CASE STUDY",
     year: "2025",
     behanceUrl:
       "https://www.behance.net/gallery/231911641/Hospital-App-UI-Case-Study",
