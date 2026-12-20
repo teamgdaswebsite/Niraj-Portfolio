@@ -15,6 +15,7 @@ import {
   Clock,
   Circle,
   Minus,
+  FileText,
 } from "lucide-react";
 import { NIRAJ } from "@/data/niraj";
 import { sfx } from "@/lib/sound";
@@ -740,27 +741,81 @@ export default function HeroSection() {
           )}
         </div>
 
-        {/* Hero Profile Identity Block — exact clean match to aruncrafts.design */}
-        <div className="pad flex items-center gap-4">
-          <img
-            src={NIRAJ.avatar}
-            alt={NIRAJ.name}
-            className="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-[12px] object-cover border border-[var(--line)] shrink-0"
-          />
-          <div className="space-y-1">
-            <h1 className="font-serif text-[36px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
-              {NIRAJ.name}
-            </h1>
-            <div className="text-[13px] text-[var(--muted)] h-5 flex items-center">
-              {NIRAJ.roles[roleIdx]}
+        {/* Hero Profile Identity Block — with Right-Corner Resume, LinkedIn & Behance Icon Actions */}
+        <div className="pad flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <img
+              src={NIRAJ.avatar}
+              alt={NIRAJ.name}
+              className="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-[12px] object-cover border border-[var(--line)] shrink-0"
+            />
+            <div className="space-y-1">
+              <h1 className="font-serif text-[36px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
+                {NIRAJ.name}
+              </h1>
+              <div className="text-[13px] text-[var(--muted)] h-5 flex items-center">
+                {NIRAJ.roles[roleIdx]}
+              </div>
+              <div className="flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--soft)]">
+                <MapPin size={11} className="opacity-70" />
+                <span>{NIRAJ.city}</span>
+                <span>·</span>
+                <Clock size={11} className="opacity-70" />
+                <LiveIstClock />
+              </div>
             </div>
-            <div className="flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--soft)]">
-              <MapPin size={11} className="opacity-70" />
-              <span>{NIRAJ.city}</span>
-              <span>·</span>
-              <Clock size={11} className="opacity-70" />
-              <LiveIstClock />
-            </div>
+          </div>
+
+          {/* Right Corner: Resume, LinkedIn, Behance Icons with Hover Tooltip Labels */}
+          <div className="flex items-center gap-2 self-start sm:self-center">
+            <a
+              href={NIRAJ.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Resume PDF"
+              title="Resume PDF"
+              onClick={() => sfx.play("open")}
+              className="group relative w-9 h-9 rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)] hover:-translate-y-0.5 flex items-center justify-center transition-all no-underline"
+            >
+              <FileText size={16} />
+              <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
+                Resume
+              </span>
+            </a>
+
+            <a
+              href={NIRAJ.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              onClick={() => sfx.play("open")}
+              className="group relative w-9 h-9 rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)] hover:-translate-y-0.5 flex items-center justify-center transition-all no-underline"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-[15px] h-[15px]" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
+                LinkedIn
+              </span>
+            </a>
+
+            <a
+              href={NIRAJ.behance}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Behance"
+              title="Behance"
+              onClick={() => sfx.play("open")}
+              className="group relative w-9 h-9 rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)] hover:-translate-y-0.5 flex items-center justify-center transition-all no-underline"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-[17px] h-[17px]" aria-hidden="true">
+                <path d="M8.84 10.835h-3.8v-2.75h3.8c1.14 0 1.8.46 1.8 1.37 0 .93-.66 1.38-1.8 1.38m.22 5.08H5.04v-3.07h4.02c1.24 0 1.98.54 1.98 1.54 0 1.03-.74 1.53-1.98 1.53m2.27-4.32c.98-.54 1.48-1.45 1.48-2.61 0-2.06-1.56-3.18-4.08-3.18H2.5v12.4h6.52c2.78 0 4.54-1.31 4.54-3.6 0-1.45-.77-2.55-2.23-3.01m4.64-4.74h5.13v1.36h-5.13v-1.36m2.59 4.52c-1.43 0-2.34.86-2.55 2.13h4.98c-.14-1.29-.97-2.13-2.43-2.13m4.42 3.55h-7.01c.14 1.45 1.15 2.29 2.66 2.29 1.04 0 1.84-.41 2.26-1.15h2.01c-.62 1.81-2.12 2.86-4.3 2.86-2.92 0-4.88-1.96-4.88-4.82 0-2.85 1.94-4.83 4.8-4.83 2.97 0 4.55 2.13 4.46 5.65Z" />
+              </svg>
+              <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
+                Behance
+              </span>
+            </a>
           </div>
         </div>
       </div>
