@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/niraj";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -27,7 +27,18 @@ export default async function CaseStudyPage({
 
   const project = PROJECTS[idx];
   if (project.interactiveUrl) {
-    redirect(project.interactiveUrl);
+    return (
+      <div className="min-h-screen w-full bg-[var(--bg)] text-[var(--fg)] flex flex-col">
+        <CommandPalette />
+        <Navbar />
+        <iframe
+          src={project.interactiveUrl}
+          title={project.title}
+          className="w-full flex-1 border-0"
+          style={{ height: "calc(100vh - 60px)", minHeight: "calc(100vh - 60px)" }}
+        />
+      </div>
+    );
   }
   const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
 

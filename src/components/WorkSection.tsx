@@ -28,15 +28,19 @@ export default function WorkSection() {
           {/* Featured Full-Width Card (1.15fr 1fr split) */}
           {featured && (
             <Link
-              href={featured.interactiveUrl ?? `/work/${featured.slug}`}
+              href={`/work/${featured.slug}`}
               onClick={() => sfx.play("open")}
-              className="bp-card overflow-hidden grid grid-cols-1 md:grid-cols-[1.15fr_1fr] no-underline group"
+              className="bp-card overflow-hidden grid grid-cols-1 md:grid-cols-[1.05fr_1.15fr] no-underline group"
             >
-              <div className="relative h-[220px] md:h-auto min-h-[220px] bg-[var(--canvas)] border-b md:border-b-0 md:border-r border-[var(--line)] overflow-hidden">
+              <div className="relative h-[200px] md:h-[250px] bg-[var(--canvas)] border-b md:border-b-0 md:border-r border-[var(--line)] overflow-hidden p-3 flex items-center justify-center">
                 <img
                   src={featured.coverImage}
                   alt={featured.title}
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                  className={
+                    featured.interactiveUrl
+                      ? "h-full w-auto max-w-full object-contain rounded-xl border border-[var(--line)] shadow-sm group-hover:scale-[1.03] transition-transform duration-500"
+                      : "w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                  }
                 />
               </div>
 
@@ -79,7 +83,7 @@ export default function WorkSection() {
             {rest.map((proj) => (
               <Link
                 key={proj.slug}
-                href={proj.interactiveUrl ?? `/work/${proj.slug}`}
+                href={`/work/${proj.slug}`}
                 onClick={() => sfx.play("open")}
                 className="bp-card overflow-hidden flex flex-col justify-between no-underline group"
               >
