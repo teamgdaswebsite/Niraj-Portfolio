@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/niraj";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -26,6 +26,9 @@ export default async function CaseStudyPage({
   if (idx === -1) notFound();
 
   const project = PROJECTS[idx];
+  if (project.interactiveUrl) {
+    redirect(project.interactiveUrl);
+  }
   const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
 
   const toc = [
