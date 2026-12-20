@@ -214,7 +214,6 @@ export default function CommandPalette() {
 
   const railLinks = [
     { id: "about", label: "About", icon: Layers },
-    { id: "tools", label: "Systems", icon: Wrench },
     { id: "work", label: "Case Studies", icon: BookOpen },
     { id: "writing", label: "Writing", icon: FileDown },
     { id: "github", label: "Activity", icon: Activity },

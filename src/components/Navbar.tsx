@@ -44,7 +44,6 @@ export default function Navbar({
 
   const navItems = [
     { label: "Home", href: "/#banner", active: pathname === "/" },
-    { label: "Systems", href: "/#tools", active: false },
     {
       label: "UX Case Studies",
       href: "/#work",
