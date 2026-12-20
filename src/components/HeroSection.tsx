@@ -1,230 +1,768 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  MousePointer2,
+  Square,
+  ChevronDown,
+  Type,
+  MessageCircle,
+  Sparkles,
+  Send,
+  RotateCcw,
+  X,
+  MapPin,
+  Clock,
+  Circle,
+  Minus,
+} from "lucide-react";
 import { NIRAJ } from "@/data/niraj";
+import { sfx } from "@/lib/sound";
 
-const WORD_SPRING = {
-  type: "spring" as const,
-  stiffness: 180,
-  damping: 26,
-  mass: 1,
-};
+interface ChatMsg {
+  role: "user" | "assistant";
+  content: string;
+  provider?: string;
+}
 
-const HOVER_SPRING = {
-  type: "spring" as const,
-  stiffness: 300,
-  damping: 30,
-  mass: 1,
-};
+type ToolType = "move" | "rect" | "ellipse" | "line" | "text" | "comment";
 
-function HeroWord({
-  text,
-  delay = 0,
-}: {
-  text: string;
-  delay?: number;
-}) {
+interface CanvasItem {
+  id: number;
+  type: "rect" | "ellipse" | "line" | "text" | "comment";
+  x: number;
+  y: number;
+  label?: string;
+}
+
+const STARTER_CHIPS = [
+  "3.5+ yrs experience?",
+  "DI Health case study",
+  "Design system ROI?",
+  "Notice period & location?",
+  "Why hire Niraj?",
+];
+
+function GeminiSparkIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
-    <motion.h1
-      initial={{ filter: "blur(8px)", opacity: 0.001, y: 40 }}
-      animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-      transition={{ ...WORD_SPRING, delay }}
-      className="font-display text-[29px] min-[810px]:text-[64px] min-[1200px]:text-[106px] font-medium uppercase leading-[0.9] tracking-[-0.06em] text-[#0E0E0E] whitespace-nowrap select-none"
-    >
-      {text}
-    </motion.h1>
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z" />
+    </svg>
   );
 }
 
-export default function HeroSection() {
-  return (
-    <section
-      id="top"
-      className="w-full flex flex-col items-center justify-start gap-[22px] min-[810px]:gap-[28px] px-5 min-[810px]:px-6 min-[1200px]:px-10 pt-10 min-[810px]:pt-14 min-[1200px]:pt-[102px] pb-8 min-[810px]:pb-10 min-[1200px]:pb-14 bg-white"
-    >
-      {/* Top Eyebrow */}
-      <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-        {NIRAJ.eyebrow}
-      </p>
-
-      {/* Giant 2-Line Swiss Poster Lockup */}
-      <div className="w-full max-w-[1280px] flex flex-col items-center justify-start gap-1">
-        {/* Line 1: HEY [Spinning Orange Flower] I'M */}
-        <div className="flex items-center justify-center gap-[5px] min-[810px]:gap-[10px]">
-          <HeroWord text="HEY" delay={0.05} />
-
-          {/* Exact 8-Petal #FF4D17 Starburst rotating 360deg every 9s linear */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{
-              duration: 9,
-              ease: "linear",
-              repeat: Infinity,
-            }}
-            className="w-[24px] h-[24px] min-[810px]:w-[52px] min-[810px]:h-[52px] min-[1200px]:w-[88px] min-[1200px]:h-[88px] flex items-center justify-center shrink-0"
-          >
-            <svg
-              viewBox="0 0 100 100"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-full"
-              aria-hidden="true"
-            >
-              <g fill="#FF4D17">
-                <ellipse cx="50" cy="50" rx="13" ry="48" transform="rotate(0 50 50)" />
-                <ellipse cx="50" cy="50" rx="13" ry="48" transform="rotate(45 50 50)" />
-                <ellipse cx="50" cy="50" rx="13" ry="48" transform="rotate(90 50 50)" />
-                <ellipse cx="50" cy="50" rx="13" ry="48" transform="rotate(135 50 50)" />
-              </g>
-            </svg>
-          </motion.div>
-
-          <HeroWord text="I’M" delay={0.15} />
-        </div>
-
-        {/* Line 2: A [Tilted UI/UX Oval] DESIGNER! [Diagonal Arrow] © */}
-        <div className="flex items-center justify-center gap-[5px] min-[810px]:gap-[12px]">
-          <HeroWord text="A" delay={0.25} />
-
-          {/* Exact Tilted -10deg Oval Pill hovering to #FF4D17 & rotate +6deg */}
-          <motion.div
-            initial={{ rotate: -10, opacity: 0, scale: 0.9 }}
-            animate={{ rotate: -10, opacity: 1, scale: 1 }}
-            whileHover={{
-              backgroundColor: "#FF4D17",
-              rotate: 6,
-              transition: HOVER_SPRING,
-            }}
-            transition={{ ...WORD_SPRING, delay: 0.25 }}
-            className="rounded-full border-[2px] min-[810px]:border-[3px] min-[1200px]:border-[4px] border-[#0E0E0E] px-[9px] py-[3px] min-[810px]:px-[22px] min-[810px]:py-[6px] min-[1200px]:px-[34px] min-[1200px]:py-[10px] flex items-center justify-center cursor-default shrink-0 select-none"
-          >
-            <p className="font-display text-[12px] min-[810px]:text-[26px] min-[1200px]:text-[40px] font-medium leading-[1.05] tracking-[-0.04em] text-[#0E0E0E] tabular-nums">
-              UI/UX
-            </p>
-          </motion.div>
-
-          <HeroWord text="DESIGNER!" delay={0.35} />
-
-          {/* Exact Diagonal Arrow SVG hovering x: +8, y: -8 */}
-          <motion.div
-            whileHover={{ x: 8, y: -8, transition: HOVER_SPRING }}
-            className="w-[20px] h-[20px] min-[810px]:w-[44px] min-[810px]:h-[44px] min-[1200px]:w-[72px] min-[1200px]:h-[72px] flex items-center justify-center shrink-0 cursor-pointer"
-          >
-            <svg
-              viewBox="0 0 100 100"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              stroke="#0E0E0E"
-              strokeWidth="7"
-              className="w-full h-full"
-              aria-hidden="true"
-            >
-              <path d="M18 82 L82 18 M30 18 H82 V70" />
-            </svg>
-          </motion.div>
-
-          <HeroWord text="©" delay={0.38} />
-        </div>
-      </div>
-
-      {/* Centered Editorial Manifesto */}
-      <p className="w-[600px] max-w-full text-center text-[13px] font-medium uppercase leading-[1.45] tracking-[0.01em] text-[#0E0E0E] text-balance">
-        {NIRAJ.heroBio}
-      </p>
-
-      {/* Dual Pill CTAs (Exact hover #FF4D17 scale 1.04, tap scale 0.97) */}
-      <div className="w-full flex flex-wrap items-center justify-center gap-3 pt-2">
-        <motion.a
-          href="#work"
-          whileHover={{
-            backgroundColor: "#FF4D17",
-            borderColor: "#FF4D17",
-            scale: 1.04,
-            transition: HOVER_SPRING,
-          }}
-          whileTap={{ scale: 0.97, transition: HOVER_SPRING }}
-          className="inline-flex items-center gap-[10px] rounded-full bg-[#0E0E0E] border-[1.5px] border-[#0E0E0E] px-[26px] py-[15px] text-white cursor-pointer"
-        >
-          <span className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3]">
-            View my work
-          </span>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeWidth="2"
-            className="w-4 h-4 shrink-0"
-            aria-hidden="true"
-          >
-            <path d="M12 4v15M5 12l7 7 7-7" />
-          </svg>
-        </motion.a>
-
-        <motion.a
-          href={NIRAJ.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          download="Niraj_Kumar_Senior_Product_Designer_Resume.pdf"
-          whileHover={{
-            backgroundColor: "#FF4D17",
-            borderColor: "#FF4D17",
-            scale: 1.04,
-            transition: HOVER_SPRING,
-          }}
-          whileTap={{ scale: 0.97, transition: HOVER_SPRING }}
-          className="group inline-flex items-center gap-[10px] rounded-full bg-transparent border-[1.5px] border-[#0E0E0E] px-[26px] py-[15px] text-[#0E0E0E] hover:text-white cursor-pointer transition-colors"
-        >
-          <span className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3]">
-            Download Resume
-          </span>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="w-4 h-4 shrink-0"
-            aria-hidden="true"
-          >
-            <path d="M12 3v12M6 10l6 6 6-6M4 20h16" />
-          </svg>
-        </motion.a>
-      </div>
-
-      {/* Bottom Hero Metadata Strip */}
-      <div className="w-full max-w-[1280px] flex items-center justify-between pt-4 min-[810px]:pt-10">
-        <p className="hidden min-[810px]:block text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-          {NIRAJ.heroCaption}
-        </p>
-
+function renderInlineLinks(text: string, keyPrefix: string) {
+  const linkTokens = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return linkTokens.map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, rawLabel, href] = linkMatch;
+      const cleanLabel = rawLabel.replace(/^\*\*|\*\*$/g, "");
+      const ext = href.startsWith("http");
+      return (
         <a
-          href="#work"
-          className="inline-flex items-center gap-2 ml-auto min-[810px]:ml-0 link-accent cursor-pointer"
+          key={`${keyPrefix}-l-${idx}`}
+          href={href}
+          target={ext ? "_blank" : undefined}
+          rel={ext ? "noopener noreferrer" : undefined}
+          className="underline underline-offset-2 font-medium"
+          style={{ color: "var(--sel)" }}
         >
-          <span className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3]">
-            Scroll to explore
-          </span>
-          {/* Exact Mirrored Bobbing Arrow (y: 0 -> 5, 0.8s, ease [0.44, 0, 0.56, 1]) */}
-          <motion.span
-            animate={{ y: [0, 5] }}
-            transition={{
-              duration: 0.8,
-              ease: [0.44, 0, 0.56, 1],
-              repeat: Infinity,
-              repeatType: "mirror",
-            }}
-            className="inline-flex w-4 h-4 items-center justify-center"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="w-4 h-4"
-              aria-hidden="true"
-            >
-              <path d="M12 3v17M5 13l7 7 7-7" />
-            </svg>
-          </motion.span>
+          {cleanLabel}
         </a>
+      );
+    }
+    return <span key={`${keyPrefix}-t-${idx}`}>{part}</span>;
+  });
+}
+
+function renderFormattedChatText(text: string) {
+  const lines = text.split("\n");
+  return lines.map((line, lIdx) => {
+    const cleanLine = line.replace(/^\s*[\*\-]\s+/, "• ");
+    const tokens = cleanLine.split(/(\*\*.*?\*\*|\[[^\]]+\]\([^)]+\))/g);
+    return (
+      <span key={lIdx} className="block">
+        {tokens.map((tok, tIdx) => {
+          if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
+            return (
+              <strong key={tIdx} className="font-semibold text-[var(--fg)]">
+                {renderInlineLinks(tok.slice(2, -2), `${lIdx}-${tIdx}`)}
+              </strong>
+            );
+          }
+          if (/^\[[^\]]+\]\([^)]+\)$/.test(tok)) {
+            return <span key={tIdx}>{renderInlineLinks(tok, `${lIdx}-${tIdx}`)}</span>;
+          }
+          return <span key={tIdx}>{tok}</span>;
+        })}
+      </span>
+    );
+  });
+}
+
+function LiveIstClock() {
+  const [timeStr, setTimeStr] = useState("");
+  useEffect(() => {
+    const update = () => {
+      try {
+        setTimeStr(
+          new Date()
+            .toLocaleTimeString("en-IN", {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              timeZone: NIRAJ.timeZone,
+              hour12: true,
+            })
+            .toUpperCase() + " IST"
+        );
+      } catch {
+        setTimeStr("");
+      }
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <span className="tabular-nums">{timeStr || "01:30:00 PM IST"}</span>;
+}
+
+export default function HeroSection() {
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Canvas state
+  const [activeTool, setActiveTool] = useState<ToolType>("move");
+  const [shapeVariant, setShapeVariant] = useState<"rect" | "ellipse" | "line">("rect");
+  const [shapeMenuOpen, setShapeMenuOpen] = useState(false);
+  const [headlineText, setHeadlineText] = useState<string>(NIRAJ.eyebrow);
+  const [editingHeadline, setEditingHeadline] = useState(false);
+  const [canvasItems, setCanvasItems] = useState<CanvasItem[]>([]);
+
+  // Gemini AI Recruiter Assistant drawer (opens cleanly when clicking "✦ Ask Niraj AI")
+  const [aiOpen, setAiOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [messages, setMessages] = useState<ChatMsg[]>([
+    {
+      role: "assistant",
+      content:
+        "Hi! I’m Niraj AI (powered by Gemini). Ask me anything about Niraj Kumar — his 3.5+ yrs UI/UX experience, 100+ component Figma Design System, DI Health / Hourly Rooms / Umeed case studies, MCA degree, or 15-day notice period.",
+      provider: "Niraj AI",
+    },
+  ]);
+
+  // Rotating role title
+  const [roleIdx, setRoleIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => {
+      setRoleIdx((i) => (i + 1) % NIRAJ.roles.length);
+    }, 2600);
+    return () => clearInterval(t);
+  }, []);
+
+  // Gentle floating "Try Canvas" multiplayer cursor matching aruncrafts.design
+  const [ghostPos, setGhostPos] = useState({ x: 525, y: 68 });
+  useEffect(() => {
+    let step = 0;
+    const t = setInterval(() => {
+      step++;
+      setGhostPos({
+        x: 520 + Math.sin(step * 0.45) * 18,
+        y: 66 + Math.cos(step * 0.55) * 10,
+      });
+    }, 1200);
+    return () => clearInterval(t);
+  }, []);
+
+  // Keyboard shortcuts V / R / O / L / T / C / Esc
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        if (e.key === "Escape") setAiOpen(false);
+        return;
+      }
+      const k = e.key.toLowerCase();
+      if (k === "v") setActiveTool("move");
+      else if (k === "r") {
+        setShapeVariant("rect");
+        setActiveTool("rect");
+      } else if (k === "o") {
+        setShapeVariant("ellipse");
+        setActiveTool("ellipse");
+      } else if (k === "l") {
+        setShapeVariant("line");
+        setActiveTool("line");
+      } else if (k === "t") setActiveTool("text");
+      else if (k === "c") setActiveTool("comment");
+      else if (e.key === "Escape") {
+        setShapeMenuOpen(false);
+        setAiOpen(false);
+      } else if ((e.metaKey || e.ctrlKey) && k === "z") {
+        setCanvasItems((prev) => prev.slice(0, -1));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, loading]);
+
+  useEffect(() => {
+    if (aiOpen) {
+      setTimeout(() => inputRef.current?.focus(), 80);
+    }
+  }, [aiOpen]);
+
+  const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (aiOpen || activeTool === "move" || editingHeadline) return;
+    if ((e.target as HTMLElement).closest("[data-dock]")) return;
+    if ((e.target as HTMLElement).closest("[data-hero-headline]")) return;
+
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = Math.max(24, Math.min(rect.width - 96, e.clientX - rect.left));
+    const y = Math.max(36, Math.min(rect.height - 76, e.clientY - rect.top));
+
+    const id = Date.now();
+    if (activeTool === "text") {
+      setCanvasItems((prev) => [...prev, { id, type: "text", x, y, label: "UI Component" }]);
+    } else if (activeTool === "comment") {
+      setCanvasItems((prev) => [
+        ...prev,
+        { id, type: "comment", x, y, label: "Clean hierarchy!" },
+      ]);
+    } else {
+      setCanvasItems((prev) => [...prev, { id, type: activeTool, x, y }]);
+    }
+    sfx.play("place");
+  };
+
+  const askNirajAI = async (presetText?: string) => {
+    const q = (presetText ?? input).trim();
+    if (!q || loading) return;
+
+    const userMsg: ChatMsg = { role: "user", content: q };
+    const nextHistory = [...messages, userMsg];
+    setMessages(nextHistory);
+    if (!presetText) setInput("");
+    setLoading(true);
+    sfx.play("sparkle");
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: nextHistory.map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
+        }),
+      });
+      const data = await res.json();
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content:
+            data?.reply ||
+            "Niraj is a Senior UI/UX & Product Designer (3.5+ yrs, Bengaluru, 15-day notice). Reach him at withraaj@gmail.com!",
+          provider: data?.provider || "Gemini",
+        },
+      ]);
+      sfx.play("place");
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content:
+            "Quick summary: Niraj Kumar is a Bengaluru-based Senior UI/UX & Product Designer (3.5+ yrs, 100+ Figma components, MCA/BCA, 15-day notice). Contact: withraaj@gmail.com or +91-9113326023.",
+          provider: "Offline Summary",
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const resetChat = () => {
+    setMessages([
+      {
+        role: "assistant",
+        content:
+          "Chat cleared. Ask anything about Niraj’s UI/UX projects, Figma systems, experience, notice period, or contact details!",
+        provider: "Niraj AI",
+      },
+    ]);
+    sfx.play("tap");
+  };
+
+  return (
+    <section id="banner" className="band">
+      <div className="col">
+        <span className="reg-dot tl" />
+        <span className="reg-dot tr" />
+        <span className="reg-dot bl" />
+        <span className="reg-dot br" />
+
+        {/* Interactive Dot-Grid Design Canvas — exact match to aruncrafts.design */}
+        <div
+          ref={canvasRef}
+          onClick={handleCanvasClick}
+          className={`relative w-full hero-dots border-b border-[var(--line)] overflow-hidden transition-all ${
+            aiOpen ? "min-h-[380px] p-4 flex flex-col justify-between gap-3" : "h-[300px]"
+          }`}
+          aria-label="Interactive design canvas. Shortcuts: V move, R rectangle, L line, O ellipse, T text, C comment."
+        >
+          {/* Top-Left Frame Breadcrumb */}
+          <div className="relative z-10 flex items-center justify-between px-4 pt-3 text-[11px] font-mono select-none">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[var(--soft)]">#</span>
+              <span className="text-[var(--muted)]">Frame 1</span>
+              <span className="text-[var(--soft)]">· portfolio / home</span>
+            </div>
+            {aiOpen && (
+              <div className="flex items-center gap-2">
+                <span className="pill pill-live">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)] animate-pulse" />
+                  GEMINI LIVE
+                </span>
+                <button
+                  type="button"
+                  onClick={resetChat}
+                  title="Reset chat"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer text-[10.5px]"
+                >
+                  <RotateCcw size={10} />
+                  <span>Reset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAiOpen(false);
+                    sfx.play("close");
+                  }}
+                  title="Close AI Assistant"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer text-[10.5px]"
+                >
+                  <X size={11} />
+                  <span>Canvas</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {!aiOpen ? (
+            <>
+              {/* Placed Canvas Objects */}
+              {canvasItems.map((item) => {
+                if (item.type === "rect") {
+                  return (
+                    <div
+                      key={item.id}
+                      style={{ left: item.x - 42, top: item.y - 24 }}
+                      className="absolute w-[84px] h-[48px] rounded border border-[var(--sel)] bg-[var(--sel)]/10 pointer-events-none"
+                    />
+                  );
+                }
+                if (item.type === "ellipse") {
+                  return (
+                    <div
+                      key={item.id}
+                      style={{ left: item.x - 28, top: item.y - 28 }}
+                      className="absolute w-[56px] h-[56px] rounded-full border border-[var(--sel)] bg-[var(--sel)]/10 pointer-events-none"
+                    />
+                  );
+                }
+                if (item.type === "line") {
+                  return (
+                    <div
+                      key={item.id}
+                      style={{ left: item.x - 45, top: item.y }}
+                      className="absolute w-[90px] h-[1.5px] bg-[var(--sel)] -rotate-12 pointer-events-none"
+                    />
+                  );
+                }
+                if (item.type === "text") {
+                  return (
+                    <div
+                      key={item.id}
+                      style={{ left: item.x - 40, top: item.y - 10 }}
+                      className="absolute font-mono text-[11px] px-1.5 py-0.5 border border-[var(--sel)] text-[var(--fg)] bg-[var(--card)]/80 pointer-events-none"
+                    >
+                      {item.label}
+                    </div>
+                  );
+                }
+                return (
+                  <div
+                    key={item.id}
+                    style={{ left: item.x - 10, top: item.y - 22 }}
+                    className="absolute flex items-center gap-1.5 px-2 py-1 rounded-full rounded-bl-none bg-[var(--card)] border border-[var(--line)] text-[10.5px] font-mono text-[var(--fg)] shadow pointer-events-none"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--ai)]" />
+                    <span>{item.label}</span>
+                  </div>
+                );
+              })}
+
+              {/* Autonomous "Try Canvas" Warm Coral Cursor */}
+              <div
+                className="hidden sm:flex items-start pointer-events-none absolute transition-all duration-1000 ease-out z-10"
+                style={{ left: ghostPos.x, top: ghostPos.y }}
+              >
+                <svg width="14" height="16" viewBox="0 0 16 18" fill="none">
+                  <path
+                    d="M1 1L6.5 16L9 9.5L15 7L1 1Z"
+                    fill="#d97757"
+                    stroke="#0a0a0a"
+                    strokeWidth="1.2"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span
+                  className="ml-1 mt-2.5 px-2 py-[2px] rounded-md text-[10px] font-sans font-semibold text-white whitespace-nowrap shadow"
+                  style={{ backgroundColor: "#d97757" }}
+                >
+                  Try Canvas
+                </span>
+              </div>
+
+              {/* Centered Figma-Selected Headline Bounding Box */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div
+                  data-hero-headline
+                  onDoubleClick={() => setEditingHeadline(true)}
+                  className="relative pointer-events-auto px-2.5 py-0.5 cursor-text"
+                >
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{ border: "1.5px solid var(--sel)" }}
+                  >
+                    <span className="w-[7px] h-[7px] bg-white border border-[var(--sel)] absolute -top-1 -left-1" />
+                    <span className="w-[7px] h-[7px] bg-white border border-[var(--sel)] absolute -top-1 -right-1" />
+                    <span className="w-[7px] h-[7px] bg-white border border-[var(--sel)] absolute -bottom-1 -left-1" />
+                    <span className="w-[7px] h-[7px] bg-white border border-[var(--sel)] absolute -bottom-1 -right-1" />
+                  </div>
+
+                  {editingHeadline ? (
+                    <input
+                      autoFocus
+                      value={headlineText}
+                      onChange={(e) => setHeadlineText(e.target.value)}
+                      onBlur={() => setEditingHeadline(false)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") setEditingHeadline(false);
+                      }}
+                      className="font-serif text-[36px] sm:text-[46px] font-normal leading-[1.1] text-[var(--fg)] bg-transparent outline-none text-center w-[320px] sm:w-[420px]"
+                    />
+                  ) : (
+                    <div className="font-serif text-[36px] sm:text-[46px] font-normal leading-[1.1] text-[var(--fg)] select-none whitespace-nowrap">
+                      {headlineText}
+                    </div>
+                  )}
+
+                  {/* Bottom-Centered Blue Figma Dimension Tag */}
+                  <span
+                    className="absolute -bottom-7 left-1/2 -translate-x-1/2 px-2 py-[2px] text-[10px] font-mono text-white rounded-[4px] whitespace-nowrap shadow-sm"
+                    style={{ backgroundColor: "var(--sel)" }}
+                  >
+                    Text · Instrument Serif 46
+                  </span>
+                </div>
+              </div>
+
+              {/* Bottom Floating Figma Dock (Left) + Ask Niraj AI Trigger (Right) */}
+              <div
+                data-dock
+                className="absolute inset-x-4 bottom-4 z-20 flex items-center justify-between gap-2"
+              >
+                {/* Left Figma Toolbar */}
+                <div className="relative flex items-center gap-0.5 p-1 rounded-[12px] border border-[var(--line)] bg-[var(--card)]/95 backdrop-blur-md shadow-lg">
+                  <button
+                    type="button"
+                    aria-label="Move tool"
+                    title="Move (V)"
+                    onClick={() => {
+                      setActiveTool("move");
+                      setShapeMenuOpen(false);
+                      sfx.play("select");
+                    }}
+                    className={`w-7 h-7 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
+                      activeTool === "move"
+                        ? "bg-[var(--sel)] text-white"
+                        : "text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)]"
+                    }`}
+                  >
+                    <MousePointer2 size={13} />
+                  </button>
+
+                  <div className="flex items-center">
+                    <button
+                      type="button"
+                      aria-label="Rectangle tool"
+                      title="Shape (R / O / L)"
+                      onClick={() => {
+                        setActiveTool(shapeVariant);
+                        setShapeMenuOpen(false);
+                        sfx.play("select");
+                      }}
+                      className={`w-7 h-7 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
+                        activeTool === "rect" || activeTool === "ellipse" || activeTool === "line"
+                          ? "bg-[var(--sel)] text-white"
+                          : "text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)]"
+                      }`}
+                    >
+                      {shapeVariant === "ellipse" ? (
+                        <Circle size={13} />
+                      ) : shapeVariant === "line" ? (
+                        <Minus size={13} />
+                      ) : (
+                        <Square size={12} />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Shape tools"
+                      onClick={() => setShapeMenuOpen((v) => !v)}
+                      className="w-4 h-7 flex items-center justify-center text-[var(--soft)] hover:text-[var(--fg)] cursor-pointer"
+                    >
+                      <ChevronDown size={10} />
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    aria-label="Text tool"
+                    title="Text (T)"
+                    onClick={() => {
+                      setActiveTool("text");
+                      setShapeMenuOpen(false);
+                      sfx.play("select");
+                    }}
+                    className={`w-7 h-7 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
+                      activeTool === "text"
+                        ? "bg-[var(--sel)] text-white"
+                        : "text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)]"
+                    }`}
+                  >
+                    <Type size={13} />
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-label="Comment tool"
+                    title="Comment (C)"
+                    onClick={() => {
+                      setActiveTool("comment");
+                      setShapeMenuOpen(false);
+                      sfx.play("select");
+                    }}
+                    className={`w-7 h-7 rounded-[8px] flex items-center justify-center transition-colors cursor-pointer ${
+                      activeTool === "comment"
+                        ? "bg-[var(--sel)] text-white"
+                        : "text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)]"
+                    }`}
+                  >
+                    <MessageCircle size={13} />
+                  </button>
+
+                  {canvasItems.length > 0 && (
+                    <button
+                      type="button"
+                      aria-label="Clear canvas items"
+                      title="Undo / Clear (⌘Z)"
+                      onClick={() => {
+                        setCanvasItems((prev) => prev.slice(0, -1));
+                        sfx.play("tap");
+                      }}
+                      className="w-7 h-7 rounded-[8px] flex items-center justify-center text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] cursor-pointer ml-0.5 border-l border-[var(--line)] pl-1"
+                    >
+                      <RotateCcw size={12} />
+                    </button>
+                  )}
+
+                  {shapeMenuOpen && (
+                    <div className="absolute left-8 bottom-10 rounded-lg border border-[var(--line)] bg-[var(--card)] p-1 shadow-xl flex flex-col gap-0.5 min-w-[110px]">
+                      {[
+                        { id: "rect" as const, label: "Rectangle", key: "R" },
+                        { id: "ellipse" as const, label: "Ellipse", key: "O" },
+                        { id: "line" as const, label: "Line", key: "L" },
+                      ].map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            setShapeVariant(opt.id);
+                            setActiveTool(opt.id);
+                            setShapeMenuOpen(false);
+                            sfx.play("select");
+                          }}
+                          className="flex items-center justify-between px-2 py-1 rounded text-[11px] font-mono text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--hover)] cursor-pointer"
+                        >
+                          <span>{opt.label}</span>
+                          <span className="text-[10px] text-[var(--soft)]">{opt.key}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Right Gemini Recruiter AI Trigger Button — matches "✦ Ask AI to design" */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAiOpen(true);
+                    sfx.play("open");
+                  }}
+                  className="px-3.5 py-2 rounded-[12px] border border-[#d97757]/35 bg-[var(--card)]/95 backdrop-blur-md shadow-lg text-[12px] font-medium text-[#e9a68e] hover:text-[var(--fg)] hover:border-[#d97757] inline-flex items-center gap-2 cursor-pointer transition-all"
+                >
+                  <GeminiSparkIcon className="w-3 h-3 text-[#d97757]" />
+                  <span>Ask AI about Niraj</span>
+                </button>
+              </div>
+            </>
+          ) : (
+            /* Expanded Live Gemini A-Z Recruiter Chatbot Panel */
+            <div className="relative z-20 rounded-xl border border-[var(--line)] bg-[var(--card)]/95 backdrop-blur-md shadow-xl overflow-hidden flex-1 flex flex-col">
+              <div
+                ref={scrollRef}
+                className="flex-1 max-h-[220px] overflow-y-auto p-3.5 space-y-3 text-[13px] leading-[1.55]"
+              >
+                {messages.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+                  >
+                    <div
+                      className={`max-w-[90%] rounded-xl px-3.5 py-2.5 whitespace-pre-wrap ${
+                        m.role === "user"
+                          ? "bg-[var(--fg)] text-[var(--bg)] font-medium"
+                          : "bg-[var(--bg)] border border-[var(--line)] text-[var(--fg)]"
+                      }`}
+                    >
+                      {m.role === "assistant" && (
+                        <div className="flex items-center justify-between gap-3 mb-1">
+                          <span
+                            className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                            style={{ color: "var(--ai)" }}
+                          >
+                            <GeminiSparkIcon className="w-2.5 h-2.5" />
+                            <span>Niraj AI</span>
+                          </span>
+                          {m.provider && (
+                            <span className="font-mono text-[9.5px] text-[var(--soft)]">
+                              {m.provider}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {m.role === "assistant" ? (
+                        <div className="space-y-0.5">{renderFormattedChatText(m.content)}</div>
+                      ) : (
+                        <span>{m.content}</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+
+                {loading && (
+                  <div className="flex justify-start">
+                    <div className="rounded-xl px-3.5 py-2 bg-[var(--bg)] border border-[var(--line)] text-[12px] font-mono text-[var(--muted)] flex items-center gap-2">
+                      <Sparkles size={12} className="animate-spin" style={{ color: "var(--ai)" }} />
+                      <span>Niraj AI is checking portfolio &amp; metrics...</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="px-3.5 py-2 border-t border-[var(--line)] bg-[var(--bg)]/60 flex flex-wrap gap-1.5">
+                {STARTER_CHIPS.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    disabled={loading}
+                    onClick={() => askNirajAI(chip)}
+                    className="tag hover:border-[var(--fg)] hover:text-[var(--fg)] cursor-pointer transition-colors disabled:opacity-50"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  askNirajAI();
+                }}
+                className="flex items-center gap-2 p-2.5 border-t border-[var(--line)] bg-[var(--card)]"
+              >
+                <span
+                  className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-white"
+                  style={{ backgroundColor: "var(--ai)" }}
+                >
+                  <GeminiSparkIcon className="w-3.5 h-3.5" />
+                </span>
+                <input
+                  ref={inputRef}
+                  id="niraj-ai-input"
+                  name="niraj-ai-input"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask anything about Niraj — projects, Figma systems, experience, notice period..."
+                  className="flex-1 min-w-0 bg-transparent text-[13px] text-[var(--fg)] placeholder:text-[var(--soft)] outline-none px-1"
+                />
+                <button
+                  type="submit"
+                  disabled={loading || !input.trim()}
+                  className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-45 transition-opacity shrink-0"
+                  style={{ backgroundColor: "var(--ai)" }}
+                >
+                  <span>Ask AI</span>
+                  <Send size={12} />
+                </button>
+              </form>
+            </div>
+          )}
+        </div>
+
+        {/* Hero Profile Identity Block — exact clean match to aruncrafts.design */}
+        <div className="pad flex items-center gap-4">
+          <img
+            src={NIRAJ.avatar}
+            alt={NIRAJ.name}
+            className="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-[12px] object-cover border border-[var(--line)] shrink-0"
+          />
+          <div className="space-y-1">
+            <h1 className="font-serif text-[36px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
+              {NIRAJ.name}
+            </h1>
+            <div className="text-[13px] text-[var(--muted)] h-5 flex items-center">
+              {NIRAJ.roles[roleIdx]}
+            </div>
+            <div className="flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--soft)]">
+              <MapPin size={11} className="opacity-70" />
+              <span>{NIRAJ.city}</span>
+              <span>·</span>
+              <Clock size={11} className="opacity-70" />
+              <LiveIstClock />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

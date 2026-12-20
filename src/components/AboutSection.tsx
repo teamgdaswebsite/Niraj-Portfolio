@@ -1,135 +1,216 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { NIRAJ } from "@/data/niraj";
-
-const HEADING_WORDS = ["NO", "FLUFF.", "JUST", "GOOD", "DESIGN."];
-
-const PILL_SPRING = {
-  type: "spring" as const,
-  stiffness: 300,
-  damping: 30,
-  mass: 1,
-};
+import { useState } from "react";
+import { ArrowUpRight, Figma, Sparkles, Code2, CheckCircle2 } from "lucide-react";
+import { CREDENTIALS } from "@/data/niraj";
+import { sfx } from "@/lib/sound";
 
 export default function AboutSection() {
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [pinnedKey, setPinnedKey] = useState<string | null>(null);
+  const [widgetPose, setWidgetPose] = useState<"idle" | "hover">("idle");
+
+  const activeKey = pinnedKey || hoveredKey;
+  const activeCred = activeKey ? CREDENTIALS[activeKey] : null;
+
+  const triggerBadge = (k: string) => {
+    setPinnedKey((prev) => (prev === k ? null : k));
+    sfx.play("select");
+  };
+
   return (
-    <section
-      id="about"
-      className="w-full border-t border-[#0E0E0E]/14 px-5 min-[810px]:px-6 min-[1200px]:px-10 py-[72px] min-[810px]:py-[96px] min-[1200px]:py-[120px] flex flex-col items-center gap-[44px] min-[810px]:gap-[56px] min-[1200px]:gap-[72px] bg-white"
-    >
-      {/* Top 2-Column Editorial Split */}
-      <div className="w-full max-w-[1280px] flex flex-col min-[1200px]:flex-row items-start justify-start gap-7 min-[1200px]:gap-16">
-        {/* Left: Badge + Word-Staggered H2 */}
-        <div className="w-full min-[1200px]:flex-1 flex flex-col items-start gap-6">
-          <div className="rounded-full border border-[#0E0E0E] px-[14px] py-[6px]">
-            <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-              About me
-            </p>
-          </div>
+    <section id="about" className="band">
+      <div className="col">
+        <span className="reg-dot tl" />
+        <span className="reg-dot tr" />
+        <span className="reg-dot bl" />
+        <span className="reg-dot br" />
 
-          <h2 className="font-display text-[38px] min-[810px]:text-[56px] min-[1200px]:text-[72px] font-medium uppercase leading-[0.95] tracking-[-0.05em] text-[#0E0E0E] flex flex-wrap gap-x-[0.22em] gap-y-1">
-            {HEADING_WORDS.map((word, idx) => (
-              <span key={word} className="inline-block overflow-hidden">
-                <motion.span
-                  initial={{ opacity: 0.001, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.5 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 200,
-                    damping: 28,
-                    delay: idx * 0.05,
-                  }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.span>
-              </span>
-            ))}
-          </h2>
+        <div className="sec-head border-b border-[var(--line)]">
+          <h2>About</h2>
         </div>
 
-        {/* Right: Uppercase Bio + Interactive Orange-Hover Skill Pills */}
-        <div className="w-full min-[1200px]:flex-1 flex flex-col items-start gap-7 min-[1200px]:pt-[52px]">
-          <p className="text-[13px] font-medium uppercase leading-[1.45] tracking-[0.01em] text-[#0E0E0E] text-pretty">
-            {NIRAJ.aboutBio}
-          </p>
+        <div className="pad relative flex flex-col md:flex-row items-start justify-between gap-6">
+          <ul className="space-y-3.5 text-[14.5px] leading-[1.65] text-[var(--muted)] list-none p-0 m-0 flex-1">
+            <li>
+              <strong className="font-semibold text-[var(--fg)]">
+                Senior UI/UX &amp; Product Designer
+              </strong>{" "}
+              with 3.5+ years shipping end-to-end web, tablet, and mobile products
+              across{" "}
+              <strong className="font-semibold text-[var(--fg)]">
+                HealthTech, Travel &amp; Social Impact
+              </strong>{" "}
+              (ICEM Infonet · Acad Plaza).
+            </li>
 
-          <div className="w-full flex flex-wrap items-start gap-2">
-            {NIRAJ.skills.map((skill) => (
-              <motion.div
-                key={skill}
-                whileHover={{
-                  backgroundColor: "#FF4D17",
-                  borderColor: "#FF4D17",
-                  color: "#FFFFFF",
-                  y: -3,
-                  transition: PILL_SPRING,
-                }}
-                className="rounded-full bg-[#EBEBE8] border border-[#0E0E0E]/14 px-[14px] py-[6px] text-[#0E0E0E] cursor-default select-none transition-colors"
+            <li>
+              Architected a{" "}
+              <button
+                type="button"
+                onMouseEnter={() => setHoveredKey("systems")}
+                onMouseLeave={() => setHoveredKey(null)}
+                onClick={() => triggerBadge("systems")}
+                className="inline-flex items-center gap-1 font-semibold text-[var(--fg)] border-b border-dotted border-[var(--fg)]/60 hover:text-[var(--sel)] cursor-pointer bg-transparent p-0"
               >
-                <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3]">
-                  {skill}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+                <Figma size={13} />
+                100+ component Figma Design System
+              </button>{" "}
+              with Auto-Layout, Variables &amp; Semantic Tokens — cutting
+              design-to-dev handoff time by{" "}
+              <strong className="font-semibold text-[var(--fg)]">~35%</strong> and
+              UI QA rework by ~30%.
+            </li>
 
-          {/* Compact Real Career Track Strip (Matches Swiss Aesthetic) */}
-          <div className="w-full pt-3 border-t border-[#0E0E0E]/14 flex flex-col gap-2 text-[12px] uppercase tracking-[0.02em]">
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-medium text-[#0E0E0E]">
-                Senior UI/UX Designer — ICEM Infonet Pvt. Ltd.
-              </span>
-              <span className="text-[#6E6E6A] shrink-0 tabular-nums">
-                2023 – 2026
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-medium text-[#0E0E0E]">
-                UI/UX Design Intern — Acad Plaza, Bengaluru
-              </span>
-              <span className="text-[#6E6E6A] shrink-0 tabular-nums">
-                2022
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-medium text-[#0E0E0E]">
-                MCA &amp; BCA — Marwari College, Ranchi
-              </span>
-              <span className="text-[#6E6E6A] shrink-0 tabular-nums">
-                2018 – 2024
-              </span>
-            </div>
+            <li>
+              Backed by{" "}
+              <button
+                type="button"
+                onMouseEnter={() => setHoveredKey("research")}
+                onMouseLeave={() => setHoveredKey(null)}
+                onClick={() => triggerBadge("research")}
+                className="inline-flex items-center gap-1 font-semibold text-[var(--fg)] border-b border-dotted border-[var(--fg)]/60 hover:text-[var(--sel)] cursor-pointer bg-transparent p-0"
+              >
+                <Sparkles size={13} />
+                30+ user interviews &amp; 100+ research hours
+              </button>{" "}
+              alongside{" "}
+              <button
+                type="button"
+                onMouseEnter={() => setHoveredKey("accessibility")}
+                onMouseLeave={() => setHoveredKey(null)}
+                onClick={() => triggerBadge("accessibility")}
+                className="inline-flex items-center gap-1 font-semibold text-[var(--fg)] border-b border-dotted border-[var(--fg)]/60 hover:text-[var(--sel)] cursor-pointer bg-transparent p-0"
+              >
+                <CheckCircle2 size={13} />
+                WCAG 2.1 AA Accessibility
+              </button>{" "}
+              standards across Framer, ProtoPie &amp; Miro.
+            </li>
+
+            <li>
+              Computer Science graduate (
+              <button
+                type="button"
+                onMouseEnter={() => setHoveredKey("mca")}
+                onMouseLeave={() => setHoveredKey(null)}
+                onClick={() => triggerBadge("mca")}
+                className="inline-flex items-center gap-1 font-semibold text-[var(--fg)] border-b border-dotted border-[var(--fg)]/60 hover:text-[var(--sel)] cursor-pointer bg-transparent p-0"
+              >
+                <Code2 size={13} />
+                MCA &amp; BCA
+              </button>
+              ) — fluent in Flexbox, responsive constraints, API states, and clean
+              engineering handoffs.
+            </li>
+          </ul>
+
+          {/* Interactive Pixel-Craft Isometric Companion Widget (hover to animate) */}
+          <div
+            onMouseEnter={() => {
+              setWidgetPose("hover");
+              sfx.play("tap");
+            }}
+            onMouseLeave={() => setWidgetPose("idle")}
+            className="w-[156px] h-[180px] shrink-0 rounded-xl border border-[var(--line)] bg-[var(--card)] p-3 flex flex-col items-center justify-between self-center md:self-end cursor-pointer"
+          >
+            <span className="font-mono text-[9.5px] uppercase tracking-wider text-[var(--soft)]">
+              {widgetPose === "hover" ? "shipping tokens..." : "hover sprite"}
+            </span>
+            <svg
+              viewBox="0 0 120 110"
+              className="w-24 h-24 transition-transform duration-300"
+              style={{
+                transform:
+                  widgetPose === "hover"
+                    ? "translateY(-5px) scale(1.06)"
+                    : "translateY(0)",
+              }}
+            >
+              {/* Desk */}
+              <rect
+                x="14"
+                y="84"
+                width="92"
+                height="6"
+                rx="3"
+                fill="var(--line)"
+              />
+              {/* Monitor */}
+              <rect
+                x="30"
+                y="34"
+                width="60"
+                height="40"
+                rx="6"
+                fill="var(--bg)"
+                stroke="var(--fg)"
+                strokeWidth="2.5"
+              />
+              {/* Animated Figma nodes inside screen */}
+              <rect
+                x="38"
+                y="43"
+                width="20"
+                height="10"
+                rx="2"
+                fill={widgetPose === "hover" ? "var(--sel)" : "var(--amber)"}
+              />
+              <rect
+                x="38"
+                y="57"
+                width="44"
+                height="8"
+                rx="2"
+                fill="var(--green)"
+                opacity="0.75"
+              />
+              <circle
+                cx="72"
+                cy="48"
+                r="5"
+                fill={widgetPose === "hover" ? "var(--ai)" : "var(--muted)"}
+              />
+              {/* Stand */}
+              <rect x="54" y="74" width="12" height="10" fill="var(--fg)" />
+            </svg>
+            <span className="font-mono text-[10px] text-[var(--muted)]">
+              Figma ↔ Code
+            </span>
           </div>
         </div>
-      </div>
 
-      {/* Bottom 3-Column Hairline-Top Stats Grid */}
-      <div className="w-full max-w-[1280px] grid grid-cols-1 min-[810px]:grid-cols-3 gap-5 min-[810px]:gap-6">
-        {NIRAJ.stats.map((stat, idx) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{
-              type: "spring",
-              stiffness: 180,
-              damping: 26,
-              delay: idx * 0.08,
-            }}
-            className="border-t border-[#0E0E0E] pt-5 flex flex-col items-start gap-[14px]"
-          >
-            <p className="font-display text-[44px] min-[810px]:text-[52px] min-[1200px]:text-[64px] font-normal leading-none tracking-[-0.05em] text-[#0E0E0E] tabular-nums">
-              {stat.value}
-            </p>
-            <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-              {stat.label}
-            </p>
-          </motion.div>
-        ))}
+        {/* Hover / Pinned Credential Preview Card (Exact Scrimba-style preview) */}
+        {activeCred && (
+          <div className="px-5 sm:px-8 pb-6">
+            <div className="bp-card p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-1 max-w-[500px]">
+                <div className="flex items-center gap-2">
+                  <span className="pill pill-live">CREDENTIAL</span>
+                  <span className="font-mono text-[11px] text-[var(--soft)]">
+                    {activeCred.year} ·{" "}
+                    {pinnedKey ? "Pinned (click term to unpin)" : "Click to pin"}
+                  </span>
+                </div>
+                <div className="text-[14px] font-semibold text-[var(--fg)]">
+                  {activeCred.label} — {activeCred.issuer}
+                </div>
+                <p className="text-[12.5px] text-[var(--muted)] m-0">
+                  {activeCred.detail}
+                </p>
+              </div>
+              <a
+                href={activeCred.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-bp no-underline shrink-0"
+              >
+                <span>Verify</span>
+                <ArrowUpRight size={13} />
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

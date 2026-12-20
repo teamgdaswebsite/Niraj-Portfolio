@@ -1,210 +1,423 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { NIRAJ } from "@/data/niraj";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Copy, Check, ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import { NIRAJ, QUOTES } from "@/data/niraj";
+import { sfx } from "@/lib/sound";
 
-const HOVER_SPRING = {
-  type: "spring" as const,
-  stiffness: 300,
-  damping: 30,
-  mass: 1,
-};
+type DitherMode = "bayer" | "floyd" | "atkinson" | "noise";
+
+const BAYER_4X4 = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+];
 
 export default function Footer() {
-  const scrollToTop = (e: React.MouseEvent) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  const [mode, setMode] = useState<DitherMode>("bayer");
+  const [pixelSize, setPixelSize] = useState(2);
+  const [contrast, setContrast] = useState(12);
+  const [brightness, setBrightness] = useState(0);
+  const [invert, setInvert] = useState(false);
+
+  const [quoteIdx, setQuoteIdx] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const [istTime, setIstTime] = useState("");
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        setIstTime(
+          new Date().toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone: NIRAJ.timeZone,
+            hour12: false,
+          }) + " IST"
+        );
+      } catch {
+        setIstTime("");
+      }
+    };
+    updateClock();
+    const id = setInterval(updateClock, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Load Niraj portrait and render live dithering
+  useEffect(() => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = NIRAJ.avatar;
+    img.onload = () => {
+      imgRef.current = img;
+      drawDither();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const drawDither = () => {
+    const canvas = canvasRef.current;
+    const img = imgRef.current;
+    if (!canvas || !img) return;
+
+    const size = 180;
+    const step = Math.max(1, pixelSize);
+    const cols = Math.floor(size / step);
+    const rows = Math.floor(size / step);
+
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const off = document.createElement("canvas");
+    off.width = cols;
+    off.height = rows;
+    const octx = off.getContext("2d");
+    if (!octx) return;
+    octx.drawImage(img, 0, 0, cols, rows);
+
+    const imgData = octx.getImageData(0, 0, cols, rows);
+    const d = imgData.data;
+    const gray = new Float32Array(cols * rows);
+    const cFactor = (259 * (contrast + 255)) / (255 * (259 - contrast));
+
+    for (let i = 0; i < cols * rows; i++) {
+      const r = d[i * 4];
+      const g = d[i * 4 + 1];
+      const b = d[i * 4 + 2];
+      let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      lum = cFactor * (lum - 128) + 128 + brightness;
+      if (invert) lum = 255 - lum;
+      gray[i] = Math.max(0, Math.min(255, lum));
+    }
+
+    const out = new Uint8Array(cols * rows);
+    if (mode === "bayer") {
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const idx = y * cols + x;
+          const thresh = (BAYER_4X4[y % 4][x % 4] / 16) * 255;
+          out[idx] = gray[idx] > thresh ? 1 : 0;
+        }
+      }
+    } else if (mode === "noise") {
+      for (let i = 0; i < cols * rows; i++) {
+        out[i] = gray[i] > Math.random() * 255 ? 1 : 0;
+      }
+    } else {
+      // Floyd-Steinberg or Atkinson error diffusion
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          const oldVal = gray[i];
+          const newVal = oldVal >= 128 ? 255 : 0;
+          out[i] = newVal === 255 ? 1 : 0;
+          const err = oldVal - newVal;
+
+          const push = (nx: number, ny: number, w: number) => {
+            if (nx >= 0 && nx < cols && ny >= 0 && ny < rows) {
+              gray[ny * cols + nx] += err * w;
+            }
+          };
+
+          if (mode === "floyd") {
+            push(x + 1, y, 7 / 16);
+            push(x - 1, y + 1, 3 / 16);
+            push(x, y + 1, 5 / 16);
+            push(x + 1, y + 1, 1 / 16);
+          } else {
+            const w = 1 / 8;
+            push(x + 1, y, w);
+            push(x + 2, y, w);
+            push(x - 1, y + 1, w);
+            push(x, y + 1, w);
+            push(x + 1, y + 1, w);
+            push(x, y + 2, w);
+          }
+        }
+      }
+    }
+
+    const styles = getComputedStyle(document.documentElement);
+    const fg = styles.getPropertyValue("--fg").trim() || "#f5f5f4";
+    const bg = styles.getPropertyValue("--bg").trim() || "#0a0a0a";
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = fg;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        if (out[y * cols + x]) {
+          ctx.fillRect(x * step, y * step, step, step);
+        }
+      }
+    }
   };
 
+  useEffect(() => {
+    drawDither();
+    const obs = new MutationObserver(() => drawDither());
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => obs.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, pixelSize, contrast, brightness, invert]);
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(NIRAJ.email);
+    setCopied(true);
+    sfx.play("copy");
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const resetDither = () => {
+    setMode("bayer");
+    setPixelSize(2);
+    setContrast(12);
+    setBrightness(0);
+    setInvert(false);
+    sfx.play("tap");
+  };
+
+  const q = QUOTES[quoteIdx];
+
   return (
-    <footer
-      id="contact"
-      className="w-full border-t border-[#0E0E0E]/14 px-5 min-[810px]:px-6 min-[1200px]:px-10 pt-[72px] min-[810px]:pt-[96px] min-[1200px]:pt-[120px] pb-6 min-[810px]:pb-7 min-[1200px]:pb-8 flex flex-col items-center gap-[36px] min-[810px]:gap-[44px] min-[1200px]:gap-[56px] bg-white"
-    >
-      {/* Say Hi Pill */}
-      <div className="rounded-full border border-[#0E0E0E] px-[14px] py-[6px]">
-        <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-          Say hi
-        </p>
-      </div>
+    <footer className="w-full">
+      <div className="spacer" />
 
-      {/* Giant 150px 2-Line Swiss Display Lockup */}
-      <div className="w-full max-w-[1280px] flex flex-col items-center justify-start gap-0">
-        {/* Line 1: GOT AN IDEA? + Mirrored Floating Speech Bubble */}
-        <div className="flex items-center justify-center gap-3 min-[810px]:gap-[18px]">
-          <h2 className="font-display text-[44px] min-[810px]:text-[96px] min-[1200px]:text-[150px] font-medium uppercase leading-[0.9] tracking-[-0.06em] text-[#0E0E0E] whitespace-nowrap">
-            GOT AN IDEA?
-          </h2>
+      {/* Interactive Dithered Quote Playground */}
+      <section className="band">
+        <div className="col">
+          <span className="reg-dot tl" />
+          <span className="reg-dot tr" />
+          <span className="reg-dot bl" />
+          <span className="reg-dot br" />
 
-          {/* Exact Speech Bubble SVG bobbing y: -6, rotate: -8deg, 1.4s mirror */}
-          <motion.div
-            animate={{ y: [0, -6], rotate: [0, -8] }}
-            transition={{
-              duration: 1.4,
-              ease: [0.44, 0, 0.56, 1],
-              repeat: Infinity,
-              repeatType: "mirror",
-            }}
-            className="w-[40px] h-[40px] min-[810px]:w-[72px] min-[810px]:h-[72px] min-[1200px]:w-[104px] min-[1200px]:h-[104px] flex items-center justify-center shrink-0"
-          >
-            <svg
-              viewBox="0 0 100 100"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-full"
-              aria-hidden="true"
-            >
-              <path
-                d="M50 8C26 8 8 24 8 45c0 11 5 21 14 28l-4 19 20-11c4 1 8 1 12 1 24 0 42-16 42-37S74 8 50 8z"
-                fill="none"
-                stroke="#0E0E0E"
-                strokeWidth="7"
-              />
-              <circle cx="32" cy="45" r="6" fill="#0E0E0E" />
-              <circle cx="50" cy="45" r="6" fill="#0E0E0E" />
-              <circle cx="68" cy="45" r="6" fill="#0E0E0E" />
-            </svg>
-          </motion.div>
+          <div className="pad grid grid-cols-1 md:grid-cols-[190px_1fr] gap-6 items-start">
+            {/* Live Dithered Portrait */}
+            <div className="space-y-2">
+              <div className="w-[180px] h-[180px] rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--card)]">
+                <canvas ref={canvasRef} className="w-full h-full block" />
+              </div>
+              <div className="font-mono text-[10px] text-[var(--soft)]">
+                {NIRAJ.name} · live dithered
+              </div>
+            </div>
+
+            {/* Quote Carousel + Live Dither Controls */}
+            <div className="space-y-4 min-w-0">
+              <div className="space-y-2">
+                <blockquote
+                  id="qt"
+                  className="font-serif italic text-[23px] sm:text-[25px] leading-[1.35] text-[var(--fg)] m-0"
+                >
+                  &ldquo;{q.text}&rdquo;
+                </blockquote>
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <span className="font-mono text-[11.5px] text-[var(--muted)]">
+                    — {q.author}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuoteIdx((i) => (i - 1 + QUOTES.length) % QUOTES.length);
+                        sfx.play("tap");
+                      }}
+                      aria-label="Previous quote"
+                      className="ibtn w-7 h-7"
+                    >
+                      <ArrowLeft size={12} />
+                    </button>
+                    <span className="font-mono text-[11px] tabular-nums text-[var(--soft)] px-1">
+                      0{quoteIdx + 1} / 0{QUOTES.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuoteIdx((i) => (i + 1) % QUOTES.length);
+                        sfx.play("tap");
+                      }}
+                      aria-label="Next quote"
+                      className="ibtn w-7 h-7"
+                    >
+                      <ArrowRight size={12} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Dither Controls */}
+              <div className="bp-card p-3 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap gap-1">
+                    {(["bayer", "floyd", "atkinson", "noise"] as DitherMode[]).map(
+                      (m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => {
+                            setMode(m);
+                            sfx.play("tap");
+                          }}
+                          className={`px-2.5 py-1 rounded text-[11px] font-mono uppercase cursor-pointer ${
+                            mode === m
+                              ? "bg-[var(--fg)] text-[var(--bg)] font-semibold"
+                              : "bg-[var(--chip)] text-[var(--muted)]"
+                          }`}
+                        >
+                          {m}
+                        </button>
+                      )
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInvert((v) => !v);
+                        sfx.play("tap");
+                      }}
+                      className={`px-2 py-1 rounded text-[10.5px] font-mono border border-[var(--line)] cursor-pointer ${
+                        invert
+                          ? "bg-[var(--fg)] text-[var(--bg)]"
+                          : "text-[var(--muted)]"
+                      }`}
+                    >
+                      Invert
+                    </button>
+                    <button
+                      type="button"
+                      onClick={resetDither}
+                      title="Reset dither"
+                      className="p-1 rounded border border-[var(--line)] text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer"
+                    >
+                      <RotateCcw size={12} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 text-[10.5px] font-mono text-[var(--soft)]">
+                  <label className="flex flex-col gap-1">
+                    <span>Pixel ({pixelSize}px)</span>
+                    <input
+                      type="range"
+                      min={1}
+                      max={8}
+                      value={pixelSize}
+                      onChange={(e) => setPixelSize(Number(e.target.value))}
+                      className="accent-[var(--fg)]"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span>Contrast ({contrast})</span>
+                    <input
+                      type="range"
+                      min={-100}
+                      max={100}
+                      value={contrast}
+                      onChange={(e) => setContrast(Number(e.target.value))}
+                      className="accent-[var(--fg)]"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span>Bright ({brightness})</span>
+                    <input
+                      type="range"
+                      min={-100}
+                      max={100}
+                      value={brightness}
+                      onChange={(e) => setBrightness(Number(e.target.value))}
+                      className="accent-[var(--fg)]"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Line 2: Giant Right Arrow + LET'S TALK. */}
-        <div className="flex items-center justify-center gap-3 min-[810px]:gap-[22px]">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#0E0E0E"
-            strokeWidth="1.6"
-            className="w-[36px] h-[36px] min-[810px]:w-[64px] min-[810px]:h-[64px] min-[1200px]:w-[96px] min-[1200px]:h-[96px] shrink-0"
-            aria-hidden="true"
-          >
-            <path d="M3 12h17M13 5l7 7-7 7" />
-          </svg>
-          <h2 className="font-display text-[44px] min-[810px]:text-[96px] min-[1200px]:text-[150px] font-medium uppercase leading-[0.9] tracking-[-0.06em] text-[#0E0E0E] whitespace-nowrap">
-            LET’S TALK.
-          </h2>
-        </div>
-      </div>
+      <div className="spacer" />
 
-      {/* Start a Project Center Pill Button */}
-      <motion.a
-        href={`mailto:${NIRAJ.email}`}
-        whileHover={{
-          backgroundColor: "#FF4D17",
-          scale: 1.04,
-          transition: HOVER_SPRING,
-        }}
-        whileTap={{ scale: 0.97, transition: HOVER_SPRING }}
-        className="inline-flex items-center gap-3 rounded-full bg-[#0E0E0E] px-7 py-4 text-white cursor-pointer"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="2"
-          className="w-[18px] h-[18px] shrink-0"
-          aria-hidden="true"
-        >
-          <path d="M3 12h17M13 5l7 7-7 7" />
-        </svg>
-        <span className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-white">
-          Start a project
-        </span>
-      </motion.a>
+      {/* Contact & 4-Column Social Strip */}
+      <section id="contact" className="band band-bottom">
+        <div className="col">
+          <span className="reg-dot tl" />
+          <span className="reg-dot tr" />
+          <span className="reg-dot bl" />
+          <span className="reg-dot br" />
 
-      {/* 4-Column Hairline-Top Info Grid */}
-      <div className="w-full max-w-[1280px] border-t border-[#0E0E0E]/14 pt-8 grid grid-cols-2 min-[1200px]:grid-cols-4 gap-6">
-        {/* Col 1: Quip */}
-        <div className="flex flex-col items-start gap-[10px]">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#0E0E0E"
-            strokeWidth="2"
-            className="w-[22px] h-[22px] shrink-0"
-            aria-hidden="true"
-          >
-            <path d="M3 12h17M13 5l7 7-7 7" />
-          </svg>
-          <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.4] text-[#0E0E0E]">
-            {NIRAJ.footerQuip}
-          </p>
-        </div>
+          <div className="sec-head border-b border-[var(--line)] flex-wrap">
+            <h2>Contact</h2>
+            <div className="flex items-center gap-2">
+              <a
+                href={`mailto:${NIRAJ.email}`}
+                className="font-mono text-[12.5px] text-[var(--fg)] hover:underline no-underline"
+              >
+                {NIRAJ.email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                title="Copy email"
+                aria-label="Copy email"
+                className="ibtn w-7 h-7"
+              >
+                {copied ? (
+                  <Check size={12} style={{ color: "var(--green)" }} />
+                ) : (
+                  <Copy size={12} />
+                )}
+              </button>
+            </div>
+          </div>
 
-        {/* Col 2: Social Tilted-Hover Pills */}
-        <div className="flex flex-col items-start gap-3">
-          <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-            Social
-          </p>
-          <div className="flex flex-wrap items-center gap-[6px]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-[var(--line)] border-b border-[var(--line)]">
             {[
-              { label: "IN", href: NIRAJ.linkedin, ext: true },
-              { label: "BE", href: NIRAJ.behance, ext: true },
-              { label: "CV", href: NIRAJ.resumeUrl, ext: true },
-              { label: "EM", href: `mailto:${NIRAJ.email}`, ext: false },
+              { label: "LinkedIn", href: NIRAJ.linkedin, icon: "↗", ext: true },
+              { label: "Behance", href: NIRAJ.behance, icon: "↗", ext: true },
+              { label: "X / Twitter", href: NIRAJ.twitter, icon: "↗", ext: true },
+              { label: "Résumé", href: NIRAJ.resumeUrl, icon: "↓", ext: true },
             ].map((item) => (
-              <motion.a
+              <a
                 key={item.label}
                 href={item.href}
                 target={item.ext ? "_blank" : undefined}
                 rel={item.ext ? "noopener noreferrer" : undefined}
-                whileHover={{
-                  backgroundColor: "#FF4D17",
-                  borderColor: "#FF4D17",
-                  color: "#FFFFFF",
-                  rotate: -6,
-                  y: -3,
-                  transition: HOVER_SPRING,
-                }}
-                className="rounded-full border border-[#0E0E0E] px-3 py-1 text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E] cursor-pointer transition-colors"
+                onClick={() => sfx.play("open")}
+                className="px-5 py-5 flex items-center justify-between text-[13px] font-medium text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline"
               >
-                {item.label}
-              </motion.a>
+                <span>{item.label}</span>
+                {item.icon === "↗" ? (
+                  <ArrowUpRight size={14} className="text-[var(--soft)]" />
+                ) : (
+                  <span className="font-mono text-[12px] text-[var(--soft)]">
+                    ↓
+                  </span>
+                )}
+              </a>
             ))}
           </div>
-        </div>
 
-        {/* Col 3: Contacts */}
-        <div className="flex flex-col items-start gap-3">
-          <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-            Contacts
-          </p>
-          <a
-            href={`mailto:${NIRAJ.email}`}
-            className="link-accent text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] break-all"
-          >
-            {NIRAJ.email}
-          </a>
-          <a
-            href={`tel:${NIRAJ.phone}`}
-            className="link-accent text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3]"
-          >
-            {NIRAJ.phone}
-          </a>
+          {/* Colophon */}
+          <div className="px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono text-[var(--soft)]">
+            <span>Designed &amp; built for {NIRAJ.name}</span>
+            <span>{NIRAJ.copyright}</span>
+            <span>
+              {NIRAJ.city} · {istTime}
+            </span>
+          </div>
         </div>
-
-        {/* Col 4: Location */}
-        <div className="flex flex-col items-start gap-3">
-          <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-            Location
-          </p>
-          <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.4] text-[#0E0E0E]">
-            {NIRAJ.location}
-          </p>
-        </div>
-      </div>
-
-      {/* Bottom Copyright & Back to Top Bar */}
-      <div className="w-full max-w-[1280px] flex flex-col min-[810px]:flex-row items-start min-[810px]:items-center justify-between gap-[10px]">
-        <p className="text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] text-[#0E0E0E]">
-          {NIRAJ.copyright}
-        </p>
-        <a
-          href="#top"
-          onClick={scrollToTop}
-          className="link-accent text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] cursor-pointer"
-        >
-          BACK TO TOP ↑
-        </a>
-      </div>
+      </section>
     </footer>
   );
 }

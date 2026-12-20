@@ -2,144 +2,143 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Search, Sun, Moon, Volume2, VolumeX } from "lucide-react";
 import { NIRAJ } from "@/data/niraj";
+import { sfx } from "@/lib/sound";
 
-const WEATHER_LABELS: Record<number, string> = {
-  0: "Clear",
-  1: "Mostly clear",
-  2: "Partly cloudy",
-  3: "Overcast",
-  45: "Fog",
-  48: "Fog",
-  51: "Drizzle",
-  53: "Drizzle",
-  55: "Drizzle",
-  61: "Light rain",
-  63: "Rain",
-  65: "Heavy rain",
-  71: "Snow",
-  73: "Snow",
-  75: "Snow",
-  80: "Showers",
-  81: "Showers",
-  82: "Heavy showers",
-  95: "Thunderstorm",
-  96: "Thunderstorm",
-  99: "Thunderstorm",
-};
-
-function LiveWeatherClock() {
-  const [weather, setWeather] = useState<{ temp: number; code: number } | null>(
-    null
-  );
-  const [timeStr, setTimeStr] = useState<string>("");
+export default function Navbar({
+  onOpenPalette,
+}: {
+  onOpenPalette?: () => void;
+}) {
+  const pathname = usePathname();
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [soundOn, setSoundOn] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    const loadWeather = () => {
-      fetch(
-        `https://api.open-meteo.com/v1/forecast?latitude=${NIRAJ.latitude}&longitude=${NIRAJ.longitude}&current=temperature_2m,weather_code`
-      )
-        .then((r) => r.json())
-        .then((d) => {
-          if (active && d?.current) {
-            setWeather({
-              temp: Math.round(d.current.temperature_2m),
-              code: d.current.weather_code,
-            });
-          }
-        })
-        .catch(() => {});
-    };
-    loadWeather();
-    const wInterval = setInterval(loadWeather, 600000);
-
-    const tickTime = () => {
-      try {
-        setTimeStr(
-          new Date().toLocaleTimeString("en-GB", {
-            hour: "2-digit",
-            minute: "2-digit",
-            timeZone: NIRAJ.timeZone,
-          })
-        );
-      } catch {
-        setTimeStr("");
-      }
-    };
-    tickTime();
-    const tInterval = setInterval(tickTime, 30000);
-
-    return () => {
-      active = false;
-      clearInterval(wInterval);
-      clearInterval(tInterval);
-    };
+    const cur = document.documentElement.getAttribute("data-theme");
+    if (cur === "light" || cur === "dark") setTheme(cur);
   }, []);
 
-  const tempLabel = weather ? `${weather.temp}°C` : "--°";
-  const condLabel = weather ? WEATHER_LABELS[weather.code] ?? "" : "Loading";
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("nk-theme", next);
+    } catch {}
+    sfx.play("theme");
+  };
+
+  const toggleSound = () => {
+    const on = sfx.toggle();
+    setSoundOn(on);
+  };
+
+  const openCmd = () => {
+    sfx.play("open");
+    if (onOpenPalette) onOpenPalette();
+    else window.dispatchEvent(new CustomEvent("open-cmd-palette"));
+  };
+
+  const navItems = [
+    { label: "Home", href: "/#banner", active: pathname === "/" },
+    { label: "Systems", href: "/#tools", active: false },
+    {
+      label: "UX Case Studies",
+      href: "/#work",
+      active: pathname?.startsWith("/work"),
+    },
+    { label: "Writing", href: "/#writing", active: false },
+  ];
 
   return (
-    <div className="flex items-center gap-[10px] whitespace-nowrap text-[#0E0E0E] uppercase tracking-[0.02em] text-[12px] leading-[1.3] font-medium">
-      <span className="w-[8px] h-[8px] rounded-full bg-[#FF4D17] inline-block shrink-0" />
-      <span>{NIRAJ.city}</span>
-      <span className="opacity-35">/</span>
-      <span className="tabular-nums">{tempLabel}</span>
-      <span className="opacity-60">{condLabel}</span>
-      {timeStr && (
-        <>
-          <span className="opacity-35">/</span>
-          <span className="tabular-nums">{timeStr}</span>
-        </>
-      )}
-    </div>
-  );
-}
-
-export default function Navbar() {
-  return (
-    <nav
-      aria-label="Primary Navigation"
-      className="sticky top-0 z-50 w-full flex flex-col md:flex-row items-center justify-start gap-5 px-6 md:px-10 py-[18px] md:py-[22px] backdrop-blur-[12px]"
-      style={{ backgroundColor: "rgba(235, 235, 232, 0.82)" }}
+    <header
+      className="sticky top-0 z-40 w-full h-[60px] border-b border-[var(--line)] backdrop-blur-[12px]"
+      style={{ backgroundColor: "var(--header-bg)" }}
     >
-      {/* Left Name Wordmark */}
-      <div className="flex-none">
+      <div className="max-w-[760px] h-full mx-auto px-5 sm:px-8 border-l border-r border-dashed border-[var(--line)] grid grid-cols-[auto_1fr_auto] items-center gap-4">
         <Link
           href="/"
-          className="link-accent font-display text-[18px] font-medium uppercase tracking-[-0.03em] leading-none whitespace-nowrap"
+          onClick={() => sfx.play("tap")}
+          className="font-serif text-[24px] leading-none tracking-[0.01em] text-[var(--fg)] no-underline hover:opacity-80 transition-opacity"
         >
-          {NIRAJ.name}
+          {NIRAJ.brand}
         </Link>
-      </div>
 
-      {/* Center Live Bangalore Weather + Clock */}
-      <div className="hidden md:flex flex-1 items-center justify-center">
-        <LiveWeatherClock />
-      </div>
+        <nav
+          aria-label="Primary"
+          className="hidden sm:flex items-center justify-center gap-5"
+        >
+          {navItems.map((it) => (
+            <Link
+              key={it.label}
+              href={it.href}
+              onClick={() => sfx.play("tap")}
+              className={`text-[13px] py-1 transition-colors no-underline ${
+                it.active
+                  ? "text-[var(--fg)] font-semibold border-b-[1.5px] border-[var(--fg)]"
+                  : "text-[var(--muted)] hover:text-[var(--fg)]"
+              }`}
+            >
+              {it.label}
+            </Link>
+          ))}
+        </nav>
 
-      {/* Right Navigation Links */}
-      <div className="flex items-center gap-6">
-        <a
-          href="/#work"
-          className="link-accent text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] whitespace-nowrap"
-        >
-          WORK
-        </a>
-        <a
-          href="/#about"
-          className="link-accent text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] whitespace-nowrap"
-        >
-          ABOUT
-        </a>
-        <a
-          href="/#contact"
-          className="link-accent text-[12px] font-medium uppercase tracking-[0.02em] leading-[1.3] whitespace-nowrap"
-        >
-          CONTACT
-        </a>
+        <div className="flex items-center justify-end gap-2 ml-auto sm:ml-0">
+          <button
+            type="button"
+            onClick={openCmd}
+            title="Search (⌘K)"
+            aria-label="Open command palette"
+            className="ibtn"
+          >
+            <Search size={14} />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleSound}
+            title={soundOn ? "Mute UI sounds" : "Enable 8-bit UI sounds"}
+            aria-label="Toggle sound"
+            className="ibtn"
+            style={
+              soundOn
+                ? { borderColor: "var(--green)", color: "var(--green)" }
+                : undefined
+            }
+          >
+            {soundOn ? (
+              <span className="flex items-end gap-[2px] h-3">
+                <span className="w-[2px] h-full bg-[var(--green)] eq-bar" />
+                <span
+                  className="w-[2px] h-full bg-[var(--green)] eq-bar"
+                  style={{ animationDelay: "0.2s" }}
+                />
+                <span
+                  className="w-[2px] h-full bg-[var(--green)] eq-bar"
+                  style={{ animationDelay: "0.4s" }}
+                />
+              </span>
+            ) : (
+              <Volume2 size={14} />
+            )}
+            <span className="sr-only">{soundOn ? <Volume2 /> : <VolumeX />}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title="Toggle Light / Dark theme"
+            aria-label="Toggle theme"
+            className="ibtn"
+          >
+            {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }
