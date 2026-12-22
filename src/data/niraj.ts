@@ -8,6 +8,7 @@ export interface ProjectCaseStudy {
   slug: string;
   index: string;
   title: string;
+  cardTitle?: string;
   titleLines: [string, string];
   category: string;
   badge: string;
@@ -138,6 +139,73 @@ export const CREDENTIALS: Record<string, CredentialItem> = {
     verifyUrl: "https://www.linkedin.com/in/niiraj",
   },
 };
+
+export interface LiveProjectItem {
+  slug: string;
+  name: string;
+  description: string;
+  url: string;
+  screenshot: string;
+  category: string;
+  badge: string;
+  caption: string;
+  featured?: boolean;
+}
+
+export const LIVE_PROJECTS: LiveProjectItem[] = [
+  {
+    slug: "gudtree",
+    name: "GudTree",
+    description:
+      "Clean-eating & healthy snacking label-audit platform for India",
+    url: "https://www.gudtree.in/",
+    screenshot: "/projects/gudtree.png",
+    category: "FOOD & HEALTH",
+    badge: "LIVE PROJECT",
+    caption: "Designed, built & shipped live",
+    featured: true,
+  },
+  {
+    slug: "apexchief",
+    name: "ApexChief",
+    description: "Business, technology & global news platform",
+    url: "https://www.apexchief.com/",
+    screenshot: "/projects/apexchief.png",
+    category: "MEDIA & NEWS",
+    badge: "LIVE PROJECT",
+    caption: "Designed, built & shipped live",
+  },
+  {
+    slug: "memories-by-hemant",
+    name: "Memories by Hemant",
+    description: "Photography website",
+    url: "https://www.memoriesbyhemant.in/",
+    screenshot: "/projects/memoriesbyhemant.png",
+    category: "PHOTOGRAPHY",
+    badge: "LIVE PROJECT",
+    caption: "Designed, built & shipped live",
+  },
+  {
+    slug: "sunil-photography",
+    name: "Sunil Photography",
+    description: "Photography website",
+    url: "https://sunil-photography-patawa.vercel.app/",
+    screenshot: "/projects/sunil-photography.png",
+    category: "PHOTOGRAPHY",
+    badge: "LIVE PROJECT",
+    caption: "Designed, built & shipped live",
+  },
+  {
+    slug: "ganesha-digital-marketing-course",
+    name: "Ganesha Digital Marketing Course",
+    description: "Course landing page",
+    url: "https://digital-marketing-eight-sand.vercel.app/",
+    screenshot: "/projects/ganesha-digital.png",
+    category: "EDTECH LANDING",
+    badge: "LIVE PROJECT",
+    caption: "Designed, built & shipped live",
+  },
+];
 
 export const LIVE_TOOLS: LiveToolItem[] = [
   {
@@ -364,6 +432,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     slug: "di-health-hospital-system",
     index: "02",
     title: "DI Health HMS",
+    cardTitle: "Hospital Patient Management System – Tablet & Web App",
     titleLines: ["DI Health", "Hospital OS"],
     category: "HEALTHCARE OS",
     badge: "CASE STUDY",
@@ -497,6 +566,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     slug: "hourly-rooms",
     index: "03",
     title: "Hourly Rooms",
+    cardTitle: "Hotel Booking UI/UX Case Study",
     titleLines: ["Hourly", "Rooms"],
     category: "TRAVEL & BOOKING",
     badge: "UX CASE STUDY",
@@ -619,6 +689,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     slug: "umeed-foundation",
     index: "04",
     title: "Umeed Foundation",
+    cardTitle: "Donation & Ambulance App UI/UX Case Study",
     titleLines: ["Umeed", "Foundation"],
     category: "SOS & DONATION",
     badge: "UX CASE STUDY",
@@ -741,6 +812,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     slug: "jivdani-hospital",
     index: "05",
     title: "Jivdani Hospital",
+    cardTitle: "Hospital App UI Case Study",
     titleLines: ["Jivdani", "Hospital"],
     category: "WEB & MOBILE UI",
     badge: "UX CASE STUDY",

@@ -91,7 +91,7 @@ export default async function CaseStudyPage({
                 href="/#work"
                 className="font-mono text-[12px] text-[var(--muted)] hover:text-[var(--fg)] no-underline"
               >
-                ← UX Case Studies
+                ← Projects
               </Link>
               <span className="pill tabular-nums">
                 {project.index} / 0{PROJECTS.length}

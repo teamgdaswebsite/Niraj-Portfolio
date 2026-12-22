@@ -19,19 +19,25 @@ export default function SmoothScroll() {
     rafId = requestAnimationFrame(raf);
 
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as HTMLElement | null)?.closest("a[href^='#']");
+      const link = (e.target as HTMLElement | null)?.closest("a[href]");
       if (!link) return;
-      const href = link.getAttribute("href");
-      if (!href || href === "#") return;
-      if (href === "#top") {
+      const rawHref = link.getAttribute("href");
+      if (!rawHref) return;
+      const hash = rawHref.startsWith("#")
+        ? rawHref
+        : rawHref.startsWith("/#") && window.location.pathname === "/"
+        ? rawHref.slice(1)
+        : "";
+      if (!hash || hash === "#") return;
+      if (hash === "#top") {
         e.preventDefault();
         lenis.scrollTo(0, { duration: 1.1 });
         return;
       }
-      const target = document.querySelector(href);
+      const target = document.querySelector(hash);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target as HTMLElement, { offset: -64, duration: 1.1 });
+        lenis.scrollTo(target as HTMLElement, { offset: -68, duration: 1.1 });
       }
     };
 

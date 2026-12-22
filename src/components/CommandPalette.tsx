@@ -14,7 +14,7 @@ import {
   Mail,
   Activity,
 } from "lucide-react";
-import { LIVE_TOOLS, NIRAJ, PROJECTS, WRITING_POSTS } from "@/data/niraj";
+import { LIVE_PROJECTS, LIVE_TOOLS, NIRAJ, PROJECTS, WRITING_POSTS } from "@/data/niraj";
 import { sfx } from "@/lib/sound";
 
 interface CmdItem {
@@ -116,6 +116,17 @@ export default function CommandPalette() {
           router.push(`/work/${p.slug}`);
         },
       })),
+      ...LIVE_PROJECTS.map((lp) => ({
+        id: "live-" + lp.slug,
+        group: "Live Projects",
+        title: lp.name,
+        subtitle: lp.description,
+        action: () => {
+          setOpen(false);
+          sfx.play("open");
+          window.open(lp.url, "_blank");
+        },
+      })),
       ...LIVE_TOOLS.map((t) => ({
         id: "tool-" + t.id,
         group: "Systems & Builds",
@@ -149,8 +160,8 @@ export default function CommandPalette() {
       {
         id: "sec-work",
         group: "Sections",
-        title: "Jump to UX Case Studies",
-        subtitle: "4 full case studies",
+        title: "Jump to Projects",
+        subtitle: "Case studies & live shipped projects",
         action: () => goHash("#work"),
       },
       {
@@ -214,7 +225,7 @@ export default function CommandPalette() {
 
   const railLinks = [
     { id: "about", label: "About", icon: Layers },
-    { id: "work", label: "Case Studies", icon: BookOpen },
+    { id: "work", label: "Projects", icon: BookOpen },
     { id: "writing", label: "Writing", icon: FileDown },
     { id: "github", label: "Activity", icon: Activity },
     { id: "contact", label: "Contact", icon: Mail },
