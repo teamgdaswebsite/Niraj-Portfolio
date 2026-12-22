@@ -7,6 +7,7 @@ import { PROJECTS, LIVE_PROJECTS } from "@/data/niraj";
 import { sfx } from "@/lib/sound";
 
 const CASE_STUDY_SLUGS = [
+  "caregiver-os",
   "di-health-hospital-system",
   "umeed-foundation",
   "hourly-rooms",
@@ -151,7 +152,11 @@ export default function WorkSection() {
                     <img
                       src={featuredCase.coverImage}
                       alt={featuredCase.cardTitle ?? featuredCase.title}
-                      className="w-full h-full object-cover object-top rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
+                      className={
+                        featuredCase.interactiveUrl
+                          ? "h-full w-auto max-w-full object-contain rounded-xl border border-[var(--line)] shadow-sm group-hover:scale-[1.03] transition-transform duration-500"
+                          : "w-full h-full object-cover object-top rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
+                      }
                     />
                   </div>
 
@@ -189,7 +194,7 @@ export default function WorkSection() {
                 </Link>
               )}
 
-              {/* Remaining 3 Case Studies + Behance Archive Card */}
+              {/* Remaining 4 Case Studies + Full-Width Behance Archive Card */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {restCases.map((proj) => (
                   <Link
@@ -248,7 +253,7 @@ export default function WorkSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => sfx.play("open")}
-                  className="bp-card p-5 flex flex-col justify-between gap-4 no-underline group"
+                  className="bp-card sm:col-span-2 p-5 flex flex-col justify-between gap-4 no-underline group"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">

@@ -2,7 +2,7 @@ import { MapPin, Clock } from "lucide-react";
 
 const HIGHLIGHTS = [
   { label: "Experience", value: "3.5+ Years" },
-  { label: "Shipped", value: "10 Live · 4 Case Studies" },
+  { label: "Shipped", value: "10 Live · 5 Case Studies" },
   { label: "Background", value: "MCA & BCA · Figma" },
   { label: "Availability", value: "15 Days Notice" },
 ];
@@ -49,7 +49,7 @@ export default function AboutSection() {
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
                 With a Computer Science background (<strong className="font-semibold text-[var(--fg)]">MCA &amp; BCA</strong>), I work closely with developers and have designed and shipped{" "}
-                <strong className="font-semibold text-[var(--fg)]">10 live websites</strong> and <strong className="font-semibold text-[var(--fg)]">4 detailed UX case studies</strong>.
+                <strong className="font-semibold text-[var(--fg)]">10 live websites</strong> and <strong className="font-semibold text-[var(--fg)]">5 detailed UX case studies</strong>.
               </span>
             </li>
           </ul>

@@ -54,7 +54,9 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
 2. UI/UX Design Intern — Acad Plaza, Bengaluru (Mar 2022 – Aug 2022 | 6 months)
    - Designed 25+ responsive web & mobile screens, structured user flows, and built interactive Figma prototypes for student onboarding within tight Agile sprints.
 
-=== 4 FULL PUBLISHED CASE STUDIES (ON PORTFOLIO & BEHANCE) ===
+=== 5 FULL PUBLISHED CASE STUDIES (ON PORTFOLIO & BEHANCE) ===
+0. Caregiver — Remote Family Care OS (/work/caregiver-os)
+   - Flutter + Supabase + Gemini Vision & Groq AI family health OS unifying 13 care modules (63 Dart files, 19/19 QA tests passing).
 1. DI Health HMS — Hospital Patient Management System (/work/di-health-hospital-system)
    - Client: Dhakad Innovation | Duration: 7 weeks | Role: Lead UI/UX & Product Designer
    - Problem: Clinics struggled with paper slips, manual token queues, and silos across receptionists, doctors, lab techs, pharmacists, and patients.
