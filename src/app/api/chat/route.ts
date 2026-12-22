@@ -80,12 +80,17 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
    - Solution: 8 patient-first modules (hero doctor search, specialist carousel with visible fees, 82-test ₹1,799 checkup cards, WhatsApp consult CTAs, 24x7 SOS access) built for <2-minute booking.
    - Result: Task completion across age groups climbed from 52% to 95%.
 
-=== 5 LIVE SHIPPED PROJECTS ===
+=== 10 LIVE SHIPPED PROJECTS ===
 1. GudTree — https://www.gudtree.in/ (Clean-eating & healthy snacking label-audit platform for India)
 2. ApexChief — https://www.apexchief.com/ (Business, technology & global news platform)
 3. Memories by Hemant — https://www.memoriesbyhemant.in/ (Photography website)
 4. Sunil Photography — https://sunil-photography-patawa.vercel.app/ (Photography website)
 5. Ganesha Digital Marketing Course — https://digital-marketing-eight-sand.vercel.app/ (Course landing page)
+6. Ortho Doc Madvin — https://ortho-doc-madvin.vercel.app/ (Orthopaedic doctor website)
+7. Asutosh Photography — https://www.asutoshphotography.com/ (Photography website)
+8. Ganesha DigiAds — https://www.ganeshadigiads.in/ (Digital marketing agency website)
+9. Sharthak Studio — https://sharthakstudio.com/ (Studio website)
+10. Gaya Ji Pind Sewa — https://gayajipindsewa.com/ (Pind daan sewa website, Gaya)
 
 === CORE SKILLS, TOOLS & EDUCATION ===
 - Design & UX: Product Design, End-to-End UX Research, Information Architecture, User Flows, Wireframing, Interactive Prototyping, Usability Testing, Competitive Audits, Heuristic Evaluation, Conversion Optimization, Micro-interactions, UX Writing.
@@ -122,12 +127,13 @@ function localFallbackReply(question: string): string {
       "To solve tablet screen limits and clinic Wi-Fi sync lag, he replaced nested Rx screens with a two-pane Dose 1/Dose 2 slide-over drawer and WhatsApp/print summaries — targeting 30–40% shorter OPD waits and 50% faster pharmacy dispensing."
     );
   }
-  if (q.includes("live") || q.includes("gudtree") || q.includes("apex") || q.includes("hemant") || q.includes("sunil") || q.includes("ganesha") || q.includes("website")) {
+  if (q.includes("live") || q.includes("gudtree") || q.includes("apex") || q.includes("hemant") || q.includes("sunil") || q.includes("ganesha") || q.includes("ortho") || q.includes("madvin") || q.includes("asutosh") || q.includes("sharthak") || q.includes("pind") || q.includes("gaya") || q.includes("website")) {
     return (
-      "Niraj has designed, built & shipped 5 live websites: " +
-      "GudTree (gudtree.in — label-audit platform), ApexChief (apexchief.com — business & tech news), " +
-      "Memories by Hemant (memoriesbyhemant.in), Sunil Photography (sunil-photography-patawa.vercel.app), " +
-      "and Ganesha Digital Marketing Course (digital-marketing-eight-sand.vercel.app)."
+      "Niraj has designed, built & shipped 10 live websites: " +
+      "GudTree (gudtree.in), ApexChief (apexchief.com), Memories by Hemant (memoriesbyhemant.in), " +
+      "Sunil Photography (sunil-photography-patawa.vercel.app), Ganesha Digital Marketing Course (digital-marketing-eight-sand.vercel.app), " +
+      "Ortho Doc Madvin (ortho-doc-madvin.vercel.app), Asutosh Photography (asutoshphotography.com), " +
+      "Ganesha DigiAds (ganeshadigiads.in), Sharthak Studio (sharthakstudio.com), and Gaya Ji Pind Sewa (gayajipindsewa.com)."
     );
   }
   if (q.includes("hourly") || q.includes("hotel") || q.includes("travel") || q.includes("umeed") || q.includes("jivdani") || q.includes("project") || q.includes("case")) {

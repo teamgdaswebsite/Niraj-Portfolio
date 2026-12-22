@@ -13,10 +13,10 @@ const CASE_STUDY_SLUGS = [
   "jivdani-hospital",
 ] as const;
 
-type ProjectTab = "case-study" | "live-project";
+type ProjectTab = "live-project" | "case-study";
 
 export default function WorkSection() {
-  const [activeTab, setActiveTab] = useState<ProjectTab>("case-study");
+  const [activeTab, setActiveTab] = useState<ProjectTab>("live-project");
 
   const caseStudies = CASE_STUDY_SLUGS.map((slug) =>
     PROJECTS.find((p) => p.slug === slug)
@@ -24,9 +24,6 @@ export default function WorkSection() {
 
   const featuredCase = caseStudies[0];
   const restCases = caseStudies.slice(1);
-
-  const featuredLive = LIVE_PROJECTS[0];
-  const restLive = LIVE_PROJECTS.slice(1);
 
   return (
     <section id="work" className="band">
@@ -47,22 +44,6 @@ export default function WorkSection() {
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === "case-study"}
-              onClick={() => {
-                setActiveTab("case-study");
-                sfx.play("tap");
-              }}
-              className={`px-[11px] py-[5px] rounded-[6px] text-[12px] cursor-pointer transition-colors whitespace-nowrap ${
-                activeTab === "case-study"
-                  ? "font-semibold bg-[var(--fg)] text-[var(--bg)]"
-                  : "font-medium text-[var(--muted)] hover:text-[var(--fg)] bg-transparent"
-              }`}
-            >
-              Case Study
-            </button>
-            <button
-              type="button"
-              role="tab"
               aria-selected={activeTab === "live-project"}
               onClick={() => {
                 setActiveTab("live-project");
@@ -76,11 +57,88 @@ export default function WorkSection() {
             >
               Live Project
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "case-study"}
+              onClick={() => {
+                setActiveTab("case-study");
+                sfx.play("tap");
+              }}
+              className={`px-[11px] py-[5px] rounded-[6px] text-[12px] cursor-pointer transition-colors whitespace-nowrap ${
+                activeTab === "case-study"
+                  ? "font-semibold bg-[var(--fg)] text-[var(--bg)]"
+                  : "font-medium text-[var(--muted)] hover:text-[var(--fg)] bg-transparent"
+              }`}
+            >
+              Case Study
+            </button>
           </div>
         </div>
 
         <div className="pad space-y-4">
-          {activeTab === "case-study" ? (
+          {activeTab === "live-project" ? (
+            /* 10 Live Projects in exact order (symmetric 2-column grid matching existing card size & blueprint theme) */
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {LIVE_PROJECTS.map((item) => (
+                <div
+                  key={item.slug}
+                  className="bp-card overflow-hidden flex flex-col justify-between group"
+                >
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => sfx.play("open")}
+                    className="relative block h-[180px] bg-[var(--canvas)] border-b border-[var(--line)] overflow-hidden"
+                  >
+                    <img
+                      src={item.screenshot}
+                      alt={`${item.name} live website preview`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                    />
+                  </a>
+
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="pill pill-live">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)]" />
+                          LIVE
+                        </span>
+                        <span className="pill">{item.category}</span>
+                      </div>
+
+                      <h3 className="text-[16px] font-semibold tracking-[0.005em] text-[var(--fg)] m-0">
+                        {item.name}
+                      </h3>
+
+                      <p className="text-[13px] leading-[1.6] text-[var(--muted)] m-0">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--line)]">
+                      <span className="font-mono text-[10.5px] text-[var(--soft)]">
+                        {item.caption}
+                      </span>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => sfx.play("open")}
+                        className="btn-bp no-underline !px-3 !py-1.5 !text-[11.5px]"
+                      >
+                        <span>Visit Live Site</span>
+                        <ArrowUpRight size={12} />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
             <>
               {/* Featured Case Study Card */}
               {featuredCase && (
@@ -216,126 +274,6 @@ export default function WorkSection() {
                     <span className="tag">Figma Systems</span>
                   </div>
                 </a>
-              </div>
-            </>
-          ) : (
-            <>
-              {/* Featured Live Project Card (GudTree) */}
-              {featuredLive && (
-                <div className="bp-card overflow-hidden grid grid-cols-1 md:grid-cols-[1.05fr_1.15fr] group">
-                  <a
-                    href={featuredLive.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => sfx.play("open")}
-                    className="relative block h-[200px] md:h-[250px] bg-[var(--canvas)] border-b md:border-b-0 md:border-r border-[var(--line)] overflow-hidden"
-                  >
-                    <img
-                      src={featuredLive.screenshot}
-                      alt={`${featuredLive.name} live website preview`}
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </a>
-
-                  <div className="p-5 flex flex-col justify-between gap-4">
-                    <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="pill pill-live">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)]" />
-                          LIVE
-                        </span>
-                        <span className="pill">{featuredLive.category}</span>
-                      </div>
-
-                      <div className="pt-1">
-                        <h3 className="text-[18px] font-semibold tracking-[0.005em] text-[var(--fg)] m-0">
-                          {featuredLive.name}
-                        </h3>
-                      </div>
-
-                      <p className="text-[13px] leading-[1.6] text-[var(--muted)] m-0">
-                        {featuredLive.description}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--line)]">
-                      <span className="font-mono text-[10.5px] text-[var(--soft)]">
-                        {featuredLive.caption}
-                      </span>
-                      <a
-                        href={featuredLive.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => sfx.play("open")}
-                        className="btn-bp no-underline !px-3 !py-1.5 !text-[12px]"
-                      >
-                        <span>Visit Live Site</span>
-                        <ArrowUpRight size={13} />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Remaining 4 Live Projects Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {restLive.map((item) => (
-                  <div
-                    key={item.slug}
-                    className="bp-card overflow-hidden flex flex-col justify-between group"
-                  >
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => sfx.play("open")}
-                      className="relative block h-[180px] bg-[var(--canvas)] border-b border-[var(--line)] overflow-hidden"
-                    >
-                      <img
-                        src={item.screenshot}
-                        alt={`${item.name} live website preview`}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
-                      />
-                    </a>
-
-                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                      <div className="space-y-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="pill pill-live">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)]" />
-                            LIVE
-                          </span>
-                          <span className="pill">{item.category}</span>
-                        </div>
-
-                        <h3 className="text-[16px] font-semibold tracking-[0.005em] text-[var(--fg)] m-0">
-                          {item.name}
-                        </h3>
-
-                        <p className="text-[13px] leading-[1.6] text-[var(--muted)] m-0">
-                          {item.description}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--line)]">
-                        <span className="font-mono text-[10.5px] text-[var(--soft)]">
-                          {item.caption}
-                        </span>
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => sfx.play("open")}
-                          className="btn-bp no-underline !px-3 !py-1.5 !text-[11.5px]"
-                        >
-                          <span>Visit Live Site</span>
-                          <ArrowUpRight size={12} />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                ))}
               </div>
             </>
           )}
