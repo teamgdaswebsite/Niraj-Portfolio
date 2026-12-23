@@ -48,17 +48,24 @@ export default function Footer() {
     return () => clearInterval(id);
   }, []);
 
-  // Load Niraj portrait and render live dithering
+  const q = QUOTES[quoteIdx];
+
+  // Load current quote author's portrait and render live dithering
   useEffect(() => {
+    let active = true;
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.src = NIRAJ.avatar;
+    img.src = q.image;
     img.onload = () => {
+      if (!active) return;
       imgRef.current = img;
       drawDither();
     };
+    return () => {
+      active = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [quoteIdx]);
 
   const drawDither = () => {
     const canvas = canvasRef.current;
@@ -80,7 +87,13 @@ export default function Footer() {
     off.height = rows;
     const octx = off.getContext("2d");
     if (!octx) return;
-    octx.drawImage(img, 0, 0, cols, rows);
+    // Center-crop square ("cover") so portrait proportions never squash
+    const sw = img.naturalWidth || img.width;
+    const sh = img.naturalHeight || img.height;
+    const side = Math.min(sw, sh);
+    const sx = (sw - side) / 2;
+    const sy = Math.max(0, (sh - side) * 0.25);
+    octx.drawImage(img, sx, sy, side, side, 0, 0, cols, rows);
 
     const imgData = octx.getImageData(0, 0, cols, rows);
     const d = imgData.data;
@@ -187,8 +200,6 @@ export default function Footer() {
     sfx.play("tap");
   };
 
-  const q = QUOTES[quoteIdx];
-
   return (
     <footer className="w-full">
       <div className="spacer" />
@@ -202,13 +213,26 @@ export default function Footer() {
           <span className="reg-dot br" />
 
           <div className="pad grid grid-cols-1 md:grid-cols-[190px_1fr] gap-6 items-start">
-            {/* Live Dithered Portrait */}
+            {/* Live Dithered Author Portrait */}
             <div className="space-y-2">
               <div className="w-[180px] h-[180px] rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--card)]">
-                <canvas ref={canvasRef} className="w-full h-full block" />
+                <canvas
+                  ref={canvasRef}
+                  role="img"
+                  aria-label={`Dithered portrait of ${q.author}`}
+                  className="w-full h-full block"
+                />
               </div>
-              <div className="font-mono text-[10px] text-[var(--soft)]">
-                {NIRAJ.name} · live dithered
+              <div className="font-mono text-[10px] text-[var(--soft)] leading-relaxed">
+                <a
+                  href={q.creditUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dotted underline-offset-2 hover:text-[var(--fg)]"
+                >
+                  {q.credit}
+                </a>{" "}
+                · {q.license} · dithered
               </div>
             </div>
 

@@ -340,22 +340,42 @@ export const QUOTES = [
   {
     text: "Good design is as little design as possible. Less, but better — because it concentrates on the essential aspects.",
     author: "Dieter Rams",
+    image: "/images/quotes/rams.jpg",
+    credit: "Photo: Vitsœ",
+    license: "CC BY-SA 3.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Designer-Dieter_Rams.jpg",
   },
   {
     text: "Design is not just what it looks like and feels like. Design is how it works.",
     author: "Steve Jobs",
+    image: "/images/quotes/jobs.jpg",
+    credit: "Photo: Matthew Yohe",
+    license: "CC BY-SA 3.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010-CROP_(cropped_2).jpg",
   },
   {
     text: "Good design is actually a lot harder to notice than poor design, in part because good designs fit our needs so well that the design is invisible.",
     author: "Don Norman",
+    image: "/images/quotes/norman.jpg",
+    credit: "Photo: Meet the Media Guru",
+    license: "CC BY-SA 2.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:MMG_-_Don_Norman_-_5552663659_(cropped).jpg",
   },
   {
     text: "Styles come and go. Good design is a language, not a style.",
     author: "Massimo Vignelli",
+    image: "/images/quotes/vignelli.jpg",
+    credit: "Photo: Vignelli Archive",
+    license: "CC BY-SA 4.0",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Massimo-Vignelli-01.jpg",
   },
   {
     text: "Most B2B dashboards don’t have a visual problem — they have an Information Architecture and edge-state problem.",
     author: "Niraj Kumar",
+    image: "/images/niraj-avatar.jpg",
+    credit: "Portrait: Niraj Kumar",
+    license: "Portfolio",
+    creditUrl: "https://www.linkedin.com/in/niiraj",
   },
 ];
 
