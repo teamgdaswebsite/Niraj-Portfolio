@@ -43,13 +43,15 @@ export default function Navbar({
   };
 
   const navItems = [
-    { label: "Home", href: "/#banner", active: pathname === "/" },
+    { label: "Home", href: "/#banner", active: pathname === "/", tab: null as "ux" | "ai-app" | null },
     {
-      label: "Projects",
+      label: "UX Case Studies",
       href: "/#work",
       active: pathname?.startsWith("/work"),
+      tab: "ux" as "ux" | "ai-app" | null,
     },
-    { label: "Writing", href: "/#writing", active: false },
+    { label: "AI Apps", href: "/#ai-apps", active: false, tab: "ai-app" as "ux" | "ai-app" | null },
+    { label: "Writing", href: "/#writing", active: false, tab: null as "ux" | "ai-app" | null },
   ];
 
   return (
@@ -74,7 +76,12 @@ export default function Navbar({
             <Link
               key={it.label}
               href={it.href}
-              onClick={() => sfx.play("tap")}
+              onClick={() => {
+                sfx.play("tap");
+                if (it.tab && pathname === "/") {
+                  window.dispatchEvent(new CustomEvent("switch-work-tab", { detail: it.tab }));
+                }
+              }}
               className={`text-[13px] py-1 transition-colors no-underline ${
                 it.active
                   ? "text-[var(--fg)] font-semibold border-b-[1.5px] border-[var(--fg)]"
