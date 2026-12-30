@@ -43,15 +43,15 @@ export default function Navbar({
   };
 
   const navItems = [
-    { label: "Home", href: "/#banner", active: pathname === "/", tab: null as "ux" | "ai-app" | null },
+    { label: "Home", href: "/#banner", active: pathname === "/", tab: null as "live-project" | "case-study" | "ai-apps" | null },
     {
-      label: "UX Case Studies",
+      label: "Projects",
       href: "/#work",
       active: pathname?.startsWith("/work"),
-      tab: "ux" as "ux" | "ai-app" | null,
+      tab: "live-project" as "live-project" | "case-study" | "ai-apps" | null,
     },
-    { label: "AI Apps", href: "/#ai-apps", active: false, tab: "ai-app" as "ux" | "ai-app" | null },
-    { label: "Writing", href: "/#writing", active: false, tab: null as "ux" | "ai-app" | null },
+    { label: "AI Apps", href: "/#ai-apps", active: false, tab: "ai-apps" as "live-project" | "case-study" | "ai-apps" | null },
+    { label: "Writing", href: "/#writing", active: false, tab: null as "live-project" | "case-study" | "ai-apps" | null },
   ];
 
   return (
