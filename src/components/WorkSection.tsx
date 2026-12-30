@@ -19,10 +19,10 @@ const AI_APP_SLUGS = [
   "litto-dictionary",
 ] as const;
 
-type ProjectTab = "live-project" | "case-study" | "ai-apps";
+type ProjectTab = "case-study" | "ai-apps" | "live-project";
 
 export default function WorkSection() {
-  const [activeTab, setActiveTab] = useState<ProjectTab>("live-project");
+  const [activeTab, setActiveTab] = useState<ProjectTab>("case-study");
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -84,22 +84,6 @@ export default function WorkSection() {
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === "live-project"}
-              onClick={() => {
-                setActiveTab("live-project");
-                sfx.play("tap");
-              }}
-              className={`px-[11px] py-[5px] rounded-[6px] text-[12px] cursor-pointer transition-colors whitespace-nowrap ${
-                activeTab === "live-project"
-                  ? "font-semibold bg-[var(--fg)] text-[var(--bg)]"
-                  : "font-medium text-[var(--muted)] hover:text-[var(--fg)] bg-transparent"
-              }`}
-            >
-              Live Project
-            </button>
-            <button
-              type="button"
-              role="tab"
               aria-selected={activeTab === "case-study"}
               onClick={() => {
                 setActiveTab("case-study");
@@ -128,6 +112,22 @@ export default function WorkSection() {
               }`}
             >
               AI Apps
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "live-project"}
+              onClick={() => {
+                setActiveTab("live-project");
+                sfx.play("tap");
+              }}
+              className={`px-[11px] py-[5px] rounded-[6px] text-[12px] cursor-pointer transition-colors whitespace-nowrap ${
+                activeTab === "live-project"
+                  ? "font-semibold bg-[var(--fg)] text-[var(--bg)]"
+                  : "font-medium text-[var(--muted)] hover:text-[var(--fg)] bg-transparent"
+              }`}
+            >
+              Live Project
             </button>
           </div>
         </div>
