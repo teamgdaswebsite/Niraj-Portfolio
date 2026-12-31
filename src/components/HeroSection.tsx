@@ -21,7 +21,7 @@ interface ChatMsg {
 const QUICK_PROMPTS = [
   { label: "Experience", q: "Summarize Niraj's 3.5+ years UI/UX experience." },
   { label: "AI Apps", q: "Tell me about Niraj's Caregiver, BodyTrack & Litto AI apps." },
-  { label: "Availability & Contact", q: "Is Niraj an immediate joiner? What is his location & contact info?" },
+  { label: "Availability & Contact", q: "What is Niraj's notice period, location & contact info?" },
 ];
 
 function GeminiSparkIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
@@ -128,13 +128,7 @@ export default function HeroSection() {
     },
   ]);
 
-  const [roleIdx, setRoleIdx] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => {
-      setRoleIdx((i) => (i + 1) % NIRAJ.roles.length);
-    }, 2600);
-    return () => clearInterval(t);
-  }, []);
+  const roleTitle = NIRAJ.roles[0];
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -184,7 +178,7 @@ export default function HeroSection() {
           role: "assistant",
           content:
             data?.reply ||
-            "Niraj is a Product Designer & AI-Native Prototyping specialist (3.5+ yrs, Bengaluru, Immediate Joiner). Email: withraaj@gmail.com.",
+            "Niraj is a Product Designer & AI Product Designer (3.5+ yrs, Bengaluru, Notice: ≤15 Days). Email: withraaj@gmail.com.",
         },
       ]);
       sfx.play("place");
@@ -194,7 +188,7 @@ export default function HeroSection() {
         {
           role: "assistant",
           content:
-            "Niraj Kumar is a Product Designer (UI/UX, Design Systems & AI Prototyping) in Bengaluru (3.5+ yrs, Immediate Joiner). Email: withraaj@gmail.com.",
+            "Niraj Kumar is a Product Designer & AI Product Designer (UI/UX & Design Systems) in Bengaluru (3.5+ yrs, Notice: ≤15 Days). Email: withraaj@gmail.com.",
         },
       ]);
     } finally {
@@ -413,8 +407,8 @@ export default function HeroSection() {
               <h1 className="font-serif text-[36px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
                 {NIRAJ.name}
               </h1>
-              <div className="text-[13px] text-[var(--muted)] h-5 flex items-center">
-                {NIRAJ.roles[roleIdx]}
+              <div className="text-[13px] text-[var(--muted)] min-h-5 flex items-center">
+                {roleTitle}
               </div>
               <div className="flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--soft)]">
                 <MapPin size={11} className="opacity-70" />

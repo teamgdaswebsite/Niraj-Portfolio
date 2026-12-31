@@ -2,9 +2,9 @@ import { MapPin, Clock } from "lucide-react";
 
 const HIGHLIGHTS = [
   { label: "Experience", value: "3.5+ Years" },
-  { label: "Shipped", value: "4 UX · 3 AI · 10 Live" },
+  { label: "Shipped", value: "4 UX · 3 AI · 9 Live" },
   { label: "Core Stack", value: "Figma · Clarity · React" },
-  { label: "Availability", value: "Immediate Joiner" },
+  { label: "Availability", value: "15 Days Notice" },
 ];
 
 export default function AboutSection() {
@@ -32,7 +32,7 @@ export default function AboutSection() {
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                I&apos;m <strong className="font-semibold text-[var(--fg)]">Niraj Kumar</strong>, a Product Designer (UI/UX &amp; Design Systems) with{" "}
+                I&apos;m <strong className="font-semibold text-[var(--fg)]">Niraj Kumar</strong>, a Product Designer &amp; AI Product Designer (UI/UX &amp; Design Systems) with{" "}
                 <strong className="font-semibold text-[var(--fg)]">3.5+ years</strong> of experience shipping web, tablet, and mobile products across healthcare SaaS, hospitality, AI workflows, and consumer web.
               </span>
             </li>
@@ -50,7 +50,7 @@ export default function AboutSection() {
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
                 With an <strong className="font-semibold text-[var(--fg)]">MCA &amp; BCA</strong> foundation and AI-native prototyping (<strong className="font-semibold text-[var(--fg)]">Figma AI, Cursor, Claude Code, React, Next.js, Tailwind CSS &amp; Flutter</strong>), I partner closely with engineering teams and have shipped{" "}
-                <strong className="font-semibold text-[var(--fg)]">10 live websites</strong>, <strong className="font-semibold text-[var(--fg)]">3 AI apps</strong>, and <strong className="font-semibold text-[var(--fg)]">4 UX case studies</strong>.
+                <strong className="font-semibold text-[var(--fg)]">9 live websites</strong>, <strong className="font-semibold text-[var(--fg)]">3 AI apps</strong>, and <strong className="font-semibold text-[var(--fg)]">4 UX case studies</strong>.
               </span>
             </li>
           </ul>

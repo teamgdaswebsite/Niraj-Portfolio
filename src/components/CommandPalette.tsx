@@ -77,7 +77,7 @@ export default function CommandPalette() {
 
   // Right-rail scrollspy
   useEffect(() => {
-    const ids = ["about", "tools", "work", "writing", "github", "contact"];
+    const ids = ["about", "work", "writing", "tools", "contact"];
     const onScroll = () => {
       let current = "about";
       for (const id of ids) {
@@ -148,7 +148,8 @@ export default function CommandPalette() {
         subtitle: w.date,
         action: () => {
           setOpen(false);
-          window.open(w.href, "_blank");
+          if (w.href.startsWith("http")) window.open(w.href, "_blank");
+          else router.push(w.href);
         },
       })),
       {
@@ -228,7 +229,7 @@ export default function CommandPalette() {
     { id: "about", label: "About", icon: Layers },
     { id: "work", label: "Projects", icon: BookOpen },
     { id: "writing", label: "Writing", icon: FileDown },
-    { id: "github", label: "Activity", icon: Activity },
+    { id: "tools", label: "Systems", icon: Activity },
     { id: "contact", label: "Contact", icon: Mail },
   ];
 

@@ -61,7 +61,11 @@ export function SegmentedKpiBar({ percent, value, label }: SegmentedKpiProps) {
       </div>
 
       <div className="space-y-1">
-        <p className="font-serif text-[36px] leading-none text-[var(--fg)] tabular-nums m-0">
+        <div className="flex items-center justify-between font-mono text-[10px] text-[var(--soft)]">
+          <span>0%</span>
+          <span>Benchmark: {clamped}%</span>
+        </div>
+        <p className="font-serif text-[36px] leading-none text-[var(--fg)] tabular-nums m-0 pt-1">
           {value}
         </p>
         <p className="font-mono text-[10.5px] uppercase tracking-[0.04em] text-[var(--soft)] m-0">
@@ -136,6 +140,14 @@ export function ScrubbableTrendChart({
       </div>
 
       <div className="space-y-2">
+        <div className="flex items-center justify-between font-mono text-[10px] text-[var(--soft)]">
+          <span>
+            Range: {Math.round(minVal)}
+            {unit} – {Math.round(maxVal)}
+            {unit}
+          </span>
+          <span>Baseline: {baseline}{unit}</span>
+        </div>
         <div
           onPointerMove={onMove}
           onPointerLeave={() => setHoverIdx(null)}

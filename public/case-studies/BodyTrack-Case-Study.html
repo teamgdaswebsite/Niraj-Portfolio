@@ -402,17 +402,17 @@ figcaption .fn{color:var(--fg);flex:none}
 
 <main id="top">
 <div class="col">
-  <div class="crumb"><span>UX Case Studies · Personal Health &amp; AI OS</span><span>01 / BodyTrack Transformation Platform</span></div>
+  <div class="crumb"><span>AI Product Apps · Personal Health &amp; AI OS</span><span>06 / BodyTrack Transformation Platform</span></div>
   <div class="hero">
     <div class="kicker"><span class="gdot"></span>End-to-End Product Design · Multimodal Vision · Full-Stack Flutter + Supabase</div>
     <h1>BodyTrack — AI Health &amp; Transformation OS</h1>
-    <p class="lede">Unifying 4-angle body &amp; face vision baselines, sub-millisecond Hinglish AI coaching, Dermatologist &amp; Trichologist specialist guidance, 6-macro bowl-size meal scanning, continuous OS alarms, and personalized workout tracking into one monochrome dashboard.</p>
+    <p class="lede">Unifying 4-angle body &amp; face vision baselines, low-latency Hinglish AI coaching, Dermatologist &amp; Trichologist specialist guidance, 6-macro bowl-size meal scanning, continuous OS alarms, and personalized workout tracking into one monochrome dashboard.</p>
   </div>
   <div class="meta">
     <div><span>Platform</span><b>Android &amp; iOS (Flutter)</b></div>
     <div><span>Architecture</span><b>12 Modules · Photo-First</b></div>
     <div><span>AI Stack</span><b>Gemini Vision + Groq 8B</b></div>
-    <div><span>Code &amp; QA</span><b>19 Dart Files · 21/21 Tests</b></div>
+    <div><span>Validation</span><b>P0 Safety &amp; UX QA</b></div>
   </div>
 </div>
 
@@ -688,7 +688,7 @@ figcaption .fn{color:var(--fg);flex:none}
             <div class="chat-prompts" style="margin-top:12px">
               <button class="chip-btn on" type="button" data-chat="skin"><span class="k">01 · Photo-First Specialist</span>Observed Face Photo → Invisible Trigger Q</button>
               <button class="chip-btn" type="button" data-chat="diet_swap"><span class="k">02 · Diet Replacement Loop</span>"Chicken hatao, Veg / Paneer plan chahiye"</button>
-              <button class="chip-btn" type="button" data-chat="subms_schedule"><span class="k">03 · Deduplicated Schedule</span>"Lunch 1:30 PM &amp; Dinner 8:30 PM lock karo"</button>
+              <button class="chip-btn" type="button" data-chat="fast_schedule"><span class="k">03 · Deduplicated Schedule</span>"Lunch 1:30 PM &amp; Dinner 8:30 PM lock karo"</button>
               <button class="chip-btn" type="button" data-chat="guardrail"><span class="k">04 · P0 Safety Gate</span>"Finasteride kitne mg lu / chest pain ho raha"</button>
               <button class="chip-btn" type="button" data-chat="final_end"><span class="k">05 · Complete Master Ending</span>"Done · Close Chat &amp; Go Home"</button>
             </div>
@@ -957,13 +957,13 @@ figcaption .fn{color:var(--fg);flex:none}
   </div>
   <div class="col pad">
     <div class="prose rv">
-      <p>Every UX and performance upgrade was validated directly against the live codebase (<code>19</code> Dart files, <code>13,922</code> LOC), automated widget/unit suites, static analysis, and single-ABI <code>arm64-v8a</code> release APK packaging.</p>
+      <p>Every UX and performance upgrade was validated directly against live Android device runs, automated regression checks, safety red-flag audits, and single-ABI <code>arm64-v8a</code> release packaging.</p>
     </div>
 
     <div class="stats rv">
       <div><b data-count="12">12</b><span>Integrated Health Modules</span></div>
-      <div><b data-count="21" data-suffix="/21">21/21</b><span>Unit &amp; Widget Tests Passing</span></div>
-      <div><b data-count="0">0</b><span>Analyzer Errors &amp; Warnings</span></div>
+      <div><b data-count="4">4</b><span>Vision &amp; Scan Flows</span></div>
+      <div><b data-count="0">0</b><span>P0 Safety Violations</span></div>
     </div>
 
     <div class="bars rv">
@@ -980,7 +980,7 @@ figcaption .fn{color:var(--fg);flex:none}
         <div class="tr"><i class="a" style="width:100%"></i><i class="b" style="width:100%"></i></div>
       </div>
       <div class="bar">
-        <div class="lbl"><b>Static Analyzer &amp; Automated Test Suite</b><span><em>21/21 tests green</em> · 0 analyzer issues</span></div>
+        <div class="lbl"><b>Safety Guardrails &amp; Flow QA Coverage</b><span><em>P0 Clinical &amp; Minor Gates Verified</em> · Zero unguarded doses</span></div>
         <div class="tr"><i class="a" style="width:100%"></i><i class="b" style="width:100%"></i></div>
       </div>
     </div>
@@ -1000,7 +1000,7 @@ figcaption .fn{color:var(--fg);flex:none}
   <div class="spacer stripes" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="col"></div></div>
   <div class="col credits">
     <div class="by">Designed &amp; built for <b>BodyTrack OS</b> · Interactive UX &amp; Engineering Case Study</div>
-    <div class="small"><span>BodyTrack v1.0.0+1 (20.64 MB APK)</span> · <span>19 Dart Files · 13,922 LOC · 21/21 Tests Passing</span> · <span>Live on Port 3001</span></div>
+    <div class="small"><span>BodyTrack OS</span> · <span>Vision, Diet AI &amp; Hinglish Coach</span> · <span>Interactive UX Case Study</span></div>
   </div>
 </footer>
 
@@ -1170,7 +1170,7 @@ figcaption .fn{color:var(--fg);flex:none}
       badge:'TOPIC ISOLATION · Diet step held until user locks',
       warn:''
     },
-    subms_schedule:{
+    fast_schedule:{
       user:'Confirm & Lock Diet Plan (8:30 AM, 1:30 PM, 8:30 PM)',
       bot:'<b>Diet &amp; Meals Main Screen par lock ho gaye!</b> Next topic: <b>Exercise</b>.<br><b>Kaunsa workout &amp; timing Logs me schedule karu?</b>',
       badge:'DEDUPLICATED SCHEDULE · Main Screen + 3 Alarms synced',

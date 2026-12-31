@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Niraj Kumar — Product Designer & UI/UX Systems",
+  title: "Niraj Kumar — Product Designer & AI Product Designer",
   description:
-    "Portfolio of Niraj Kumar, Product Designer (UI/UX & Design Systems) in Bengaluru: interactive Gemini AI recruiter assistant, Figma design systems, UX case studies, live shipped websites, and contact.",
+    "Portfolio of Niraj Kumar, Product Designer & AI Product Designer (UI/UX & Design Systems) in Bengaluru: interactive Gemini AI recruiter assistant, Figma design systems, 7 UX & AI case studies, 9 live shipped websites, and contact.",
   icons: {
     icon: "/icon.svg",
   },

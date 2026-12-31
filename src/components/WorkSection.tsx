@@ -134,7 +134,7 @@ export default function WorkSection() {
 
         <div className="pad space-y-4">
           {activeTab === "live-project" ? (
-            /* 10 Live Projects in exact order (symmetric 2-column grid matching existing card size & blueprint theme) */
+            /* 9 Live Projects in exact order */
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {LIVE_PROJECTS.map((item) => (
                 <div
@@ -203,16 +203,36 @@ export default function WorkSection() {
                   onClick={() => sfx.play("open")}
                   className="bp-card overflow-hidden grid grid-cols-1 md:grid-cols-[1.05fr_1.15fr] no-underline group"
                 >
-                  <div className="relative h-[200px] md:h-[250px] bg-[var(--canvas)] border-b md:border-b-0 md:border-r border-[var(--line)] overflow-hidden p-3 flex items-center justify-center">
-                    <img
-                      src={featuredCase.coverImage}
-                      alt={featuredCase.cardTitle ?? featuredCase.title}
-                      className={
-                        featuredCase.interactiveUrl
-                          ? "h-full w-auto max-w-full object-contain rounded-xl border border-[var(--line)] shadow-sm group-hover:scale-[1.03] transition-transform duration-500"
-                          : "w-full h-full object-cover object-top rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-                      }
-                    />
+                  <div className="relative h-[210px] md:h-[260px] bg-[var(--canvas)] border-b md:border-b-0 md:border-r border-[var(--line)] overflow-hidden p-3 flex items-center justify-center">
+                    {featuredCase.slug === "caregiver-os" ? (
+                      <div className="relative flex items-center justify-center gap-2.5 h-full w-full">
+                        <img
+                          src="/case-studies/caregiver-screen-2.jpeg"
+                          alt="Caregiver CareChat AI"
+                          className="hidden sm:block h-[76%] w-auto object-contain rounded-lg border border-[var(--line)] opacity-75 -rotate-3 shadow-sm"
+                        />
+                        <img
+                          src={featuredCase.coverImage}
+                          alt={featuredCase.cardTitle ?? featuredCase.title}
+                          className="h-[94%] w-auto max-w-full object-contain rounded-xl border border-[var(--line)] shadow-md z-10 group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                        <img
+                          src="/case-studies/caregiver-screen-3.jpeg"
+                          alt="Caregiver Period & Cycle Dashboard"
+                          className="hidden sm:block h-[76%] w-auto object-contain rounded-lg border border-[var(--line)] opacity-75 rotate-3 shadow-sm"
+                        />
+                      </div>
+                    ) : (
+                      <img
+                        src={featuredCase.coverImage}
+                        alt={featuredCase.cardTitle ?? featuredCase.title}
+                        className={
+                          featuredCase.interactiveUrl
+                            ? "h-full w-auto max-w-full object-contain rounded-xl border border-[var(--line)] shadow-sm group-hover:scale-[1.03] transition-transform duration-500"
+                            : "w-full h-full object-cover object-top rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
+                        }
+                      />
+                    )}
                   </div>
 
                   <div className="p-5 flex flex-col justify-between gap-4">
@@ -338,7 +358,7 @@ export default function WorkSection() {
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--line)]">
-                      <span className="tag">4 Full Case Studies</span>
+                      <span className="tag">4 UX Studies on Behance</span>
                       <span className="tag">Figma Systems</span>
                     </div>
                   </a>

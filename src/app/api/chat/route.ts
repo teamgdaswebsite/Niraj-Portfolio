@@ -24,7 +24,7 @@ const GEMINI_MODELS = [
 ];
 
 const NIRAJ_KNOWLEDGE_BASE = `
-You are "Niraj AI", the official interactive portfolio assistant for Niraj Kumar (Product Designer | UI/UX, Design Systems & AI-Native Prototyping).
+You are "Niraj AI", the official interactive portfolio assistant for Niraj Kumar (Product Designer & AI Product Designer | UI/UX & Design Systems).
 Your job is to answer recruiters, hiring managers, design leads, and founders clearly, honestly, concisely, and persuasively based ONLY on Niraj Kumar's verified profile below. Never invent fake companies, fake metrics, or fake degrees.
 
 === CANDIDATE OVERVIEW (A-Z) ===
@@ -32,7 +32,7 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
 - Current Role: Product Designer (3.5+ years experience, ICEM Infonet Pvt. Ltd.)
 - Location: Bengaluru, Karnataka, India (Whitefield)
 - Open To: Anywhere in India (Bengaluru, Delhi/NCR, Gurugram, Noida, Pune, Mumbai, Hyderabad — Onsite/Hybrid) and Remote (India/Global).
-- Availability: Immediate Joiner.
+- Availability: 15 Days Notice (≤15 days).
 - Current / Expected CTC: Transparently aligned with Product Designer (3–4 yrs) market bands (currently ₹6 LPA, targeting ₹9–12 LPA full-time in India or competitive global remote/contract rates; happy to discuss based on role & scope).
 - Contact:
   • Email: withraaj@gmail.com
@@ -54,7 +54,7 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
 2. UI/UX Design Intern — Acad Plaza, Bengaluru (Mar 2022 – Aug 2022 | 6 months)
    - Designed 25+ responsive web & mobile screens, structured user flows, and built interactive Figma prototypes for student onboarding within tight Agile sprints.
 
-=== 5 FULL PUBLISHED CASE STUDIES (ON PORTFOLIO & BEHANCE) ===
+=== 7 FULL CASE STUDIES (4 UX CASE STUDIES + 3 AI PRODUCT APPS) ===
 0. Caregiver — Remote Family Care OS (/work/caregiver-os)
    - Flutter + Supabase + Gemini Vision & Groq AI family health OS unifying 13 care modules, validated with family and friend usability sessions tracked via Microsoft Clarity & Hotjar.
 1. Hospital Patient Management System (/work/di-health-hospital-system)
@@ -82,7 +82,7 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
    - Solution: 8 patient-first modules (hero doctor search, specialist carousel with visible fees, 82-test ₹1,799 checkup cards, WhatsApp consult CTAs, 24x7 SOS access) built for <2-minute booking.
    - Result: Task completion across age groups climbed from 52% to 95%.
 
-=== 10 LIVE SHIPPED PROJECTS ===
+=== 9 LIVE SHIPPED PROJECTS ===
 1. GudTree — https://www.gudtree.in/ (Clean-eating & healthy snacking label-audit platform for India)
 2. ApexChief — https://www.apexchief.com/ (Business, technology & global news platform)
 3. Memories by Hemant — https://www.memoriesbyhemant.in/ (Photography website)
@@ -91,8 +91,7 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
 6. Ortho Doc Madvin — https://ortho-doc-madvin.vercel.app/ (Orthopaedic doctor website)
 7. Asutosh Photography — https://www.asutoshphotography.com/ (Photography website)
 8. Ganesha DigiAds — https://www.ganeshadigiads.in/ (Digital marketing agency website)
-9. Sharthak Studio — https://sharthakstudio.com/ (Studio website)
-10. Gaya Ji Pind Sewa — https://gayajipindsewa.com/ (Pind daan sewa website, Gaya)
+9. Gaya Ji Pind Sewa — https://gayajipindsewa.com/ (Pind daan sewa website, Gaya)
 
 === CORE SKILLS, TOOLS & EDUCATION ===
 - Design & UX: Product Design, End-to-End UX Research, Information Architecture, User Flows, Wireframing, Interactive Prototyping, Usability Testing, Competitive Audits, Heuristic Evaluation, Conversion Optimization, Micro-interactions, UX Writing.
@@ -118,7 +117,7 @@ function localFallbackReply(question: string): string {
   const q = question.toLowerCase();
   if (q.includes("notice") || q.includes("join") || q.includes("availab") || q.includes("location") || q.includes("remote") || q.includes("ctc") || q.includes("salary")) {
     return (
-      "Niraj is an Immediate Joiner and is based in Bengaluru (Whitefield). " +
+      "Niraj is currently on a 15-day notice period (available in ≤15 days) and is based in Bengaluru (Whitefield). " +
       "He's open to roles anywhere in India (Bengaluru, Delhi NCR, Pune, Mumbai, Hyderabad — Onsite/Hybrid) and Remote. " +
       "For compensation, he targets Product Designer (3–4 yrs) market bands (happy to align on call). Reach him at withraaj@gmail.com or +91-9113326023."
     );
@@ -129,21 +128,22 @@ function localFallbackReply(question: string): string {
       "To solve tablet screen limits and clinic Wi-Fi sync lag, he replaced nested Rx screens with a two-pane Dose 1/Dose 2 slide-over drawer and WhatsApp/print summaries — targeting 30–40% shorter OPD waits and 50% faster pharmacy dispensing."
     );
   }
-  if (q.includes("live") || q.includes("gudtree") || q.includes("apex") || q.includes("hemant") || q.includes("sunil") || q.includes("ganesha") || q.includes("ortho") || q.includes("madvin") || q.includes("asutosh") || q.includes("sharthak") || q.includes("pind") || q.includes("gaya") || q.includes("website")) {
+  if (q.includes("live") || q.includes("gudtree") || q.includes("apex") || q.includes("hemant") || q.includes("sunil") || q.includes("ganesha") || q.includes("ortho") || q.includes("madvin") || q.includes("asutosh") || q.includes("pind") || q.includes("gaya") || q.includes("website")) {
     return (
-      "Niraj has designed, built & shipped 10 live websites: " +
+      "Niraj has designed, built & shipped 9 live websites: " +
       "GudTree (gudtree.in), ApexChief (apexchief.com), Memories by Hemant (memoriesbyhemant.in), " +
       "Sunil Photography (sunil-photography-patawa.vercel.app), Ganesha Digital Marketing Course (digital-marketing-eight-sand.vercel.app), " +
       "Ortho Doc Madvin (ortho-doc-madvin.vercel.app), Asutosh Photography (asutoshphotography.com), " +
-      "Ganesha DigiAds (ganeshadigiads.in), Sharthak Studio (sharthakstudio.com), and Gaya Ji Pind Sewa (gayajipindsewa.com)."
+      "Ganesha DigiAds (ganeshadigiads.in), and Gaya Ji Pind Sewa (gayajipindsewa.com)."
     );
   }
   if (q.includes("hourly") || q.includes("hotel") || q.includes("travel") || q.includes("umeed") || q.includes("jivdani") || q.includes("project") || q.includes("case")) {
     return (
-      "Niraj has 4 full UX case studies plus Caregiver OS: (1) Hospital Patient Management System — tablet hospital OS, " +
-      "(2) Hourly Rooms — 9-competitor audit & 3-step booking flow (usability 48% → 93%), " +
-      "(3) Umeed Foundation — dual-flow SOS ambulance + donation app (100+ hrs research, 54% → 94%), and " +
-      "(4) Jivdani Hospital — sub-2-minute patient booking portal."
+      "Niraj has 7 case studies (4 UX Case Studies + 3 AI Product Apps): " +
+      "(01) Hospital Patient Management System — tablet hospital OS, " +
+      "(02) Hourly Rooms — 9-competitor audit & 3-step booking flow (usability 48% → 93%), " +
+      "(03) Umeed Foundation — dual-flow SOS ambulance + donation app (54% → 94%), " +
+      "(04) Jivdani Hospital — sub-2-minute patient booking portal, plus AI Product Apps: Caregiver OS (05), BodyTrack OS (06), and Litto Dictionary (07)."
     );
   }
   if (q.includes("design system") || q.includes("figma") || q.includes("skill") || q.includes("tool") || q.includes("wcag") || q.includes("token")) {
@@ -154,13 +154,13 @@ function localFallbackReply(question: string): string {
   }
   if (q.includes("contact") || q.includes("email") || q.includes("phone") || q.includes("resume") || q.includes("cv") || q.includes("hire")) {
     return (
-      "You can reach Niraj directly at withraaj@gmail.com or +91-9113326023, connect on LinkedIn (linkedin.com/in/niiraj), or download his 1-page resume at /Niraj_Kumar_Resume.pdf. Availability: Immediate Joiner."
+      "You can reach Niraj directly at withraaj@gmail.com or +91-9113326023, connect on LinkedIn (linkedin.com/in/niiraj), or download his 1-page resume at /Niraj_Kumar_Resume.pdf. Notice: ≤15 Days."
     );
   }
   return (
-    "Niraj Kumar is a Bengaluru-based Product Designer (UI/UX & Design Systems) with 3.5+ years of experience (ICEM Infonet & Acad Plaza) and an MCA/BCA degree. " +
-    "He built a 100+ component Figma Design System (35% faster dev handoff), ran 30+ user interviews with GA4 & Clarity analytics, and shipped end-to-end case studies (Hospital Management System, Hourly Rooms, Caregiver OS, Umeed Foundation, Jivdani Hospital). " +
-    "Immediate Joiner — ask me about any project, metrics, skills, or contact details!"
+    "Niraj Kumar is a Bengaluru-based Product Designer & AI Product Designer (UI/UX & Design Systems) with 3.5+ years of experience (ICEM Infonet & Acad Plaza) and an MCA/BCA degree. " +
+    "He built a 100+ component Figma Design System (35% faster dev handoff), ran 30+ user interviews with GA4 & Clarity analytics, and shipped 7 case studies (4 UX + 3 AI Apps) and 9 live websites. " +
+    "Notice: ≤15 Days — ask me about any project, metrics, skills, or contact details!"
   );
 }
 

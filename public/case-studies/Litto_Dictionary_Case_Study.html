@@ -401,7 +401,7 @@ figcaption .fn{color:var(--fg);flex:none}
 
 <main id="top">
 <div class="col">
-  <div class="crumb"><span>UX Case Studies · Mobile EdTech &amp; AI</span><span>01 / Bilingual Vocabulary &amp; OCR Platform</span></div>
+  <div class="crumb"><span>AI Product Apps · Mobile EdTech &amp; AI</span><span>07 / Bilingual Vocabulary &amp; OCR Platform</span></div>
   <div class="hero">
     <div class="kicker"><span class="gdot"></span>End-to-End Product Design · Gemini 3.5 Vision + ML Kit OCR · Flutter + Supabase</div>
     <h1>Litto — Bilingual AI Dictionary &amp; Page Check</h1>
@@ -411,7 +411,7 @@ figcaption .fn{color:var(--fg);flex:none}
     <div><span>Platform</span><b>Android, iOS &amp; Web (Flutter)</b></div>
     <div><span>Architecture</span><b>Offline-First · Supabase Sync</b></div>
     <div><span>AI Stack</span><b>Gemini 3.5 Flash + ML Kit</b></div>
-    <div><span>Code &amp; QA</span><b>12 Dart Files · 7/7 Tests</b></div>
+    <div><span>Validation</span><b>Offline &amp; OCR Fallback QA</b></div>
   </div>
 </div>
 
@@ -580,7 +580,7 @@ figcaption .fn{color:var(--fg);flex:none}
   </div>
   <div class="col pad">
     <div class="prose rv">
-      <p>Learners frequently misspell words they only heard in class. <code>AddWordSheet</code> (<code>453 LOC</code>) pairs with <code>GeminiService</code> (<code>gemini-3.5-flash-lite</code>) so typing a broken spelling automatically fixes the word, fills bilingual details, and routes the user straight to the corrected alphabet.</p>
+      <p>Learners frequently misspell words they only heard in class. <code>AddWordSheet</code> pairs with <code>GeminiService</code> (<code>gemini-3.5-flash-lite</code>) so typing a broken spelling automatically fixes the word, fills bilingual details, and routes the user straight to the corrected alphabet.</p>
     </div>
 
     <div class="cards rv">
@@ -611,7 +611,7 @@ figcaption .fn{color:var(--fg);flex:none}
       </div>
       <div class="cd">
         <div class="t"><span class="n">B</span>Word Detail &amp; Edit Flow</div>
-        <p>Tapping any card opens <code>WordDetailSheet</code> (<code>171 LOC</code>) with clean <code>#F8FAFC</code> bordered tiles for English, Hindi, Synonyms, Antonyms, Example, Delete &amp; Edit.</p>
+        <p>Tapping any card opens <code>WordDetailSheet</code> with clean <code>#F8FAFC</code> bordered tiles for English, Hindi, Synonyms, Antonyms, Example, Delete &amp; Edit.</p>
         <div class="tags"><span class="tag">WordDetailSheet</span><span class="tag">Instant Edit</span><span class="tag">Supabase Upsert</span></div>
       </div>
     </div>
@@ -637,7 +637,7 @@ figcaption .fn{color:var(--fg);flex:none}
   </div>
   <div class="col pad">
     <div class="prose rv">
-      <p>The flagship module (<code>PageAnalyzerScreen</code>, <code>1,208 LOC</code>) solves a pain point dictionaries ignore: <b>checking real notebook pages and messy handwriting</b>. Litto pairs on-device <b>Google ML Kit Latin Text Recognition</b> (<code>ocr_service.dart</code>) with <b>Gemini 3.5 Flash Vision</b> (<code>gemini-3.5-flash</code>)—using ML Kit solely as a secondary hint while trusting visual stroke reading for cursive or tilted writing.</p>
+      <p>The flagship module (<code>PageAnalyzerScreen</code>) solves a pain point dictionaries ignore: <b>checking real notebook pages and messy handwriting</b>. Litto pairs on-device <b>Google ML Kit Latin Text Recognition</b> (<code>ocr_service.dart</code>) with <b>Gemini 3.5 Flash Vision</b> (<code>gemini-3.5-flash</code>)—using ML Kit solely as a secondary hint while trusting visual stroke reading for cursive or tilted writing.</p>
     </div>
 
     <h3 class="h3">Hybrid On-Device OCR + Cloud Vision Pipeline</h3>
@@ -814,7 +814,7 @@ figcaption .fn{color:var(--fg);flex:none}
   </div>
   <div class="col pad">
     <div class="prose rv">
-      <p>Litto Dictionary is engineered as a clean, zero-bloat <b>12-file Dart architecture (<code>3,391</code> LOC)</b> backed by two RLS-enabled Supabase tables (<code>public.words</code> and <code>public.page_analyses</code> with <code>jsonb</code> issue payloads) and a responsive wide-screen split layout (<code>width &gt;= 720px</code>).</p>
+      <p>Litto Dictionary is engineered as a clean, zero-bloat <b>12-module Flutter architecture</b> backed by two RLS-enabled Supabase tables (<code>public.words</code> and <code>public.page_analyses</code> with <code>jsonb</code> issue payloads) and a responsive wide-screen split layout (<code>width &gt;= 720px</code>).</p>
     </div>
 
     <figure class="fig rv">
@@ -837,17 +837,17 @@ figcaption .fn{color:var(--fg);flex:none}
 
     <h3 class="h3">Complete 12-File Codebase &amp; Database Map</h3>
     <div class="mod-grid rv">
-      <div class="mod"><div class="mhead"><span class="mid">M01 · ENTRY</span></div><b>main.dart (38 LOC)</b><p>Material 3 light theme (<code>#0369A1</code>), transparent status bar, launches directly into <code>DictionaryHomeScreen</code>.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M02 · HOME</span></div><b>dictionary_home_screen.dart</b><p>497 LOC: sky gradient, A–Z horizontal scroller, sorted word cards, detail/edit sheets &amp; Page Check navigation.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M03 · BRAND</span></div><b>litto_logo.dart (143 LOC)</b><p>Custom <code>CustomPainter</code> geometric L-card mark + top bar <code>Page Check</code> pill button.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M04 · FORM</span></div><b>add_word_sheet.dart (453 LOC)</b><p>Add/Edit bottom sheet with <code>Auto → A–Z</code> pill, <code>AI Fill</code>, typo correction &amp; offline manual save.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M05 · DETAIL</span></div><b>word_detail_sheet.dart</b><p>171 LOC: displays English, Hindi, Synonyms, Antonyms &amp; Example rows with Edit/Delete actions.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M06 · CHECKER</span></div><b>page_analyzer_screen.dart</b><p>1,208 LOC: Camera/Gallery/Text input, BBox paper overlays, clickable highlights, Galat → Sahi &amp; History.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M07 · WORD</span></div><b>dictionary_word.dart</b><p>143 LOC: immutable model with <code>extractFirstLetter</code>, <code>normalizeWord</code>, <code>isSynced</code> &amp; snake/camel JSON parsing.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M08 · PAGE</span></div><b>page_analysis.dart (166 LOC)</b><p><code>PageIssue</code> &amp; <code>PageAnalysis</code> models with <code>word_meaning</code>/<code>sentence</code> types &amp; <code>0–1000</code> normalized boxes.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M09 · REPO</span></div><b>dictionary_repository.dart</b><p>388 LOC: offline-first <code>SharedPreferences</code>, v1/v2 migration, 5 starter words &amp; Supabase REST upsert/merge.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M10 · GEMINI</span></div><b>gemini_service.dart (356 LOC)</b><p>Dual-model client (<code>flash-lite</code> + <code>3.5-flash</code> Vision), markdown fence stripping &amp; structured JSON decoding.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M11 · OCR</span></div><b>ocr_service.dart (28 LOC)</b><p>Google ML Kit Latin text recognizer for offline mobile pre-scan with safe <code>kIsWeb</code> fallback.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M01 · ENTRY</span></div><b>main.dart</b><p>Material 3 light theme (<code>#0369A1</code>), transparent status bar, launches directly into <code>DictionaryHomeScreen</code>.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M02 · HOME</span></div><b>dictionary_home_screen.dart</b><p>Sky gradient, A–Z horizontal scroller, sorted word cards, detail/edit sheets &amp; Page Check navigation.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M03 · BRAND</span></div><b>litto_logo.dart</b><p>Custom <code>CustomPainter</code> geometric L-card mark + top bar <code>Page Check</code> pill button.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M04 · FORM</span></div><b>add_word_sheet.dart</b><p>Add/Edit bottom sheet with <code>Auto → A–Z</code> pill, <code>AI Fill</code>, typo correction &amp; offline manual save.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M05 · DETAIL</span></div><b>word_detail_sheet.dart</b><p>Displays English, Hindi, Synonyms, Antonyms &amp; Example rows with Edit/Delete actions.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M06 · CHECKER</span></div><b>page_analyzer_screen.dart</b><p>Camera/Gallery/Text input, BBox paper overlays, clickable highlights, Galat → Sahi &amp; History.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M07 · WORD</span></div><b>dictionary_word.dart</b><p>Immutable model with <code>extractFirstLetter</code>, <code>normalizeWord</code>, <code>isSynced</code> &amp; snake/camel JSON parsing.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M08 · PAGE</span></div><b>page_analysis.dart</b><p><code>PageIssue</code> &amp; <code>PageAnalysis</code> models with <code>word_meaning</code>/<code>sentence</code> types &amp; <code>0–1000</code> normalized boxes.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M09 · REPO</span></div><b>dictionary_repository.dart</b><p>Offline-first <code>SharedPreferences</code>, v1/v2 migration, 5 starter words &amp; Supabase REST upsert/merge.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M10 · GEMINI</span></div><b>gemini_service.dart</b><p>Dual-model client (<code>flash-lite</code> + <code>3.5-flash</code> Vision), markdown fence stripping &amp; structured JSON decoding.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M11 · OCR</span></div><b>ocr_service.dart</b><p>Google ML Kit Latin text recognizer for offline mobile pre-scan with safe <code>kIsWeb</code> fallback.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M12 · DB</span></div><b>app_config + schema.sql</b><p>Supabase <code>words</code> (<code>first_letter, word</code> index) &amp; <code>page_analyses</code> (<code>jsonb</code> issues) with RLS policies.</p></div>
     </div>
   </div>
@@ -933,14 +933,14 @@ figcaption .fn{color:var(--fg);flex:none}
     </div>
 
     <div class="stats rv">
-      <div><b data-count="12">12</b><span>Modular Dart Files (3,391 LOC)</span></div>
-      <div><b data-count="7" data-suffix="/7">7/7</b><span>Unit &amp; Widget Tests Passing</span></div>
-      <div><b data-count="0">0</b><span>Analyzer Errors &amp; Warnings</span></div>
+      <div><b data-count="12">12</b><span>Modular Study Workflows</span></div>
+      <div><b data-count="26">26</b><span>A–Z Indexed Seeded Cards</span></div>
+      <div><b data-count="0">0</b><span>Offline Data Loss</span></div>
     </div>
 
     <div class="bars rv">
       <div class="bar">
-        <div class="lbl"><b>Automated Unit &amp; Widget Test Pass Rate</b><span>7 / 7 tests → <em>100% Passing (258 test LOC)</em></span></div>
+        <div class="lbl"><b>Offline Lookup &amp; Typo Recovery Reliability</b><span>Fallback Guard → <em>100% Manual Save Retained</em></span></div>
         <div class="tr"><i class="a" style="width:100%"></i><i class="b" style="width:100%"></i></div>
       </div>
       <div class="bar">
@@ -954,7 +954,7 @@ figcaption .fn{color:var(--fg);flex:none}
     </div>
 
     <ul class="bul rv" style="margin-top:24px">
-      <li><span><b>Verified Test Suite (<code>7/7</code> Passing):</b> Covers A–Z sorting, offline word saving with Syn/Ant, Gemini 3.5 Flash Lite typo correction (<code>beautifull → Beautiful</code>, <code>mangoo → Mango</code>), Gemini 3.5 Flash Vision <code>0–1000</code> bounding boxes, letter tab switching, and offline <code>PageCheck</code> fallback (<code>503</code> → <code>Saved (1)</code>).</span></li>
+      <li><span><b>Verified Multilingual Edge Cases:</b> Covers A–Z sorting, offline word saving with Syn/Ant, Gemini 3.5 Flash Lite typo correction (<code>beautifull → Beautiful</code>, <code>mangoo → Mango</code>), Gemini 3.5 Flash Vision <code>0–1000</code> bounding boxes, letter tab switching, and offline <code>PageCheck</code> fallback (<code>503</code> → <code>Saved (1)</code>).</span></li>
       <li><span><b>Production Artifacts Built:</b> Release Android APK compiled at <code>47.51 MB</code> (<code>app-release.apk</code>) and Flutter Web bundle compiled at <code>40.59 MB</code> (<code>build/web</code>), from which all 9 real UI screenshots above were captured.</span></li>
       <li><span><b>Offline-First &amp; Web-Safe Degradation:</b> <code>OcrService</code> safely bypasses ML Kit on Web (<code>kIsWeb</code>), <code>SharedPreferences</code> migrates <code>v1</code>/<code>v2</code> → <code>v3</code>, and <code>Supabase</code> REST upserts reconcile seamlessly whenever online.</span></li>
     </ul>
@@ -968,7 +968,7 @@ figcaption .fn{color:var(--fg);flex:none}
   <div class="spacer stripes" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="col"></div></div>
   <div class="col credits">
     <div class="by">Designed &amp; built for <b>Litto Dictionary</b> · Product, AI &amp; UX Case Study</div>
-    <div class="small"><span>Litto Dictionary v1.0.0+1</span> · <span>12 Dart Files (3,391 LOC) · 7/7 Tests Passing</span> · <span>Responsive Single-File HTML</span></div>
+    <div class="small"><span>Litto Dictionary</span> · <span>Offline-First Bilingual AI &amp; OCR</span> · <span>Interactive UX Case Study</span></div>
   </div>
 </footer>
 
