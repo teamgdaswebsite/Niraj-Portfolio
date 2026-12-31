@@ -1,33 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { NIRAJ } from "@/data/niraj";
 import { sfx } from "@/lib/sound";
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
-  const [istTime, setIstTime] = useState("");
-
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        setIstTime(
-          new Date().toLocaleTimeString("en-IN", {
-            hour: "2-digit",
-            minute: "2-digit",
-            timeZone: NIRAJ.timeZone,
-            hour12: false,
-          }) + " IST"
-        );
-      } catch {
-        setIstTime("");
-      }
-    };
-    updateClock();
-    const id = setInterval(updateClock, 30000);
-    return () => clearInterval(id);
-  }, []);
 
   const copyEmail = () => {
     navigator.clipboard?.writeText(NIRAJ.email);
@@ -105,11 +84,9 @@ export default function Footer() {
 
           {/* Colophon */}
           <div className="px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono text-[var(--soft)]">
-            <span>Designed &amp; built by {NIRAJ.name}</span>
-            <span>{NIRAJ.copyright}</span>
-            <span>
-              {NIRAJ.city} · {istTime}
-            </span>
+            <span>Designed &amp; built by {NIRAJ.name}</span>{" "}
+            <span>{NIRAJ.copyright}</span>{" "}
+            <span>Bengaluru · Remote / Hybrid / Relocation</span>
           </div>
         </div>
       </section>

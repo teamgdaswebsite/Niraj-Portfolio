@@ -7,7 +7,6 @@ import {
   RotateCcw,
   X,
   MapPin,
-  Clock,
   FileText,
 } from "lucide-react";
 import { NIRAJ } from "@/data/niraj";
@@ -81,33 +80,6 @@ function renderFormattedChatText(text: string) {
       </span>
     );
   });
-}
-
-function LiveIstClock() {
-  const [timeStr, setTimeStr] = useState("");
-  useEffect(() => {
-    const update = () => {
-      try {
-        setTimeStr(
-          new Date()
-            .toLocaleTimeString("en-IN", {
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-              timeZone: NIRAJ.timeZone,
-              hour12: true,
-            })
-            .toUpperCase() + " IST"
-        );
-      } catch {
-        setTimeStr("");
-      }
-    };
-    update();
-    const id = setInterval(update, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <span className="tabular-nums">{timeStr || "01:30:00 PM IST"}</span>;
 }
 
 export default function HeroSection() {
@@ -407,15 +379,16 @@ export default function HeroSection() {
               <h1 className="font-serif text-[36px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
                 {NIRAJ.name}
               </h1>
-              <div className="text-[13px] text-[var(--muted)] min-h-5 flex items-center">
-                {roleTitle}
+              <div className="text-[13px] text-[var(--muted)] min-h-5 flex flex-wrap items-center gap-x-1.5">
+                <span>{roleTitle}</span>{" "}
+                <span aria-hidden="true">·</span>{" "}
+                <span className="text-[var(--green)] font-medium">
+                  Immediate Joiner
+                </span>
               </div>
               <div className="flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--soft)]">
                 <MapPin size={11} className="opacity-70" />
-                <span>{NIRAJ.city}</span>
-                <span>·</span>
-                <Clock size={11} className="opacity-70" />
-                <LiveIstClock />
+                <span>Bengaluru · Remote / Hybrid / Relocation</span>
               </div>
             </div>
           </div>
