@@ -41,7 +41,7 @@ export default function AboutSection() {
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
                 I turn complex user problems into clear, accessible flows — combining UX research,{" "}
-                <strong className="font-semibold text-[var(--fg)]">GA4, Microsoft Clarity &amp; Hotjar</strong> behavior analytics,{" "}
+                <strong className="font-semibold text-[var(--fg)]">A/B testing, GA4, Microsoft Clarity &amp; Hotjar</strong> behavior analytics,{" "}
                 <strong className="font-semibold text-[var(--fg)]">100+ component Figma design systems</strong>, and WCAG 2.1 AA production handoffs.
               </span>
             </li>
@@ -49,7 +49,7 @@ export default function AboutSection() {
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                With an <strong className="font-semibold text-[var(--fg)]">MCA &amp; BCA</strong> foundation and AI-native prototyping (<strong className="font-semibold text-[var(--fg)]">Figma AI, Claude, React, Next.js, Tailwind CSS &amp; Flutter</strong>), I partner closely with engineering teams and have shipped{" "}
+                With an <strong className="font-semibold text-[var(--fg)]">MCA &amp; BCA</strong> foundation and AI-native prototyping (<strong className="font-semibold text-[var(--fg)]">Figma AI, Cursor, Claude Code, React, Next.js, Tailwind CSS &amp; Flutter</strong>), I partner closely with engineering teams and have shipped{" "}
                 <strong className="font-semibold text-[var(--fg)]">10 live websites</strong>, <strong className="font-semibold text-[var(--fg)]">3 AI apps</strong>, and <strong className="font-semibold text-[var(--fg)]">4 UX case studies</strong>.
               </span>
             </li>

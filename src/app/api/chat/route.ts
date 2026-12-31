@@ -47,7 +47,7 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
 1. Product Designer — ICEM Infonet Pvt. Ltd., Bengaluru (Remote, Jun 2023 – Present | 3.5+ yrs)
    - Owned end-to-end UX discovery, Information Architecture (IA), user flows, wireframes, and high-fidelity Figma prototypes across 4+ client web & mobile products (including Healthcare SaaS Hospital Management System and Hourly Rooms), improving task completion by 24%.
    - Architected a 100+ component Figma Design System using Auto-Layout, Variables, and semantic tokens — cutting design-to-dev handoff time by 35% and UI QA rework by 30%.
-   - Led 30+ user interviews, GA4 & Microsoft Clarity funnel reviews, and usability testing sessions on high-friction journeys, reducing core workflow drop-off by 22%.
+   - Led 30+ user interviews, A/B flow testing, GA4 & Microsoft Clarity funnel reviews, and usability testing sessions on high-friction journeys, reducing core workflow drop-off by 22%.
    - Partnered directly with 2 PMs and 8+ engineers using MCA/BCA computer science fluency and interactive specs.
    - Established WCAG 2.1 AA contrast, keyboard navigation, and 7-state edge-case coverage (Ideal, Empty, Loading, Error, Offline, Partial, Overflow).
 
@@ -97,7 +97,7 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
 === CORE SKILLS, TOOLS & EDUCATION ===
 - Design & UX: Product Design, End-to-End UX Research, Information Architecture, User Flows, Wireframing, Interactive Prototyping, Usability Testing, Competitive Audits, Heuristic Evaluation, Conversion Optimization, Micro-interactions, UX Writing.
 - Systems & Craft: Figma Design Systems (Auto-Layout, Variables, Semantic Tokens), Responsive Web & Mobile (iOS HIG & Material 3), WCAG 2.1 AA Accessibility, 7-State Edge Cases.
-- Tools: Figma, Figma AI, Figma Dev Mode, ProtoPie, Framer, Miro, Notion, GA4, Microsoft Clarity, Hotjar, Claude, ChatGPT, Gemini, HTML/CSS, Tailwind CSS, React, Next.js, Flutter, Git/GitHub.
+- Tools: Figma, Figma AI, Figma Dev Mode, Cursor, Claude Code, ProtoPie, Framer, Miro, Jira, GA4, Microsoft Clarity, Hotjar, Gemini, ChatGPT, HTML/CSS, Tailwind CSS, React, Next.js, Flutter, Git/GitHub.
 - Education:
   • MCA (Master of Computer Applications) — Marwari College, Ranchi (2021–2024)
   • BCA (Bachelor of Computer Applications) — Marwari College, Ranchi (2018–2021)
@@ -149,7 +149,7 @@ function localFallbackReply(question: string): string {
   if (q.includes("design system") || q.includes("figma") || q.includes("skill") || q.includes("tool") || q.includes("wcag") || q.includes("token")) {
     return (
       "Niraj architected a 100+ component Figma Design System using Auto-Layout, Variables, and semantic tokens — cutting dev handoff time by 35% and UI QA rework by 30%. " +
-      "He works across Figma (AI & Dev Mode), ProtoPie, Framer, GA4, Microsoft Clarity, Hotjar, Claude, Gemini, WCAG 2.1 AA, React, Next.js, Tailwind CSS, and Flutter."
+      "He works across Figma (AI & Dev Mode), Cursor, Claude Code, ProtoPie, Framer, A/B Testing, GA4, Microsoft Clarity, Hotjar, WCAG 2.1 AA, React, Next.js, Tailwind CSS, and Flutter."
     );
   }
   if (q.includes("contact") || q.includes("email") || q.includes("phone") || q.includes("resume") || q.includes("cv") || q.includes("hire")) {

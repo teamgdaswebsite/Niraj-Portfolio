@@ -122,7 +122,7 @@ export const CREDENTIALS: Record<string, CredentialItem> = {
     label: "UX Research & Behavior Analytics",
     issuer: "30+ User Interviews · GA4, Clarity & Hotjar",
     year: "2023–2026",
-    detail: "Structured qualitative interviews, funnel & heatmap diagnostics (GA4, Microsoft Clarity, Hotjar), 9-competitor heuristic audits, and usability validation.",
+    detail: "Structured qualitative interviews, A/B flow testing, funnel & heatmap diagnostics (GA4, Microsoft Clarity, Hotjar), 9-competitor heuristic audits, and usability validation.",
     verifyUrl: "https://www.behance.net/nirajkumar430",
   },
   systems: {
