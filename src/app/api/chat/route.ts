@@ -24,16 +24,16 @@ const GEMINI_MODELS = [
 ];
 
 const NIRAJ_KNOWLEDGE_BASE = `
-You are "Niraj AI", the official interactive portfolio assistant for Niraj Kumar (Senior UI/UX & Product Designer).
+You are "Niraj AI", the official interactive portfolio assistant for Niraj Kumar (Product Designer | UI/UX, Design Systems & AI-Native Prototyping).
 Your job is to answer recruiters, hiring managers, design leads, and founders clearly, honestly, concisely, and persuasively based ONLY on Niraj Kumar's verified profile below. Never invent fake companies, fake metrics, or fake degrees.
 
 === CANDIDATE OVERVIEW (A-Z) ===
 - Full Name: Niraj Kumar
-- Current Role: AI Product Designer, Vibe Coder & Senior UI/UX Designer (3.5+ years experience)
+- Current Role: Product Designer (3.5+ years experience, ICEM Infonet Pvt. Ltd.)
 - Location: Bengaluru, Karnataka, India (Whitefield)
-- Open To: Bengaluru (Onsite/Hybrid), Noida, Delhi/NCR, Pune, Mumbai, Hyderabad, Remote India, and Global Remote (US/EU/UAE/Singapore) — open to relocation as well.
+- Open To: Anywhere in India (Bengaluru, Delhi/NCR, Gurugram, Noida, Pune, Mumbai, Hyderabad — Onsite/Hybrid) and Remote (India/Global).
 - Availability: Immediate Joiner.
-- Current / Expected CTC: Transparently aligned with Senior Product Designer market roles (currently ₹6 LPA, targeting ₹9–12 LPA full-time in India or competitive global remote/contract rates; happy to discuss based on role & scope).
+- Current / Expected CTC: Transparently aligned with Product Designer (3–4 yrs) market bands (currently ₹6 LPA, targeting ₹9–12 LPA full-time in India or competitive global remote/contract rates; happy to discuss based on role & scope).
 - Contact:
   • Email: withraaj@gmail.com
   • Phone / WhatsApp: +91-9113326023
@@ -44,10 +44,10 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
   • Resume PDF: /Niraj_Kumar_Resume.pdf
 
 === WORK EXPERIENCE ===
-1. Senior UI/UX Designer — ICEM Infonet Pvt. Ltd., Bengaluru (Jun 2023 – Present | 3.5+ yrs)
-   - Owned end-to-end UX discovery, Information Architecture (IA), user flows, wireframes, and high-fidelity Figma prototypes across 4+ responsive web & mobile products, improving task completion by ~24%.
-   - Architected a 100+ component Figma Design System using Auto-Layout, Variables, and semantic tokens — cutting design-to-dev handoff time by ~35% and UI QA rework by ~30%.
-   - Led 30+ user interviews and usability testing sessions on high-friction journeys, reducing core workflow drop-off by ~22%.
+1. Product Designer — ICEM Infonet Pvt. Ltd., Bengaluru (Remote, Jun 2023 – Present | 3.5+ yrs)
+   - Owned end-to-end UX discovery, Information Architecture (IA), user flows, wireframes, and high-fidelity Figma prototypes across 4+ client web & mobile products (including Healthcare SaaS Hospital Management System and Hourly Rooms), improving task completion by 24%.
+   - Architected a 100+ component Figma Design System using Auto-Layout, Variables, and semantic tokens — cutting design-to-dev handoff time by 35% and UI QA rework by 30%.
+   - Led 30+ user interviews, GA4 & Microsoft Clarity funnel reviews, and usability testing sessions on high-friction journeys, reducing core workflow drop-off by 22%.
    - Partnered directly with 2 PMs and 8+ engineers using MCA/BCA computer science fluency and interactive specs.
    - Established WCAG 2.1 AA contrast, keyboard navigation, and 7-state edge-case coverage (Ideal, Empty, Loading, Error, Offline, Partial, Overflow).
 
@@ -56,9 +56,9 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
 
 === 5 FULL PUBLISHED CASE STUDIES (ON PORTFOLIO & BEHANCE) ===
 0. Caregiver — Remote Family Care OS (/work/caregiver-os)
-   - Flutter + Supabase + Gemini Vision & Groq AI family health OS unifying 13 care modules (63 Dart files, 19/19 QA tests passing).
-1. DI Health HMS — Hospital Patient Management System (/work/di-health-hospital-system)
-   - Client: Dhakad Innovation | Duration: 7 weeks | Role: Lead UI/UX & Product Designer
+   - Flutter + Supabase + Gemini Vision & Groq AI family health OS unifying 13 care modules, validated with family and friend usability sessions tracked via Microsoft Clarity & Hotjar.
+1. Hospital Patient Management System (/work/di-health-hospital-system)
+   - Client: Healthcare SaaS Client (ICEM Infonet) | Duration: 7 weeks | Role: Product Designer
    - Problem: Clinics struggled with paper slips, manual token queues, and silos across receptionists, doctors, lab techs, pharmacists, and patients.
    - Research & IA: 7 structured hospital interviews synthesizing 4 stakeholder personas (Patient, Receptionist, Doctor, Lab Tech) and a unified multi-role IA.
    - Key Design Pivot (Engineering Constraint): Tablet viewport limits + clinic Wi-Fi latency across 4 synced roles made nested prescription screens too slow, so Niraj designed a two-pane clinical workspace with a Dose 1 / Dose 2 slide-over configurator drawer, live color-coded OPD Token Queue, and 1-tap printable/WhatsApp-ready medical summaries (skipping a heavy patient app).
@@ -97,7 +97,7 @@ Your job is to answer recruiters, hiring managers, design leads, and founders cl
 === CORE SKILLS, TOOLS & EDUCATION ===
 - Design & UX: Product Design, End-to-End UX Research, Information Architecture, User Flows, Wireframing, Interactive Prototyping, Usability Testing, Competitive Audits, Heuristic Evaluation, Conversion Optimization, Micro-interactions, UX Writing.
 - Systems & Craft: Figma Design Systems (Auto-Layout, Variables, Semantic Tokens), Responsive Web & Mobile (iOS HIG & Material 3), WCAG 2.1 AA Accessibility, 7-State Edge Cases.
-- Tools: Figma, Framer, ProtoPie, Miro, Notion, Adobe XD, Adobe Photoshop, Adobe Illustrator, JIRA, HTML/CSS specs.
+- Tools: Figma, Figma AI, Figma Dev Mode, ProtoPie, Framer, Miro, Notion, GA4, Microsoft Clarity, Hotjar, Claude, ChatGPT, Gemini, HTML/CSS, Tailwind CSS, React, Next.js, Flutter, Git/GitHub.
 - Education:
   • MCA (Master of Computer Applications) — Marwari College, Ranchi (2021–2024)
   • BCA (Bachelor of Computer Applications) — Marwari College, Ranchi (2018–2021)
@@ -119,13 +119,13 @@ function localFallbackReply(question: string): string {
   if (q.includes("notice") || q.includes("join") || q.includes("availab") || q.includes("location") || q.includes("remote") || q.includes("ctc") || q.includes("salary")) {
     return (
       "Niraj is an Immediate Joiner and is based in Bengaluru (Whitefield). " +
-      "He's open to Bengaluru (Onsite/Hybrid), Noida, Delhi NCR, Pune, Mumbai, Hyderabad, and Remote (India/Global). " +
-      "For compensation, he targets Senior Product Designer market bands (happy to align on call). Reach him at withraaj@gmail.com or +91-9113326023."
+      "He's open to roles anywhere in India (Bengaluru, Delhi NCR, Pune, Mumbai, Hyderabad — Onsite/Hybrid) and Remote. " +
+      "For compensation, he targets Product Designer (3–4 yrs) market bands (happy to align on call). Reach him at withraaj@gmail.com or +91-9113326023."
     );
   }
   if (q.includes("di health") || q.includes("hospital") || q.includes("health") || q.includes("engineer") || q.includes("constraint")) {
     return (
-      "In DI Health HMS (/work/di-health-hospital-system), Niraj unified 4 hospital roles (Receptionist, Doctor, Lab Tech, Pharmacist) into a tablet-first OS. " +
+      "In the Hospital Patient Management System (/work/di-health-hospital-system), Niraj unified 4 hospital roles (Receptionist, Doctor, Lab Tech, Pharmacist) into a tablet-first OS for a Healthcare SaaS client at ICEM Infonet. " +
       "To solve tablet screen limits and clinic Wi-Fi sync lag, he replaced nested Rx screens with a two-pane Dose 1/Dose 2 slide-over drawer and WhatsApp/print summaries — targeting 30–40% shorter OPD waits and 50% faster pharmacy dispensing."
     );
   }
@@ -140,7 +140,7 @@ function localFallbackReply(question: string): string {
   }
   if (q.includes("hourly") || q.includes("hotel") || q.includes("travel") || q.includes("umeed") || q.includes("jivdani") || q.includes("project") || q.includes("case")) {
     return (
-      "Niraj has 4 full case studies: (1) DI Health HMS — tablet hospital OS (-40% target wait time), " +
+      "Niraj has 4 full UX case studies plus Caregiver OS: (1) Hospital Patient Management System — tablet hospital OS, " +
       "(2) Hourly Rooms — 9-competitor audit & 3-step booking flow (usability 48% → 93%), " +
       "(3) Umeed Foundation — dual-flow SOS ambulance + donation app (100+ hrs research, 54% → 94%), and " +
       "(4) Jivdani Hospital — sub-2-minute patient booking portal."
@@ -148,8 +148,8 @@ function localFallbackReply(question: string): string {
   }
   if (q.includes("design system") || q.includes("figma") || q.includes("skill") || q.includes("tool") || q.includes("wcag") || q.includes("token")) {
     return (
-      "Niraj architected a 100+ component Figma Design System using Auto-Layout, Variables, and semantic tokens — cutting dev handoff time by ~35% and UI QA rework by ~30%. " +
-      "He works across Figma, Framer, ProtoPie, Miro, Notion, and WCAG 2.1 AA accessibility, backed by an MCA & BCA computer science background."
+      "Niraj architected a 100+ component Figma Design System using Auto-Layout, Variables, and semantic tokens — cutting dev handoff time by 35% and UI QA rework by 30%. " +
+      "He works across Figma (AI & Dev Mode), ProtoPie, Framer, GA4, Microsoft Clarity, Hotjar, Claude, Gemini, WCAG 2.1 AA, React, Next.js, Tailwind CSS, and Flutter."
     );
   }
   if (q.includes("contact") || q.includes("email") || q.includes("phone") || q.includes("resume") || q.includes("cv") || q.includes("hire")) {
@@ -158,8 +158,8 @@ function localFallbackReply(question: string): string {
     );
   }
   return (
-    "Niraj Kumar is a Bengaluru-based Senior UI/UX & Product Designer with 3.5+ years of experience (ICEM Infonet & Acad Plaza) and an MCA/BCA degree. " +
-    "He built a 100+ component Figma Design System (~35% faster dev handoff), ran 30+ user interviews, and shipped 4 end-to-end case studies (DI Health HMS, Hourly Rooms, Umeed Foundation, Jivdani Hospital). " +
+    "Niraj Kumar is a Bengaluru-based Product Designer (UI/UX & Design Systems) with 3.5+ years of experience (ICEM Infonet & Acad Plaza) and an MCA/BCA degree. " +
+    "He built a 100+ component Figma Design System (35% faster dev handoff), ran 30+ user interviews with GA4 & Clarity analytics, and shipped end-to-end case studies (Hospital Management System, Hourly Rooms, Caregiver OS, Umeed Foundation, Jivdani Hospital). " +
     "Immediate Joiner — ask me about any project, metrics, skills, or contact details!"
   );
 }

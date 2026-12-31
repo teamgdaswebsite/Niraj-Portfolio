@@ -2,8 +2,8 @@ import { MapPin, Clock } from "lucide-react";
 
 const HIGHLIGHTS = [
   { label: "Experience", value: "3.5+ Years" },
-  { label: "Shipped", value: "10 Live · 5 Case Studies" },
-  { label: "Background", value: "MCA & BCA · Figma" },
+  { label: "Shipped", value: "4 UX · 3 AI · 10 Live" },
+  { label: "Core Stack", value: "Figma · Clarity · React" },
   { label: "Availability", value: "Immediate Joiner" },
 ];
 
@@ -23,7 +23,7 @@ export default function AboutSection() {
             <span>Bengaluru</span>
             <span>·</span>
             <Clock size={11} />
-            <span>Open to Full-Time &amp; Remote</span>
+            <span>Open to Pan-India &amp; Remote</span>
           </span>
         </div>
 
@@ -32,24 +32,25 @@ export default function AboutSection() {
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                I&apos;m <strong className="font-semibold text-[var(--fg)]">Niraj Kumar</strong>, a Senior UI/UX &amp; Product Designer with{" "}
-                <strong className="font-semibold text-[var(--fg)]">3.5+ years</strong> of experience designing web, tablet, and mobile products across healthcare, travel, and digital businesses.
+                I&apos;m <strong className="font-semibold text-[var(--fg)]">Niraj Kumar</strong>, a Product Designer (UI/UX &amp; Design Systems) with{" "}
+                <strong className="font-semibold text-[var(--fg)]">3.5+ years</strong> of experience shipping web, tablet, and mobile products across healthcare SaaS, hospitality, AI workflows, and consumer web.
               </span>
             </li>
 
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                I turn complex user problems into clean, easy-to-use flows — handling research, wireframes,{" "}
-                <strong className="font-semibold text-[var(--fg)]">100+ component Figma design systems</strong>, and final production handoffs.
+                I turn complex user problems into clear, accessible flows — combining UX research,{" "}
+                <strong className="font-semibold text-[var(--fg)]">GA4, Microsoft Clarity &amp; Hotjar</strong> behavior analytics,{" "}
+                <strong className="font-semibold text-[var(--fg)]">100+ component Figma design systems</strong>, and WCAG 2.1 AA production handoffs.
               </span>
             </li>
 
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                With a Computer Science background (<strong className="font-semibold text-[var(--fg)]">MCA &amp; BCA</strong>), I work closely with developers and have designed and shipped{" "}
-                <strong className="font-semibold text-[var(--fg)]">10 live websites</strong> and <strong className="font-semibold text-[var(--fg)]">5 detailed UX case studies</strong>.
+                With an <strong className="font-semibold text-[var(--fg)]">MCA &amp; BCA</strong> foundation and AI-native prototyping (<strong className="font-semibold text-[var(--fg)]">Figma AI, Claude, React, Next.js, Tailwind CSS &amp; Flutter</strong>), I partner closely with engineering teams and have shipped{" "}
+                <strong className="font-semibold text-[var(--fg)]">10 live websites</strong>, <strong className="font-semibold text-[var(--fg)]">3 AI apps</strong>, and <strong className="font-semibold text-[var(--fg)]">4 UX case studies</strong>.
               </span>
             </li>
           </ul>

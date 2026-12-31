@@ -186,7 +186,7 @@ export default function CommandPalette() {
         id: "act-resume",
         group: "Actions",
         title: "Download Resume PDF",
-        subtitle: "1-Page Senior Product Designer CV",
+        subtitle: "1-Page Product Designer CV",
         action: () => {
           setOpen(false);
           window.open(NIRAJ.resumeUrl, "_blank");

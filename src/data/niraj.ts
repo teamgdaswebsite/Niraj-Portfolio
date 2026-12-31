@@ -91,11 +91,11 @@ export const NIRAJ = {
   timeZone: "Asia/Kolkata",
   avatar: "/images/niraj-avatar.jpg",
   roles: [
-    "AI Product Designer",
-    "Vibe Coder",
-    "Senior UI/UX Designer",
     "Product Designer",
+    "UI/UX Designer",
+    "AI-Native Product Designer",
     "Design Systems Architect",
+    "Design Engineer",
   ],
   eyebrow: "Design, craft, ship.",
   email: "withraaj@gmail.com",
@@ -119,10 +119,10 @@ export const CREDENTIALS: Record<string, CredentialItem> = {
   },
   research: {
     key: "research",
-    label: "UX Research & Testing",
-    issuer: "30+ User Interviews · 100+ Research Hours",
-    year: "2023–2025",
-    detail: "Structured qualitative interviews, 9-competitor heuristic matrices, and multi-round usability task validation.",
+    label: "UX Research & Behavior Analytics",
+    issuer: "30+ User Interviews · GA4, Clarity & Hotjar",
+    year: "2023–2026",
+    detail: "Structured qualitative interviews, funnel & heatmap diagnostics (GA4, Microsoft Clarity, Hotjar), 9-competitor heuristic audits, and usability validation.",
     verifyUrl: "https://www.behance.net/nirajkumar430",
   },
   systems: {
@@ -262,7 +262,7 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
 export const LIVE_TOOLS: LiveToolItem[] = [
   {
     id: "di-system",
-    name: "DI Health Design System",
+    name: "Clinical HMS Design System",
     status: "LIVE",
     category: "Systems",
     tag: "FIGMA SYSTEM",
@@ -395,7 +395,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     featured: true,
     interactiveUrl: "/case-studies/Caregiver_UX_Case_Study.html",
     publishedDate: "Dec 2026",
-    tools: ["Flutter", "Supabase", "Gemini Vision", "Groq AI", "Figma"],
+    tools: ["Figma", "Gemini Vision", "Groq AI", "Clarity", "Hotjar", "Flutter"],
     coverImage: "/case-studies/caregiver-screen-1.jpeg",
     coverPosition: "object-top",
     heroImage: "/case-studies/caregiver-screen-1.jpeg",
@@ -403,8 +403,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     summary:
       "Unifying handwritten prescriptions, Diet AI, CareChat voice briefings, conditional Period intelligence, exact-time OS alarms, medical expenses, and doctor-ready PDF exports into one calm dashboard for Indian families.",
     client: "Caregiver OS (End-to-End Product)",
-    role: "Product Designer & Full-Stack Builder",
-    duration: "End-to-End · 63 Dart Files",
+    role: "Product Designer & AI Prototyper",
+    duration: "End-to-End · AI Product",
     goal: "Replace fragmented WhatsApp reminders, paper prescription slips, and scattered health apps with one person-centric family care OS—built for both elderly parents and remote caregivers managing schedules across cities.",
     wireframe:
       "Structured 13 integrated care modules around a single Person-First architecture: 5-second Home Dashboard with Pending Today checklist, floating CareSphere AI Orb, Caregiver vs. Patient roles, and dual-verification safety gates.",
@@ -435,7 +435,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     processIntro:
-      "Synthesized competitive & heuristic benchmarks across family health apps, mapped person-centric vs. siloed workflows, and engineered 63 Dart files on Flutter + Supabase with Gemini Vision & Groq AI.",
+      "Synthesized competitive & heuristic benchmarks across family health apps, mapped person-centric vs. siloed workflows, and prototyped an end-to-end Flutter + Supabase AI experience validated with Microsoft Clarity & Hotjar.",
     processSteps: [
       {
         number: "01",
@@ -457,9 +457,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
       {
         number: "04",
-        title: "Ship & Verify",
+        title: "Test & Refine",
         detail:
-          "Built 63 Dart files, exact-time OS alarms, PDF exports, and passed 19/19 automated QA tests.",
+          "Validated across family & friend usability sessions tracked via Microsoft Clarity & Hotjar heatmaps to refine CTA hierarchy and HITL confirmation flows.",
       },
     ],
     processImages: [
@@ -484,11 +484,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     result:
-      "Delivered a complete 13-module remote family care OS in 63 Dart files—passing 19/19 automated QA checks and unifying AI Rx parsing, conversational care plans, and OS-level alarms in one calm experience.",
+      "Delivered a complete 13-module remote family care OS, validated across family and friend usability sessions tracked via Microsoft Clarity and Hotjar heatmaps to refine AI confirmation gates and daily navigation.",
     kpis: [
       { percent: 100, value: "13", label: "Unified care modules" },
-      { percent: 100, value: "19/19", label: "QA tests passing" },
-      { percent: 95, value: "63", label: "Production Dart files" },
+      { percent: 100, value: "HITL", label: "AI Rx safety gates" },
+      { percent: 95, value: "Clarity", label: "Heatmap-refined UX" },
     ],
     trend: {
       title: "Caregiver task & QA readiness",
@@ -608,9 +608,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: "di-health-hospital-system",
     index: "01",
-    title: "DI Health HMS",
+    title: "Hospital Patient Management System",
     cardTitle: "Hospital Patient Management System – Tablet & Web App",
-    titleLines: ["DI Health", "Hospital OS"],
+    titleLines: ["Hospital", "Patient OS"],
     category: "HEALTHCARE OS",
     badge: "FEATURED",
     year: "2025",
@@ -626,8 +626,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     heroBg: "#FFFFFF",
     summary:
       "A tablet-first hospital management system and companion web portal unifying receptionists, doctors, lab techs, pharmacists, and patients.",
-    client: "DI Health (Dhakad Innovation)",
-    role: "Lead UI/UX & Product Designer",
+    client: "Healthcare SaaS Client (ICEM Infonet)",
+    role: "Product Designer",
     duration: "7 weeks",
     goal: "Eliminate paper slips, manual token queues, and departmental silos across hospital operations. The goal: build a fast, reliable, intuitive tablet-first workflow for clinical staff while keeping every patient’s queue status, prescription, and lab report stress-free and transparent.",
     wireframe:
@@ -649,12 +649,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     wireframeImages: [
       {
         src: "/behance/di-health/ia.webp",
-        alt: "DI Health Information Architecture",
+        alt: "Hospital System Information Architecture",
         caption: "Multi-role Information Architecture — Doctor, Lab, Pharmacy & Receptionist",
       },
       {
         src: "/behance/di-health/wireframe.webp",
-        alt: "DI Health Tablet Wireframes",
+        alt: "Hospital System Tablet Wireframes",
         caption: "Low & mid-fidelity tablet dashboard and clinical workflow wireframes",
       },
     ],
@@ -689,36 +689,36 @@ export const PROJECTS: ProjectCaseStudy[] = [
     processImages: [
       {
         src: "/behance/di-health/personas.webp",
-        alt: "DI Health Stakeholder Personas",
+        alt: "Hospital System Stakeholder Personas",
         caption: "4 Stakeholder Personas — Patient, Receptionist, Doctor & Lab Technician",
       },
       {
         src: "/behance/di-health/system.webp",
-        alt: "DI Health Design System",
+        alt: "Hospital System Design System",
         caption: "Clinical Royal Blue palette & Nunito Sans typographic system",
       },
     ],
     prototype:
-      "Delivered a complete tablet & web interface covering DI Health Login, Admin Dashboard with live visit & ₹11.2L earnings analytics, color-coded Token Queue, Vitals table, two-pane Medicine Prescription builder with Dose 1/Dose 2 slide-over drawer, Lab billing accordion, and one-tap Print/Email/WhatsApp medical reports.",
+      "Delivered a complete tablet & web interface covering Clinical Login, Admin Dashboard with live visit & ₹11.2L earnings analytics, color-coded Token Queue, Vitals table, two-pane Medicine Prescription builder with Dose 1/Dose 2 slide-over drawer, Lab billing accordion, and one-tap Print/Email/WhatsApp medical reports.",
     prototypeImages: [
       {
         src: "/behance/di-health/ui-dashboard.webp",
-        alt: "DI Health Admin Dashboard UI",
+        alt: "Hospital Admin Dashboard UI",
         caption: "Admin & Staff Dashboard — live patient visits, active doctors & 6-month earnings",
       },
       {
         src: "/behance/di-health/ui-tokens.webp",
-        alt: "DI Health Token Queue UI",
+        alt: "Hospital OPD Token Queue UI",
         caption: "Real-Time OPD Token Queue with color-coded status pills & wait timers",
       },
       {
         src: "/behance/di-health/ui-prescription.webp",
-        alt: "DI Health Prescription Dosage Configurator",
+        alt: "Hospital Prescription Dosage Configurator",
         caption: "Digital Medicine Prescription workspace with Dose 1 / Dose 2 configurator drawer",
       },
       {
         src: "/behance/di-health/ui-report.webp",
-        alt: "DI Health Printable Medical Report",
+        alt: "Hospital Printable Medical Report",
         caption: "Unified Printable & WhatsApp-shareable Patient Medical Record summary",
       },
     ],
@@ -760,8 +760,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     heroBg: "#0B0B0B",
     summary:
       "A complete mobile UI/UX redesign for Hourly Rooms—replacing cluttered legacy screens with a 3-step booking flow and upfront 3h / 6h / 9h / 12h pricing.",
-    client: "Hourly Rooms (Beta)",
-    role: "UI/UX Product Designer",
+    client: "Hourly Rooms (ICEM Infonet Client)",
+    role: "Product Designer",
     duration: "5 weeks",
     goal: "Audit and redesign the legacy Hourly Rooms app after observing real check-ins and top competitors. Replace cramped typography and loud promo clutter with a faster, clearer, judgment-free 3-step hourly booking experience.",
     wireframe:

@@ -184,7 +184,7 @@ export default function HeroSection() {
           role: "assistant",
           content:
             data?.reply ||
-            "Niraj is an AI Product Designer, Vibe Coder & Senior UI/UX Designer (3.5+ yrs, Bengaluru, Immediate Joiner). Email: withraaj@gmail.com.",
+            "Niraj is a Product Designer & AI-Native Prototyping specialist (3.5+ yrs, Bengaluru, Immediate Joiner). Email: withraaj@gmail.com.",
         },
       ]);
       sfx.play("place");
@@ -194,7 +194,7 @@ export default function HeroSection() {
         {
           role: "assistant",
           content:
-            "Niraj Kumar is an AI Product Designer, Vibe Coder & Senior UI/UX Designer in Bengaluru (3.5+ yrs, Immediate Joiner). Email: withraaj@gmail.com.",
+            "Niraj Kumar is a Product Designer (UI/UX, Design Systems & AI Prototyping) in Bengaluru (3.5+ yrs, Immediate Joiner). Email: withraaj@gmail.com.",
         },
       ]);
     } finally {
@@ -331,11 +331,10 @@ export default function HeroSection() {
                       className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
                     >
                       <div
-                        className={`max-w-[85%] rounded-xl px-3 py-1.5 whitespace-pre-wrap ${
-                          m.role === "user"
-                            ? "bg-[var(--fg)] text-[var(--bg)] font-medium"
-                            : "bg-[var(--chip)] border border-[var(--line)] text-[var(--fg)]"
-                        }`}
+                        className={`max-w-[85%] rounded-xl px-3 py-1.5 whitespace-pre-wrap ${m.role === "user"
+                          ? "bg-[var(--fg)] text-[var(--bg)] font-medium"
+                          : "bg-[var(--chip)] border border-[var(--line)] text-[var(--fg)]"
+                          }`}
                       >
                         {m.role === "assistant" ? (
                           <div className="space-y-0.5">{renderFormattedChatText(m.content)}</div>
