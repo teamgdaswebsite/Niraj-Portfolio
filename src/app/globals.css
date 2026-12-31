@@ -271,6 +271,22 @@ body {
   animation: eqPulse 0.8s ease-in-out infinite;
 }
 
+/* Subtle theme-matched scrollbars */
+.dark-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 161, 170, 0.28) transparent;
+}
+.dark-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.dark-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(161, 161, 170, 0.28);
+  border-radius: 999px;
+}
+
 /* Hide native cursor on desktop when custom multiplayer cursor active */
 @media (hover: hover) and (pointer: fine) {
   html.fc, html.fc * {

@@ -217,7 +217,7 @@ export async function POST(req: NextRequest) {
                 maxOutputTokens: 2048,
               },
             }),
-            signal: AbortSignal.timeout(15000),
+            signal: AbortSignal.timeout(5000),
           }
         );
 

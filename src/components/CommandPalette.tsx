@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Search,
   ArrowUpRight,
@@ -27,6 +27,7 @@ interface CmdItem {
 
 export default function CommandPalette() {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100, visible: false });
@@ -267,34 +268,36 @@ export default function CommandPalette() {
         </div>
       )}
 
-      {/* Right-Rail Scrollspy (Desktop wide screens — compact icons matching reference) */}
-      <nav
-        id="rail"
-        aria-label="Section rail"
-        className="hidden xl:flex fixed top-1/2 -translate-y-1/2 z-30 flex-col gap-3"
-        style={{ left: "calc(50% + 380px + 26px)" }}
-      >
-        {railLinks.map((item) => {
-          const Icon = item.icon;
-          const active = activeSection === item.id;
-          return (
-            <a
-              key={item.id}
-              href={`/#${item.id}`}
-              onClick={() => sfx.play("tap")}
-              title={item.label}
-              aria-label={item.label}
-              className={`w-6 h-6 flex items-center justify-center rounded transition-colors no-underline ${
-                active
-                  ? "text-[var(--fg)]"
-                  : "text-[var(--soft)] hover:text-[var(--fg)]"
-              }`}
-            >
-              <Icon size={14} strokeWidth={1.6} />
-            </a>
-          );
-        })}
-      </nav>
+      {/* Right-Rail Scrollspy (Home page only — prevents collision with Case Study TOC) */}
+      {pathname === "/" && (
+        <nav
+          id="rail"
+          aria-label="Section rail"
+          className="hidden xl:flex fixed top-1/2 -translate-y-1/2 z-30 flex-col gap-3"
+          style={{ left: "calc(50% + 380px + 26px)" }}
+        >
+          {railLinks.map((item) => {
+            const Icon = item.icon;
+            const active = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`/#${item.id}`}
+                onClick={() => sfx.play("tap")}
+                title={item.label}
+                aria-label={item.label}
+                className={`w-6 h-6 flex items-center justify-center rounded transition-colors no-underline ${
+                  active
+                    ? "text-[var(--fg)]"
+                    : "text-[var(--soft)] hover:text-[var(--fg)]"
+                }`}
+              >
+                <Icon size={14} strokeWidth={1.6} />
+              </a>
+            );
+          })}
+        </nav>
+      )}
 
       {/* Command Palette Modal (⌘K) */}
       {open && (

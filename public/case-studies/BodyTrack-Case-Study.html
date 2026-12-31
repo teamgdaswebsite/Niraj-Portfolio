@@ -1268,6 +1268,7 @@ figcaption .fn{color:var(--fg);flex:none}
     links.forEach(function(a){a.classList.toggle('on',a===cur)});
     if(bar){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
   }
+  if(window.self!==window.top||location.search.indexOf('embed=1')!==-1){var hdr=document.querySelector('header');if(hdr)hdr.style.display='none';}
   addEventListener('scroll',spy,{passive:true});spy();
 })();
 </script>

@@ -36,6 +36,8 @@ export default function CaseStudyGallery({
               <img
                 src={img.src}
                 alt={img.alt}
+                width={1200}
+                height={800}
                 loading="lazy"
                 className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
               />

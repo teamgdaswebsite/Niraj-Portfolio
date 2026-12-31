@@ -323,7 +323,7 @@ export default function HeroSection() {
                 {/* Scrollable compact messages */}
                 <div
                   ref={scrollRef}
-                  className="flex-1 min-h-0 overflow-y-auto px-3.5 py-2.5 space-y-2 text-[12.5px] leading-[1.5]"
+                  className="flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-2 text-[12.5px] leading-[1.5] dark-scroll"
                 >
                   {messages.map((m, idx) => (
                     <div
