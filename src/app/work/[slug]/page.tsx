@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -11,6 +12,47 @@ import {
   SegmentedKpiBar,
   ScrubbableTrendChart,
 } from "@/components/CaseStudyCharts";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const featured = FEATURED_CASE_STUDIES.find((c) => c.slug === slug);
+  if (featured) {
+    const title = `${featured.title} Case Study — ${featured.subtitle} | Niraj Kumar`;
+    return {
+      title,
+      description: featured.problem,
+      alternates: { canonical: `/work/${featured.slug}` },
+      openGraph: {
+        title,
+        description: featured.problem,
+        images: [{ url: featured.coverImage }],
+      },
+    };
+  }
+  const project = PROJECTS.find((p) => p.slug === slug);
+  if (project) {
+    const isAi = project.kind === "ai-app";
+    const title = isAi
+      ? `${project.title} — AI Product Design | Niraj Kumar`
+      : `${project.title} Case Study — ${project.category} | Niraj Kumar`;
+    const desc = `${isAi ? "Concept / In Development: " : "Archive Case Study: "}${project.summary}`;
+    return {
+      title,
+      description: desc,
+      alternates: { canonical: `/work/${project.slug}` },
+      openGraph: {
+        title,
+        description: desc,
+        images: [{ url: project.coverImage }],
+      },
+    };
+  }
+  return { title: "Case Study | Niraj Kumar — AI Product Designer" };
+}
 
 export function generateStaticParams() {
   const featured = FEATURED_CASE_STUDIES.map((c) => ({ slug: c.slug }));
@@ -127,6 +169,25 @@ export default async function CaseStudyPage({
                     <span key={t} className="tag">
                       {t}
                     </span>
+                  ))}
+                </div>
+
+                {/* Role / Team / Timeline / Tools strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 border border-[var(--line)] rounded-xl divide-x divide-y sm:divide-y-0 divide-[var(--line)] bg-[var(--card)]">
+                  {[
+                    { k: "Role", v: featured.role },
+                    { k: "Team", v: "[ADD: team size]" },
+                    { k: "Timeline", v: "[ADD: timeline]" },
+                    { k: "Tools", v: featured.tools.slice(0, 2).join(", ") },
+                  ].map((m) => (
+                    <div key={m.k} className="p-3.5 space-y-1">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--soft)]">
+                        {m.k}
+                      </div>
+                      <div className="text-[12.5px] font-semibold text-[var(--fg)]">
+                        {m.v}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -327,27 +388,13 @@ export default async function CaseStudyPage({
   if (idx === -1) notFound();
 
   const project = PROJECTS[idx];
-  if (project.interactiveUrl) {
-    return (
-      <div className="min-h-screen w-full bg-[var(--bg)] text-[var(--fg)] flex flex-col">
-        <CommandPalette />
-        <Navbar />
-        <iframe
-          src={project.interactiveUrl}
-          title={project.title}
-          className="w-full flex-1 border-0"
-          style={{ height: "calc(100vh - 60px)", minHeight: "calc(100vh - 60px)" }}
-        />
-      </div>
-    );
-  }
   const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
 
   const toc = [
-    { id: "goal", num: "01", label: "Goal" },
-    { id: "wireframe", num: "02", label: "Architecture" },
-    { id: "process", num: "03", label: "Process" },
-    { id: "prototype", num: "04", label: "Prototype" },
+    { id: "goal", num: "01", label: "Problem" },
+    { id: "wireframe", num: "02", label: "Research & IA" },
+    { id: "process", num: "03", label: "Decision" },
+    { id: "prototype", num: "04", label: "Design" },
     { id: "result", num: "05", label: "Result" },
   ];
 
@@ -409,6 +456,8 @@ export default async function CaseStudyPage({
                   />
                   <span>{project.category}</span>
                   <span>·</span>
+                  <span>{project.kind === "ai-app" ? "CONCEPT / IN DEVELOPMENT" : "ARCHIVE CASE STUDY"}</span>
+                  <span>·</span>
                   <span>{project.publishedDate}</span>
                 </div>
 
@@ -440,7 +489,7 @@ export default async function CaseStudyPage({
                     rel="noopener noreferrer"
                     className="btn-bp no-underline"
                   >
-                    <span>Full Deck on Behance</span>
+                    <span>Full Deck on Behance (Archive)</span>
                     <ArrowUpRight size={13} />
                   </a>
                 )}
@@ -495,7 +544,7 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>01 · Goal &amp; Problem Space</h2>
+              <h2>01 · Problem</h2>
               <span className="pill">DISCOVERY</span>
             </div>
             <div className="pad">
@@ -516,7 +565,7 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>02 · Architecture &amp; Wireframes</h2>
+              <h2>02 · Research &amp; Architecture</h2>
               <span className="pill">IA + FLOWS</span>
             </div>
             <div className="pad space-y-5">
@@ -550,8 +599,8 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>03 · Research &amp; Process</h2>
-              <span className="pill">SPRINTS</span>
+              <h2>03 · Decision &amp; Process</h2>
+              <span className="pill">TRADE-OFFS</span>
             </div>
             <div className="pad space-y-5">
               <p className="text-[14.5px] leading-[1.65] text-[var(--muted)] m-0">
@@ -587,7 +636,7 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>04 · Production UI &amp; Prototype</h2>
+              <h2>04 · Design &amp; Production UI</h2>
               <span className="pill">FULL SCREEN</span>
             </div>
             <div className="pad space-y-5">

@@ -78,8 +78,13 @@ export default function DesignSystemPage() {
                 Design System Proof
               </h1>
               <p className="text-[14.5px] leading-[1.65] text-[var(--muted)] max-w-[640px] m-0">
-                Live component grammar, semantic color &amp; typography tokens, Auto Layout rules, and interactive state variants powering the 100+ component Figma Design System.
+                Live component grammar, semantic color &amp; typography tokens, Auto Layout rules, and interactive state variants powering the 100+ component Figma Design System. Reused across DI Health, Caregiver OS, and portfolio UI components.
               </p>
+              <div className="pt-1">
+                <span className="btn-bp border-dashed font-mono text-[12px] text-[var(--muted)]">
+                  Figma Library · [FIGMA_DESIGN_SYSTEM_LINK]
+                </span>
+              </div>
             </div>
           </div>
         </section>

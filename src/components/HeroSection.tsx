@@ -433,23 +433,8 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Corner: Resume, LinkedIn, GitHub [ADD], Behance (last) */}
+          {/* Right Corner: LinkedIn, Dribbble, X, Behance (no contradictory resume download until 1-page PDF is provided) */}
           <div className="flex items-center gap-2 self-start shrink-0">
-            <a
-              href={NIRAJ.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Download Resume"
-              title="Download Resume"
-              onClick={() => sfx.play("open")}
-              className="group relative w-9 h-9 rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)] hover:-translate-y-0.5 flex items-center justify-center transition-all no-underline"
-            >
-              <FileText size={16} />
-              <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
-                Download Resume
-              </span>
-            </a>
-
             <a
               href={NIRAJ.linkedin}
               target="_blank"
@@ -468,13 +453,18 @@ export default function HeroSection() {
             </a>
 
             <a
-              href="#contact"
-              aria-label="[ADD: GitHub link]"
-              title="[ADD: GitHub link]"
-              onClick={() => sfx.play("tap")}
-              className="group relative h-9 px-2.5 rounded-[10px] border border-dashed border-[var(--line)] bg-[var(--card)] text-[var(--soft)] hover:text-[var(--fg)] hover:border-[var(--fg)] flex items-center justify-center font-mono text-[10px] transition-all no-underline whitespace-nowrap"
+              href={NIRAJ.dribbble}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dribbble"
+              title="Dribbble"
+              onClick={() => sfx.play("open")}
+              className="group relative w-9 h-9 rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)] hover:-translate-y-0.5 flex items-center justify-center transition-all no-underline font-mono text-[11px] font-semibold"
             >
-              [ADD: GitHub link]
+              Dr
+              <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
+                Dribbble
+              </span>
             </a>
 
             <a

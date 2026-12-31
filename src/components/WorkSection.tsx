@@ -34,7 +34,7 @@ export default function WorkSection() {
 
           <div className="sec-head border-b border-[var(--line)] flex-wrap gap-2">
             <div>
-              <h2>Case Studies</h2>
+              <h2>Case Studies (3 Featured)</h2>
               <span className="font-mono text-[10.5px] text-[var(--soft)]">
                 Problem · Research · Decision · Design · Result
               </span>
@@ -48,7 +48,7 @@ export default function WorkSection() {
               }}
               className="px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--chip)] text-[11.5px] font-mono text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer transition-colors"
             >
-              {showArchive ? "Hide UX & AI Archive" : "More UX & AI Archive (6)"}
+              {showArchive ? "Hide Concept & UX Archive" : "Concept & UX Archive (6)"}
             </button>
           </div>
 
@@ -209,6 +209,11 @@ export default function WorkSection() {
                       <p className="text-[12.5px] leading-[1.55] text-[var(--muted)] m-0">
                         {item.description}
                       </p>
+
+                      <div className="pt-1 space-y-0.5 text-[11.5px] font-mono text-[var(--soft)]">
+                        <div>Role: {item.role} · {item.year}</div>
+                        <div className="text-[var(--muted)] font-sans">{item.outcome}</div>
+                      </div>
                     </div>
 
                     <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between gap-2">

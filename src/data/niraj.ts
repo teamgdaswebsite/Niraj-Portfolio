@@ -98,6 +98,7 @@ export const NIRAJ = {
   email: "withraaj@gmail.com",
   phone: "+91-9113326023",
   linkedin: "https://www.linkedin.com/in/niiraj",
+  dribbble: "https://dribbble.com/withraaj",
   behance: "https://www.behance.net/nirajkumar430",
   twitter: "https://x.com/Im_Niiraz",
   github: "",
@@ -118,6 +119,11 @@ export const EXPERIENCE = [
     location: "",
     period: "Mar 2022 – Aug 2022",
   },
+] as const;
+
+export const EDUCATION = [
+  { degree: "MCA (Master of Computer Applications)", institution: "Marwari College, Ranchi" },
+  { degree: "BCA (Bachelor of Computer Applications)", institution: "Ranchi University" },
 ] as const;
 
 export const SKILLS = [
@@ -411,7 +417,7 @@ export const CREDENTIALS: Record<string, CredentialItem> = {
     label: "UX Research & Testing",
     issuer: "30+ User Interviews · 100+ Research Hours",
     year: "2023–2025",
-    detail: "Structured qualitative interviews, 9-competitor heuristic matrices, and multi-round usability task validation.",
+    detail: "Structured qualitative interviews, 4-competitor heuristic matrices, and multi-round usability task validation.",
     verifyUrl: "https://www.behance.net/nirajkumar430",
   },
   systems: {
@@ -419,7 +425,7 @@ export const CREDENTIALS: Record<string, CredentialItem> = {
     label: "100+ Figma Design System",
     issuer: "ICEM Infonet Pvt. Ltd. · Auto-Layout & Variables",
     year: "2023–2025",
-    detail: "Semantic token architecture, component variants, and 7-state edge-case coverage cutting dev handoff time ~35%.",
+    detail: "Semantic token architecture, component variants, and 7-state edge-case coverage built with Auto Layout & semantic variables.",
     verifyUrl: "https://www.behance.net/nirajkumar430",
   },
   mca: {
@@ -441,6 +447,9 @@ export interface LiveProjectItem {
   category: string;
   badge: string;
   caption: string;
+  role: string;
+  year: string;
+  outcome: string;
   featured?: boolean;
 }
 
@@ -455,6 +464,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "FOOD & HEALTH",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped label-audit platform (170 published articles)",
   },
   {
     slug: "apexchief",
@@ -465,6 +477,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "MEDIA & NEWS",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped responsive news & editorial platform",
   },
   {
     slug: "memories-by-hemant",
@@ -475,6 +490,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "PHOTOGRAPHY",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped portfolio & gallery showcase",
   },
   {
     slug: "sunil-photography",
@@ -485,6 +503,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "PHOTOGRAPHY",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped photography showcase & inquiry flow",
   },
   {
     slug: "ganesha-digital-marketing-course",
@@ -495,6 +516,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "EDTECH LANDING",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped course landing page & lead flow",
   },
   {
     slug: "ortho-doc-madvin",
@@ -505,6 +529,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "HEALTHCARE",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped clinic web presence & appointment flow",
   },
   {
     slug: "asutosh-photography",
@@ -515,6 +542,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "PHOTOGRAPHY",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped portfolio & booking showcase",
   },
   {
     slug: "ganesha-digiads",
@@ -525,6 +555,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "AGENCY",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped agency website & service pages",
   },
   {
     slug: "sharthak-studio",
@@ -535,6 +568,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "STUDIO",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped studio website & showcase",
   },
   {
     slug: "gaya-ji-pind-sewa",
@@ -545,6 +581,9 @@ export const LIVE_PROJECTS: LiveProjectItem[] = [
     category: "PILGRIMAGE SEWA",
     badge: "LIVE PROJECT",
     caption: "Designed, built & shipped live",
+    role: "AI Product Designer",
+    year: "2025",
+    outcome: "Designed and shipped service site & booking flow",
   },
 ];
 
@@ -555,9 +594,9 @@ export const LIVE_TOOLS: LiveToolItem[] = [
     status: "LIVE",
     category: "Systems",
     tag: "FIGMA SYSTEM",
-    summary: "100+ Auto-Layout & semantic variable components built on Nunito Sans for clinical tablets and web dashboards, cutting dev QA rework by ~30%.",
+    summary: "100+ Auto-Layout & semantic variable components built on Nunito Sans for clinical tablets and web dashboards, structured for consistent developer handoff.",
     href: "/work/di-health-hospital-system",
-    metrics: "100+ Components · -35% Handoff",
+    metrics: "100+ Components · Auto Layout",
   },
   {
     id: "ai-command",
@@ -575,9 +614,9 @@ export const LIVE_TOOLS: LiveToolItem[] = [
     status: "LIVE",
     category: "Research",
     tag: "UX BENCHMARK",
-    summary: "Competitive teardown across Brevistay, Bag2Bag, MiStay & Oyo Hourly that simplified checkout into a 3-step flow with inline slot chips.",
+    summary: "Competitive teardown across Brevistay, Bag2Bag, MiStay & OYO Hourly that simplified checkout into a 3-step flow with inline slot chips.",
     href: "/work/hourly-rooms",
-    metrics: "48% → 93% Task Success",
+    metrics: "4-App Audit · 3-Step Flow",
   },
   {
     id: "handoff-kit",
@@ -597,7 +636,7 @@ export const LIVE_TOOLS: LiveToolItem[] = [
     tag: "MOBILE IA",
     summary: "Research-backed splash fork separating high-urgency SOS ambulance tracking from calm transparent charity giving across 50+ mobile wireframes.",
     href: "/work/umeed-foundation",
-    metrics: "100+ Hrs Research · 54% → 94%",
+    metrics: "Dual-Flow Mobile IA",
   },
   {
     id: "swiss-portfolio",
@@ -614,17 +653,10 @@ export const LIVE_TOOLS: LiveToolItem[] = [
 export const WRITING_POSTS: WritingPost[] = [
   {
     title: "Engineering Limits Changed My Design: Building a Tablet Rx Drawer",
-    subtitle: "Why clinic Wi-Fi latency & multi-role sync across 4 hospital teams forced a pivot from nested screens to a two-pane Dose 1/Dose 2 workspace.",
+    subtitle: "How clinic Wi-Fi constraints across 4 hospital roles shaped a two-pane Dose 1/Dose 2 prescription drawer (Target: shorter OPD wait times).",
     date: "Dec 2026",
     tag: "LINKEDIN POST",
     href: "https://www.linkedin.com/feed/update/urn:li:share:7533886344725708800/",
-  },
-  {
-    title: "Cutting Hospital OPD Wait Times by Fixing Information Architecture",
-    subtitle: "How 7 structured hospital interviews surfaced paper-token bottlenecks and turned into a color-coded live OPD Token Board.",
-    date: "Dec 2026",
-    tag: "CASE NOTES",
-    href: "https://www.linkedin.com/in/niiraj/recent-activity/all/",
   },
 ];
 
@@ -808,7 +840,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     heroImage: "/case-studies/bodytrack-cover.png",
     heroBg: "#0A0A0B",
     summary:
-      "Unifying 4-angle body & face vision baselines, sub-millisecond Hinglish AI coaching, Dermatologist & Trichologist specialist guidance, 6-macro bowl-size meal scanning, continuous OS alarms, and workout tracking into one monochrome dashboard.",
+      "Unifying 4-angle body & face vision baselines, Hinglish AI coaching (informational wellness concept only — not a medical device), Dermatologist & Trichologist specialist guidance, 6-macro bowl-size meal scanning, continuous OS alarms, and workout tracking into one monochrome dashboard.",
     client: "BodyTrack OS (End-to-End Product)",
     role: "Product Designer & Full-Stack Builder",
     duration: "End-to-End · AI App",
@@ -854,7 +886,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     kind: "ai-app",
     interactiveUrl: "/case-studies/Litto_Dictionary_Case_Study.html",
     publishedDate: "Dec 2026",
-    tools: ["Flutter", "Gemini 3.5", "Handwriting OCR", "Figma"],
+    tools: ["Flutter", "Gemini AI", "Handwriting OCR", "Figma"],
     coverImage: "/case-studies/litto-cover.jpeg",
     coverPosition: "object-top",
     heroImage: "/case-studies/litto-cover.jpeg",
@@ -988,7 +1020,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     prototype:
-      "Delivered a complete tablet & web interface covering DI Health Login, Admin Dashboard with live visit & ₹11.2L earnings analytics, color-coded Token Queue, Vitals table, two-pane Medicine Prescription builder with Dose 1/Dose 2 slide-over drawer, Lab billing accordion, and one-tap Print/Email/WhatsApp medical reports.",
+      "Delivered a complete tablet & web interface covering DI Health Login, Admin Dashboard with live visit & ₹11.2L (Sample data — illustrative mockup) earnings analytics, color-coded Token Queue, Vitals table, two-pane Medicine Prescription builder with Dose 1/Dose 2 slide-over drawer, Lab billing accordion, and one-tap Print/Email/WhatsApp medical reports.",
     prototypeImages: [
       {
         src: "/behance/di-health/ui-dashboard.webp",
@@ -1054,7 +1086,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     duration: "5 weeks",
     goal: "Audit and redesign the legacy Hourly Rooms app after observing real check-ins and top competitors. Replace cramped typography and loud promo clutter with a faster, clearer, judgment-free 3-step hourly booking experience.",
     wireframe:
-      "Benchmarked Brevistay, Bag2Bag, MiStay, and Oyo Hourly across 9 features—then redesigned search, city shortcuts, inline 3h/6h/9h/12h rate chips, and tabbed hotel detail screens in dark-mode wireframes before high-fidelity visual polish.",
+      "Benchmarked Brevistay, Bag2Bag, MiStay, and OYO Hourly—then redesigned search, city shortcuts, inline 3h/6h/9h/12h rate chips, and tabbed hotel detail screens in dark-mode wireframes before high-fidelity visual polish.",
     wireframeBlocks: [
       {
         label: "01 / Upfront Slot Chips",
@@ -1173,7 +1205,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     heroBg: "#F4F4F0",
     summary:
       "A dual-purpose mobile app blending real-time emergency ambulance booking with transparent fundraising campaigns for children in need.",
-    client: "Ummeed Welfare Foundation",
+    client: "Umeed Welfare Foundation",
     role: "Solo Freelance UI/UX Designer",
     duration: "3 weeks",
     goal: "Design a single mobile experience that handles two contrasting emotional states without friction: urgent emergency ambulance dispatch with live map tracking, and deeply trustworthy, inspiring donations for underprivileged children.",
@@ -1218,7 +1250,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         number: "02",
         title: "Research",
         detail:
-          "Ran 10+ interviews and 100+ hours of UX research to uncover donor trust triggers.",
+          "Ran 10+ interviews and Structured UX research & stakeholder input to uncover donor trust triggers.",
       },
       {
         number: "03",
@@ -1260,9 +1292,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     result:
-      "Unified life-saving emergency dispatch and transparent charitable giving into a single cohesive mobile experience backed by 100+ research hours and 50+ iterated wireframes.",
+      "Unified life-saving emergency dispatch and transparent charitable giving into a single cohesive mobile experience backed by dual-journey wireframing across emergency and donation flows.",
     kpis: [
-      { percent: 95, value: "100+ hrs", label: "UX research conducted" },
+      { percent: 100, value: "50+", label: "Mobile wireframes explored" },
       { percent: 84, value: "50+", label: "Mobile wireframes explored" },
       { percent: 78, value: "10+", label: "User interviews synthesized" },
     ],
@@ -1320,8 +1352,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     wireframeImages: [
       {
         src: "/behance/jivdani-hospital/process.webp",
-        alt: "Jivdani Hospital 5-Phase Design Process",
-        caption: "5-Phase Patient-Centered Design Process — Empathize to Test",
+        alt: "Jivdani Hospital 4-Phase Design Process",
+        caption: "4-Phase Patient-Centered Design Process — Empathize to Test",
       },
     ],
     processIntro:
@@ -1360,7 +1392,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     prototype:
-      "Complete responsive landing page and companion mobile app showcase featuring DNA particle hero art, filterable specialist cards with fees, hospital trust stats (15 yrs experience, 50+ daily patients, 99% treatment result, 30k+ cured), lab categories, full-body checkup cart, and WhatsApp consultation scheduling.",
+      "Complete responsive landing page and companion mobile app showcase featuring DNA particle hero art, filterable specialist cards with fees, hospital trust stats (15 yrs experience, 50+ daily patients, treatment quality overview (sample data), 30k+ cured), lab categories, full-body checkup cart, and WhatsApp consultation scheduling.",
     prototypeImages: [
       {
         src: "/behance/jivdani-hospital/ui-full.webp",
@@ -1373,7 +1405,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     kpis: [
       { percent: 94, value: "<2 min", label: "Target online booking flow" },
       { percent: 88, value: "8 Modules", label: "Core patient care journeys" },
-      { percent: 99, value: "99%", label: "Hospital care benchmark" },
+      { percent: 94, value: "<2 min", label: "Target online booking flow" },
     ],
     trend: {
       title: "Patient self-service readiness",

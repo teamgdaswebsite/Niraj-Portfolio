@@ -1,5 +1,6 @@
-import { MapPin, Clock, Briefcase } from "lucide-react";
-import { EXPERIENCE, SKILLS } from "@/data/niraj";
+import { MapPin, Clock, Briefcase, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { EXPERIENCE, EDUCATION, SKILLS } from "@/data/niraj";
 
 const HIGHLIGHTS = [
   { label: "Role", value: "AI Product Designer" },
@@ -21,7 +22,7 @@ export default function AboutSection() {
           <h2>About</h2>
           <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[var(--soft)]">
             <MapPin size={11} />
-            <span>Bengaluru | Open to relocation, remote/hybrid and contract roles</span>
+            <span>Bengaluru, India | Open to remote / hybrid / relocation / contract</span>
             <span>·</span>
             <Clock size={11} />
             <span>Immediate Joiner</span>
@@ -43,14 +44,18 @@ export default function AboutSection() {
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
                 I turn complex product problems into clear flows — handling UX research, wireframes, interactive prototyping,{" "}
-                <strong className="font-semibold text-[var(--fg)]">Figma design systems with 100+ components</strong>, and developer handoff.
+                <Link href="/design-system" className="font-semibold text-[var(--fg)] underline underline-offset-2">
+                  Figma design systems with 100+ components
+                </Link>
+                , and developer handoff.
               </span>
             </li>
 
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                Across <strong className="font-semibold text-[var(--fg)]">10 live products</strong> and structured case studies, I partner closely with product and engineering teams to take ideas from discovery to shipped releases.
+                Across <strong className="font-semibold text-[var(--fg)]">10 live products</strong> and{" "}
+                <strong className="font-semibold text-[var(--fg)]">3 featured case studies</strong>, I partner closely with product and engineering teams to take ideas from discovery to shipped releases.
               </span>
             </li>
           </ul>
@@ -69,7 +74,7 @@ export default function AboutSection() {
             ))}
           </div>
 
-          {/* Work History (exact resume dates & companies) */}
+          {/* Work History (exact dates & companies) */}
           <div className="space-y-2.5 pt-2">
             <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-[var(--soft)]">
               <Briefcase size={11} />
@@ -95,6 +100,28 @@ export default function AboutSection() {
               ))}
             </div>
           </div>
+
+          {/* Education */}
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-[var(--soft)]">
+              <GraduationCap size={11} />
+              <span>Education</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {EDUCATION.map((edu) => (
+                <div key={edu.degree} className="bp-card p-3.5 space-y-0.5">
+                  <div className="text-[13px] font-semibold text-[var(--fg)]">
+                    {edu.degree}
+                  </div>
+                  <div className="text-[12.5px] text-[var(--muted)]">
+                    {edu.institution}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* [TESTIMONIAL_WITH_PERMISSION] placeholder kept in code — no invented testimonials rendered */}
 
           {/* Core Skills aligned to Product Designer JDs */}
           <div id="skills" className="space-y-2.5 pt-1">
