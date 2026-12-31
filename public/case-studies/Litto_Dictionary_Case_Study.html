@@ -456,7 +456,7 @@ figcaption .fn{color:var(--fg);flex:none}
   </div>
   <div class="col pad">
     <div class="prose rv">
-      <p>Across Indian Tier-2/3 classrooms and self-study workflows, English proficiency benchmarks (such as the <b>EF English Proficiency Index</b>, where India sits in the moderate band) highlight a persistent gap between passive reading and active writing accuracy. In our heuristic audit of ESL dictionary workflows, <b>68% of study friction</b> comes from leaving a notebook to cross-check words across disconnected apps.</p>
+      <p>Across Indian Tier-2/3 classrooms and self-study workflows, English proficiency benchmarks (such as the <b>EF English Proficiency Index</b>, where India sits in the moderate band) highlight a persistent gap between passive reading and active writing accuracy. In our heuristic audit of ESL dictionary workflows, a core study bottleneck comes from leaving a notebook to cross-check words across disconnected apps.</p>
       <p>Traditional lookup apps fail on common <b>phonetic spelling errors</b> (<code>appel</code>, <code>beautifull</code>, <code>recieve</code>, <code>mangoo</code>), show English-only meanings without Devanagari or Hinglish pronunciation, and offer zero mistake-marking on full handwritten notebook pages.</p>
     </div>
 
@@ -580,7 +580,7 @@ figcaption .fn{color:var(--fg);flex:none}
   </div>
   <div class="col pad">
     <div class="prose rv">
-      <p>Learners frequently misspell words they only heard in class. <code>AddWordSheet</code> pairs with <code>GeminiService</code> (<code>gemini-3.5-flash-lite</code>) so typing a broken spelling automatically fixes the word, fills bilingual details, and routes the user straight to the corrected alphabet.</p>
+      <p>Learners frequently misspell words they only heard in class. <code>AddWordSheet</code> pairs with <code>GeminiService</code> (<code>gemini-flash-lite</code>) so typing a broken spelling automatically fixes the word, fills bilingual details, and routes the user straight to the corrected alphabet.</p>
     </div>
 
     <div class="cards rv">
@@ -607,7 +607,7 @@ figcaption .fn{color:var(--fg);flex:none}
       <div class="cd">
         <div class="t"><span class="n">A</span>1-Tap AI Fill Flow (Online)</div>
         <p>User types only the word (even misspelled) and taps <code>AI Fill</code> or <code>Save Word</code>. JSON schema returns 6 structured fields in a single 320-token call.</p>
-        <div class="tags"><span class="tag">gemini-3.5-flash-lite</span><span class="tag">JSON Mode</span><span class="tag">Auto-Scroll A–Z</span></div>
+        <div class="tags"><span class="tag">gemini-flash-lite</span><span class="tag">JSON Mode</span><span class="tag">Auto-Scroll A–Z</span></div>
       </div>
       <div class="cd">
         <div class="t"><span class="n">B</span>Word Detail &amp; Edit Flow</div>
@@ -637,7 +637,7 @@ figcaption .fn{color:var(--fg);flex:none}
   </div>
   <div class="col pad">
     <div class="prose rv">
-      <p>The flagship module (<code>PageAnalyzerScreen</code>) solves a pain point dictionaries ignore: <b>checking real notebook pages and messy handwriting</b>. Litto pairs on-device <b>Google ML Kit Latin Text Recognition</b> (<code>ocr_service.dart</code>) with <b>Gemini Vision</b> (<code>gemini-3.5-flash</code>)—using ML Kit solely as a secondary hint while trusting visual stroke reading for cursive or tilted writing.</p>
+      <p>The flagship module (<code>PageAnalyzerScreen</code>) solves a pain point dictionaries ignore: <b>checking real notebook pages and messy handwriting</b>. Litto pairs on-device <b>Google ML Kit Latin Text Recognition</b> (<code>ocr_service.dart</code>) with <b>Gemini Vision</b> (<code>gemini-flash</code>)—using ML Kit solely as a secondary hint while trusting visual stroke reading for cursive or tilted writing.</p>
     </div>
 
     <h3 class="h3">Hybrid On-Device OCR + Cloud Vision Pipeline</h3>
@@ -790,7 +790,7 @@ figcaption .fn{color:var(--fg);flex:none}
               <p>Naya word pehle local SharedPreferences mein save hota hai, phir Supabase <code>words</code> table mein <code>resolution=merge-duplicates</code> ke saath upsert hota hai, aur remote entries case-insensitive merge hoti hain.</p>
               <div class="cycle-grid">
                 <div><span>Word AI</span><b>Flash Lite</b></div>
-                <div><span>Page AI</span><b>3.5 Flash</b></div>
+                <div><span>Page AI</span><b>Gemini Flash</b></div>
                 <div><span>DB Timeout</span><b>12 Seconds</b></div>
               </div>
             </div>
@@ -826,7 +826,7 @@ figcaption .fn{color:var(--fg);flex:none}
           </div>
           <ol class="tour-list">
             <li><button type="button" data-stop="0"><span class="n">01</span><span class="tl-txt">Full Edit / Add Sheet: reuses the exact <code>AddWordSheet</code> component for both creating and updating words.</span></button></li>
-            <li><button type="button" data-stop="1"><span class="n">02</span><span class="tl-txt">Live Letter Badge + <code>AI Fill</code>: dynamically updates <code>Auto → A..Z</code> as the user types and calls <code>gemini-3.5-flash-lite</code>.</span></button></li>
+            <li><button type="button" data-stop="1"><span class="n">02</span><span class="tl-txt">Live Letter Badge + <code>AI Fill</code>: dynamically updates <code>Auto → A..Z</code> as the user types and calls <code>gemini-flash-lite</code>.</span></button></li>
             <li><button type="button" data-stop="2"><span class="n">03</span><span class="tl-txt">Bilingual &amp; Lexical Fields: structured inputs for English Meaning, Hindi Meaning, Synonyms, and Antonyms side-by-side.</span></button></li>
             <li><button type="button" data-stop="3"><span class="n">04</span><span class="tl-txt">Context Example + Save CTA: validates A–Z rule and persists cleanly to local storage + Supabase.</span></button></li>
           </ol>
@@ -846,7 +846,7 @@ figcaption .fn{color:var(--fg);flex:none}
       <div class="mod"><div class="mhead"><span class="mid">M07 · WORD</span></div><b>dictionary_word.dart</b><p>Immutable model with <code>extractFirstLetter</code>, <code>normalizeWord</code>, <code>isSynced</code> &amp; snake/camel JSON parsing.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M08 · PAGE</span></div><b>page_analysis.dart</b><p><code>PageIssue</code> &amp; <code>PageAnalysis</code> models with <code>word_meaning</code>/<code>sentence</code> types &amp; <code>0–1000</code> normalized boxes.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M09 · REPO</span></div><b>dictionary_repository.dart</b><p>Offline-first <code>SharedPreferences</code>, v1/v2 migration, 5 starter words &amp; Supabase REST upsert/merge.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M10 · GEMINI</span></div><b>gemini_service.dart</b><p>Dual-model client (<code>flash-lite</code> + <code>3.5-flash</code> Vision), markdown fence stripping &amp; structured JSON decoding.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M10 · GEMINI</span></div><b>gemini_service.dart</b><p>Dual-model client (<code>flash-lite</code> + <code>gemini-flash</code> Vision), markdown fence stripping &amp; structured JSON decoding.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M11 · OCR</span></div><b>ocr_service.dart</b><p>Google ML Kit Latin text recognizer for offline mobile pre-scan with safe <code>kIsWeb</code> fallback.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M12 · DB</span></div><b>app_config + schema.sql</b><p>Supabase <code>words</code> (<code>first_letter, word</code> index) &amp; <code>page_analyses</code> (<code>jsonb</code> issues) with RLS policies.</p></div>
     </div>
@@ -955,7 +955,7 @@ figcaption .fn{color:var(--fg);flex:none}
 
     <ul class="bul rv" style="margin-top:24px">
       <li><span><b>Verified Multilingual Edge Cases:</b> Covers A–Z sorting, offline word saving with Syn/Ant, Gemini Flash Lite typo correction (<code>beautifull → Beautiful</code>, <code>mangoo → Mango</code>), Gemini Vision <code>0–1000</code> bounding boxes, letter tab switching, and offline <code>PageCheck</code> fallback (<code>503</code> → <code>Saved (1)</code>).</span></li>
-      <li><span><b>Production Artifacts Built:</b> Release Android APK compiled at <code>47.51 MB</code> (<code>app-release.apk</code>) and Flutter Web bundle compiled at <code>40.59 MB</code> (<code>build/web</code>), from which all 9 real UI screenshots above were captured.</span></li>
+      <li><span><b>Production Artifacts Built:</b> Compiled cross-platform Flutter mobile and web prototype builds, from which all 9 real UI screenshots above were captured.</span></li>
       <li><span><b>Offline-First &amp; Web-Safe Degradation:</b> <code>OcrService</code> safely bypasses ML Kit on Web (<code>kIsWeb</code>), <code>SharedPreferences</code> migrates <code>v1</code>/<code>v2</code> → <code>v3</code>, and <code>Supabase</code> REST upserts reconcile seamlessly whenever online.</span></li>
     </ul>
   </div>
@@ -1175,7 +1175,7 @@ figcaption .fn{color:var(--fg);flex:none}
       title:'Local Write → Upsert → Merge',
       desc:'Naya word pehle local SharedPreferences mein save hota hai, phir Supabase words table mein resolution=merge-duplicates ke saath upsert hota hai, aur remote entries case-insensitive merge hoti hain.',
       m1lbl:'Word AI',m1val:'Flash Lite',
-      m2lbl:'Page AI',m2val:'3.5 Flash',
+      m2lbl:'Page AI',m2val:'Gemini Flash',
       m3lbl:'DB Timeout',m3val:'12 Seconds'
     },
     offline:{

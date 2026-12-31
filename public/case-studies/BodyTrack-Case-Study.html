@@ -505,7 +505,7 @@ figcaption .fn{color:var(--fg);flex:none}
         <tr><td>Onboarding Cognitive Load</td><td>40-field intake forms</td><td>Long walls of text</td><td>Google 1-Tap + Photo-First + Step Counter</td></tr>
         <tr><td>Skin &amp; Hair Coaching</td><td>Not supported</td><td>Prescribes unsafe drugs</td><td>Dermatologist &amp; Trichologist Check + P0 Safety</td></tr>
         <tr><td>Scan Save Discipline</td><td>Auto-pollutes logs</td><td>Never persists to daily track</td><td>"Save to Today's Track?" vs Discard Gate</td></tr>
-        <tr><td>Accountability &amp; Speed</td><td>Passive push alerts (~3s)</td><td>3–6s waits, forgets meals</td><td>FLAG_INSISTENT Alarms + &lt;5ms MCQ Fast-Path</td></tr>
+        <tr><td>Accountability &amp; Speed</td><td>Passive push alerts (~3s)</td><td>3–6s waits, forgets meals</td><td>FLAG_INSISTENT Alarms + Local MCQ Fast-Path</td></tr>
       </tbody>
     </table>
 
@@ -638,7 +638,7 @@ figcaption .fn{color:var(--fg);flex:none}
   </div>
   <div class="col pad">
     <div class="prose rv">
-      <p>Early builds suffered from three UX fractures: 4-second delays from `120B` reasoning calls + serial Supabase awaits, mixed topics (chicken meal alarms interrupting Hair/Skin steps), and repeated schedule spam. BodyTrack solved all three with <b>Topic Isolation</b>, <b>Bold Question-Last layout</b>, and a <b>Hybrid Sub-ms Fast-Path</b>.</p>
+      <p>Early builds suffered from three UX fractures: 4-second delays from `120B` reasoning calls + serial Supabase awaits, mixed topics (chicken meal alarms interrupting Hair/Skin steps), and repeated schedule spam. BodyTrack solved all three with <b>Topic Isolation</b>, <b>Bold Question-Last layout</b>, and a <b>Hybrid Local MCQ Fast-Path</b>.</p>
     </div>
 
     <h3 class="h3">3-Stage Conversational Speed &amp; Clarity Engine</h3>
@@ -653,7 +653,7 @@ figcaption .fn{color:var(--fg);flex:none}
         <div class="lv"><i class="on" style="height:10px"></i><i class="on" style="height:18px"></i><i style="height:26px"></i></div>
         <b>Fast-Path Hybrid Replies</b>
         <span class="tm">Local MCQ · LLM Stream</span>
-        <p>Structured MCQ selections respond deterministically in <b>&lt;5 ms</b>; freeform Hinglish triggers speculative typing pre-fetch on <code>llama-3.1-8b-instant</code> with non-blocking DB sync.</p>
+        <p>Structured MCQ selections run via <b>deterministic local routing</b>; freeform Hinglish triggers speculative typing pre-fetch on <code>llama-3.1-8b-instant</code> with non-blocking DB sync.</p>
       </div>
       <div>
         <div class="lv"><i class="on" style="height:10px"></i><i class="on" style="height:18px"></i><i class="on" style="height:26px"></i></div>
@@ -682,7 +682,7 @@ figcaption .fn{color:var(--fg);flex:none}
               </div>
               <div class="chat-log" id="chatLog">
                 <div class="msg usr">Photos save &amp; analyze ho gayi<span class="ts">09:41 · Photo Hook</span></div>
-                <div class="msg bot"><b>Skin Specialist Review (Observed from photo):</b><br>• T-zone mild oiliness &amp; subtle UV tanning.<br>• <b>Dikkat:</b> Excess sebum + minimal sun barrier.<br>• <b>Question:</b> Photo ke alawa koi itching, acne trigger ya face wash use kar rahe ho?<div class="msg-act">PHOTO-FIRST HOOK · Lighting filler stripped · &lt;5ms</div><span class="ts">BodyTrack AI · Gemini Vision + Hinglish</span></div>
+                <div class="msg bot"><b>Skin Specialist Review (Observed from photo):</b><br>• T-zone mild oiliness &amp; subtle UV tanning.<br>• <b>Dikkat:</b> Excess sebum + minimal sun barrier.<br>• <b>Question:</b> Photo ke alawa koi itching, acne trigger ya face wash use kar rahe ho?<div class="msg-act">PHOTO-FIRST HOOK · Lighting filler stripped </div><span class="ts">BodyTrack AI · Gemini Vision + Hinglish</span></div>
               </div>
             </div>
             <div class="chat-prompts" style="margin-top:12px">
@@ -865,7 +865,7 @@ figcaption .fn{color:var(--fg);flex:none}
       <div class="mod"><div class="mhead"><span class="mid">M02 · METRICS</span></div><b>Biometric Pickers &amp; BMI</b><p>Interactive Gender, Age, Height (`cm`/`ft-in`), and Weight (`kg`/`lbs`) wheels powering TDEE math.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M03 · BASELINE</span></div><b>Multi-Angle Photo Track</b><p>3 required Body + 3 Face angles (Back optional) verified via Gemini Vision before cloud save.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M04 · FOOD AI</span></div><b>Bowl-Size Portion Gate</b><p>3-step verification checks real food + bowl/plate edges before computing 6 macros &amp; junk warnings.</p></div>
-      <div class="mod"><div class="mhead"><span class="mid">M05 · COACH</span></div><b>Hybrid Hinglish AI Coach</b><p>&lt;5ms deterministic MCQ fast-path + speculative pre-fetch on Groq <code>llama-3.1-8b-instant</code>.</p></div>
+      <div class="mod"><div class="mhead"><span class="mid">M05 · COACH</span></div><b>Hybrid Hinglish AI Coach</b><p>Deterministic local MCQ fast-path + speculative pre-fetch on Groq <code>llama-3.1-8b-instant</code>.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M06 · DERM</span></div><b>Skin Specialist Engine</b><p>Inspects sebum, acne/PIH, dark circles &amp; tanning—generating AM/PM non-Rx routine &amp; nutrition fixes.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M07 · HAIR</span></div><b>Trichology Hair Check</b><p>Analyzes hairline/crown density, scalp flaking &amp; shedding—linking Ferritin/D3, protein &amp; gentle wash.</p></div>
       <div class="mod"><div class="mhead"><span class="mid">M08 · DIET</span></div><b>Meal Timeline &amp; Swaps</b><p>Breakfast, Lunch, Dinner cards with overhead dish imagery, Serving Size, Ingredients &amp; Veg swaps.</p></div>
