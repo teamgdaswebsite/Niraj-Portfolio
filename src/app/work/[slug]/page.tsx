@@ -61,11 +61,11 @@ export default async function CaseStudyPage({
   const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
 
   const toc = [
-    { id: "problem", num: "01", label: "Problem" },
-    { id: "research", num: "02", label: "Research" },
-    { id: "decision", num: "03", label: "Decision" },
-    { id: "design", num: "04", label: "Design" },
-    { id: "result", num: "05", label: "Result" },
+    { id: "problem", label: "Problem" },
+    { id: "research", label: "Research" },
+    { id: "decision", label: "Decision" },
+    { id: "design", label: "Design" },
+    { id: "result", label: "Result" },
   ];
 
   return (
@@ -89,7 +89,7 @@ export default async function CaseStudyPage({
             href={`#${item.id}`}
             className="px-2 py-1 rounded text-[11px] font-mono text-[var(--soft)] hover:text-[var(--fg)] no-underline transition-colors"
           >
-            {item.num} {item.label}
+            {item.label}
           </a>
         ))}
       </aside>
@@ -114,7 +114,7 @@ export default async function CaseStudyPage({
               <div className="flex items-center gap-2">
                 <span className="pill">{project.statusLabel}</span>
                 <span className="pill tabular-nums">
-                  {project.index} / 0{PROJECTS.length}
+                  Case {project.index} of 0{PROJECTS.length}
                 </span>
               </div>
             </div>
@@ -171,11 +171,6 @@ export default async function CaseStudyPage({
                     <ArrowUpRight size={13} />
                   </a>
                 )}
-                {project.prototypePlaceholder && (
-                  <span className="tag font-mono text-[11px]">
-                    {project.prototypePlaceholder}
-                  </span>
-                )}
                 {project.tools.map((t) => (
                   <span key={t} className="tag self-center">
                     {t}
@@ -223,7 +218,7 @@ export default async function CaseStudyPage({
 
         <div className="spacer" />
 
-        {/* 01 · Problem */}
+        {/* Problem */}
         <section id="problem" className="band">
           <div className="col">
             <span className="reg-dot tl" />
@@ -231,7 +226,7 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>01 · Problem</h2>
+              <h2>Problem</h2>
               <span className="pill">USER &amp; CONTEXT</span>
             </div>
             <div className="pad">
@@ -244,7 +239,7 @@ export default async function CaseStudyPage({
 
         <div className="spacer" />
 
-        {/* 02 · Research */}
+        {/* Research */}
         <section id="research" className="band">
           <div className="col">
             <span className="reg-dot tl" />
@@ -252,7 +247,7 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>02 · Research</h2>
+              <h2>Research</h2>
               <span className="pill">METHOD &amp; FINDINGS</span>
             </div>
             <div className="pad space-y-5">
@@ -285,7 +280,7 @@ export default async function CaseStudyPage({
 
         <div className="spacer" />
 
-        {/* 03 · Decision */}
+        {/* Decision */}
         <section id="decision" className="band">
           <div className="col">
             <span className="reg-dot tl" />
@@ -293,7 +288,7 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>03 · Decision &amp; Trade-Offs</h2>
+              <h2>Decision &amp; Trade-Offs</h2>
               <span className="pill">IA + ARCHITECTURE</span>
             </div>
             <div className="pad space-y-5">
@@ -321,7 +316,7 @@ export default async function CaseStudyPage({
 
         <div className="spacer" />
 
-        {/* 04 · Design */}
+        {/* Design */}
         <section id="design" className="band">
           <div className="col">
             <span className="reg-dot tl" />
@@ -329,7 +324,7 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>04 · Design &amp; Interactive Screens</h2>
+              <h2>Design &amp; Interactive Screens</h2>
               <span className="pill">UI + DESIGN SYSTEM</span>
             </div>
             <div className="pad space-y-5">
@@ -373,7 +368,7 @@ export default async function CaseStudyPage({
 
         <div className="spacer" />
 
-        {/* 05 · Result */}
+        {/* Result */}
         <section id="result" className="band">
           <div className="col">
             <span className="reg-dot tl" />
@@ -381,7 +376,7 @@ export default async function CaseStudyPage({
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>05 · Result &amp; Scope</h2>
+              <h2>Result &amp; Scope</h2>
               <span className="pill pill-live">{project.statusLabel}</span>
             </div>
             <div className="pad space-y-5">
@@ -407,22 +402,23 @@ export default async function CaseStudyPage({
         <div className="spacer" />
 
         {/* Next Case Study Card */}
-        <section className="band">
+        <section className="band relative z-10">
           <div className="col">
             <Link
               href={`/work/${nextProject.slug}`}
-              className="pad flex items-center justify-between gap-4 hover:bg-[var(--hover)] transition-colors no-underline group"
+              className="pad w-full flex flex-wrap items-center justify-between gap-4 hover:bg-[var(--hover)] transition-colors no-underline group cursor-pointer relative z-10"
             >
               <div className="space-y-1">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--soft)]">
-                  Next case study ({nextProject.index} / 0{PROJECTS.length})
+                  Next case study (Case {nextProject.index} of 0{PROJECTS.length})
                 </span>
                 <h2 className="font-serif text-[32px] sm:text-[40px] font-normal text-[var(--fg)] group-hover:underline m-0">
                   {nextProject.title}
                 </h2>
               </div>
-              <span className="ibtn w-10 h-10 shrink-0">
-                <ArrowUpRight size={16} />
+              <span className="btn-bp shrink-0">
+                <span>Next Case Study</span>
+                <ArrowUpRight size={14} />
               </span>
             </Link>
           </div>

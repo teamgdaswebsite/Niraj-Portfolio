@@ -389,7 +389,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
     featured: true,
     behanceUrl:
       "https://www.behance.net/gallery/234416003/Hospital-Patient-Management-System-Tablet-Web-App",
-    prototypePlaceholder: "[FIGMA_PROTOTYPE_LINK]",
     publishedDate: "Sep 2025",
     tools: ["Figma", "Miro", "Notion", "Adobe Photoshop"],
     coverImage: "/behance/di-health/cover.webp",
@@ -407,15 +406,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Mapped end-to-end multi-role information architecture branching from a central dashboard into Doctor, Lab Technician, Pharmacy, and Receptionist workspaces—replacing nested prescription modals with a two-pane Dose 1 / Dose 2 slide-over drawer to reduce reload bottlenecks on clinic Wi-Fi.",
     wireframeBlocks: [
       {
-        label: "01 / Live Token Queue",
+        label: "Focus A · Live Token Queue",
         note: "Receptionist registration, live SMS token updates & color-coded status pills",
       },
       {
-        label: "02 / Clinical Visit Pad",
+        label: "Focus B · Clinical Visit Pad",
         note: "Two-pane vitals, complaints, allergies, systematic exam & Rx drawer",
       },
       {
-        label: "03 / Lab & Pharmacy Sync",
+        label: "Focus C · Lab & Pharmacy Sync",
         note: "Digital lab requests, report uploads & printable WhatsApp summaries",
       },
     ],
@@ -437,25 +436,25 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Conducted a 7-week UX engagement anchored by 7 structured hospital interview tracks across patients, receptionists, doctors, and lab technicians—synthesizing four illustrative personas: Neha (Patient), Anita (Receptionist), Dr. Sharma (Doctor), and Ravi (Lab Technician).",
     processSteps: [
       {
-        number: "01",
+        number: "Step 1",
         title: "Empathize (1W)",
         detail:
           "Ran 7 structured stakeholder interviews with patients, receptionists, doctors, and lab staff to identify queue and paperwork bottlenecks.",
       },
       {
-        number: "02",
+        number: "Step 2",
         title: "Define (2W)",
         detail:
           "Created 4 illustrative personas, end-to-end role flows, and a unified departmental IA tree.",
       },
       {
-        number: "03",
+        number: "Step 3",
         title: "Ideate (1W)",
         detail:
           "Sketched rapid tablet wireframes balancing dense prescription fields with single-screen tablet scanability.",
       },
       {
-        number: "04",
+        number: "Step 4",
         title: "Prototype (3W)",
         detail:
           "Delivered a clinical Royal Blue & Nunito Sans UI system across 20+ tablet and portal screens.",
@@ -539,7 +538,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
     kind: "ux",
     behanceUrl:
       "https://www.behance.net/gallery/231067435/Hotel-Booking-UIUX-Case-Study",
-    prototypePlaceholder: "[FIGMA_PROTOTYPE_LINK]",
     publishedDate: "Jul 2025",
     tools: ["Figma", "Miro", "Adobe Photoshop", "Adobe Illustrator", "ChatGPT"],
     coverImage: "/behance/hourly-rooms/hero.webp",
@@ -557,15 +555,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Evaluated 4 competitors (Brevistay, Bag2Bag, MiStay, and OYO Hourly) across 9 booking & trust criteria—then redesigned search, city shortcuts, inline 3h/6h/9h/12h rate chips, and tabbed hotel detail screens in dark-mode wireframes.",
     wireframeBlocks: [
       {
-        label: "01 / Upfront Slot Chips",
+        label: "Focus A · Upfront Slot Chips",
         note: "Inline 3h / 6h / 9h / 12h pricing directly on listing cards",
       },
       {
-        label: "02 / Smart Stays Filter",
+        label: "Focus B · Smart Stays Filter",
         note: "Bottom sheet with Date, Check-in Time, Hourly Rate & Couple/Single toggle",
       },
       {
-        label: "03 / Tabbed Trust Detail",
+        label: "Focus C · Tabbed Trust Detail",
         note: "Overview, Amenities, Nearby Landmarks, Reviews & Local-ID clarity",
       },
     ],
@@ -587,25 +585,25 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Executed a 5-week redesign sprint (Research, Define, Ideate & Design, and Heuristic Walkthrough) combining competitive benchmarking across 4 hospitality apps, informal traveler check-in feedback, and two illustrative personas: Aisha Khan (25, Student) and Rohit Sharma (32, Sales Executive).",
     processSteps: [
       {
-        number: "01",
+        number: "Step 1",
         title: "Audit & Benchmark (1W)",
         detail:
           "Audited legacy screens alongside a 4-app, 9-criteria benchmark comparing Brevistay, Bag2Bag, MiStay, and OYO Hourly.",
       },
       {
-        number: "02",
+        number: "Step 2",
         title: "Define (1W)",
         detail:
           "Synthesized core trust and privacy blockers around surprise checkout fees and couple/local-ID clarity.",
       },
       {
-        number: "03",
+        number: "Step 3",
         title: "Ideate & Design (2W)",
         detail:
           "Created Poppins typography hierarchy, primary #FF0001 accents, Smart Stays sheet, and 3-step checkout.",
       },
       {
-        number: "04",
+        number: "Step 4",
         title: "Prototype Check (1W)",
         detail:
           "Reviewed slot clarity, badge legibility, and one-tap rebooking flows against heuristic checklists.",
@@ -677,7 +675,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
     kind: "ux",
     behanceUrl:
       "https://www.behance.net/gallery/231629263/Donation-Ambulance-App-UIUX-case-Study",
-    prototypePlaceholder: "[FIGMA_PROTOTYPE_LINK]",
     publishedDate: "Aug 2025",
     tools: ["Figma", "Miro", "ChatGPT", "Notion"],
     coverImage: "/behance/umeed-foundation/hero.webp",
@@ -695,15 +692,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Split the information architecture cleanly at the splash screen into two dedicated journeys—a green Funding Flow (Medical / Financial / Education) and a red SOS Ambulance Flow—explored across 50+ mobile wireframes.",
     wireframeBlocks: [
       {
-        label: "01 / Dual-CTA Splash",
+        label: "Focus A · Dual-CTA Splash",
         note: "Immediate fork between Donate CTA & high-urgency red SOS Ambulance",
       },
       {
-        label: "02 / Live Map Dispatch",
+        label: "Focus B · Live Map Dispatch",
         note: "OTP + pickup/drop search, live ETA card & one-tap Call Driver",
       },
       {
-        label: "03 / Transparent Giving",
+        label: "Focus C · Transparent Giving",
         note: "Campaign progress bars, countdowns, quick amount sheet & contributor recognition",
       },
     ],
@@ -725,25 +722,25 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Executed a focused 3-week freelance design sprint using competitor audits, stakeholder alignment, and heuristic checks across emergency response and charity fundraising apps to map 50+ wireframes and 8 trust mechanics.",
     processSteps: [
       {
-        number: "01",
+        number: "Step 1",
         title: "Define",
         detail:
           "Scoped the dual urgency-and-empathy IA challenge for SOS dispatch and child welfare fundraising.",
       },
       {
-        number: "02",
+        number: "Step 2",
         title: "Audit & IA",
         detail:
           "Reviewed competitor emergency and donation apps to identify donor transparency blockers and SOS tap overhead.",
       },
       {
-        number: "03",
+        number: "Step 3",
         title: "Wireframe",
         detail:
           "Explored 50+ mobile wireframes separating zero-friction ambulance booking from campaign browsing.",
       },
       {
-        number: "04",
+        number: "Step 4",
         title: "Prototype",
         detail:
           "Designed high-contrast dark surfaces (#0D0D0D), green donation CTAs (#00D600), and red SOS triggers.",
@@ -815,7 +812,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
     kind: "ux",
     behanceUrl:
       "https://www.behance.net/gallery/231911641/Hospital-App-UI-Case-Study",
-    prototypePlaceholder: "[FIGMA_PROTOTYPE_LINK]",
     publishedDate: "Aug 2025",
     tools: ["Figma", "Miro"],
     coverImage: "/behance/jivdani-hospital/hero.webp",
@@ -833,15 +829,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Structured 8 core patient-first modules—Doctor Profiles, Online Appointment, Patient Stories, FAQ, Health Articles, Health Packages & Pricing, Services & Departments, and Medical Records—paired with companion mobile app screens.",
     wireframeBlocks: [
       {
-        label: "01 / Instant Doctor Search",
+        label: "Focus A · Instant Doctor Search",
         note: "Hero doctor search bar + diagnostic test & department discovery",
       },
       {
-        label: "02 / Specialist & Packages",
+        label: "Focus B · Specialist & Packages",
         note: "Filterable specialist carousel & transparent ₹1,799 checkup breakdown",
       },
       {
-        label: "03 / 24×7 Emergency & App",
+        label: "Focus C · 24×7 Emergency & App",
         note: "Homepage SOS access & companion patient mobile app preview",
       },
     ],
@@ -856,31 +852,31 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Grounded layout priorities through heuristic hospital website reviews and three illustrative adult patient personas spanning seniors, busy working professionals, and family care coordinators—replacing dense medical jargon with scannable modules.",
     processSteps: [
       {
-        number: "01",
+        number: "Step 1",
         title: "Empathize",
         detail:
           "Identified readability, fee-transparency, and urgent SOS access barriers across senior and working-adult patient journeys.",
       },
       {
-        number: "02",
+        number: "Step 2",
         title: "Define",
         detail:
           "Scoped 8 essential patient care modules targeting a sub-2-minute appointment request flow.",
       },
       {
-        number: "03",
+        number: "Step 3",
         title: "Ideate",
         detail:
           "Mapped hero specialist search, transparent checkup pricing, and WhatsApp consult triggers into low-fidelity structures.",
       },
       {
-        number: "04",
+        number: "Step 4",
         title: "Design",
         detail:
           "Crafted an airy white and violet (#7B4BFF) responsive web interface plus 4 companion patient mobile app screens.",
       },
       {
-        number: "05",
+        number: "Step 5",
         title: "Review & Refine",
         detail:
           "Refined specialist fee visibility, expandable diagnostic checkup cards, and emergency CTA contrast via design QA.",
@@ -959,15 +955,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Designed 13 care modules around a Person-First hierarchy: 5-second Home Dashboard with Pending Today checklist, CareSphere AI button, role views, and mandatory Human-in-the-Loop confirmation before saving AI-parsed doses.",
     wireframeBlocks: [
       {
-        label: "01 / 5-Second Home",
+        label: "Focus A · 5-Second Home",
         note: "Pending Today checklist, 1-tap Taken/Done & CareSphere AI access",
       },
       {
-        label: "02 / CareChat + Voice",
+        label: "Focus B · CareChat + Voice",
         note: "Hinglish/English conversational AI, daily briefings & confirmation cards",
       },
       {
-        label: "03 / 13 Care Modules",
+        label: "Focus C · 13 Care Modules",
         note: "AI Rx & Diet scanner, OS alarms, Cycle tracking, Vault & PDF export",
       },
     ],
@@ -989,25 +985,25 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Benchmarked existing consumer medication and period trackers, mapped person-centric vs. feature-silo workflows, and tested prototype builds in informal family usability sessions observed via Microsoft Clarity and Hotjar heatmaps.",
     processSteps: [
       {
-        number: "01",
+        number: "Step 1",
         title: "Research",
         detail:
           "Reviewed WHO (2003) chronic adherence context and audited fragmented family reminder tools.",
       },
       {
-        number: "02",
+        number: "Step 2",
         title: "Person-First IA",
         detail:
           "Unified 13 modules around each family profile with separate caregiver and viewer permissions.",
       },
       {
-        number: "03",
+        number: "Step 3",
         title: "AI Safety Gate",
         detail:
           "Built Gemini Vision Rx/Diet scanning with mandatory human review before creating schedules.",
       },
       {
-        number: "04",
+        number: "Step 4",
         title: "Heatmap Review",
         detail:
           "Observed informal family & friend test sessions via Microsoft Clarity & Hotjar to simplify CTAs and AI confirmation states.",
@@ -1091,15 +1087,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Structured around daily routine checklists, 4-angle progress check-ins, bowl-size Indian meal photo scanning across 6 macros, and isolated Hinglish chat threads.",
     wireframeBlocks: [
       {
-        label: "01 / 4-Angle Check-In",
+        label: "Focus A · 4-Angle Check-In",
         note: "Guided camera overlays for consistent progress comparisons",
       },
       {
-        label: "02 / 6-Macro Meal Scan",
+        label: "Focus B · 6-Macro Meal Scan",
         note: "Bowl-size Indian meal estimation across protein, carbs, fat & fiber",
       },
       {
-        label: "03 / Hinglish Coach",
+        label: "Focus C · Hinglish Coach",
         note: "Fast MCQ quick-replies + topic-isolated coaching threads",
       },
     ],
@@ -1108,25 +1104,25 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Grounded the wellness problem using published WHO / Lancet Global Health physical-inactivity context (2024) and Indian dietary pattern studies, then prototyped the end-to-end UX in Flutter & Figma.",
     processSteps: [
       {
-        number: "01",
+        number: "Step 1",
         title: "Context & Audit",
         detail:
           "Reviewed fragmented fitness/diet apps and Indian meal estimation friction (katori/bowl portions vs. gram weighing).",
       },
       {
-        number: "02",
+        number: "Step 2",
         title: "Onboarding MCQ",
         detail:
           "Replaced slow multi-screen forms with conversational Hinglish MCQ quick-reply flows.",
       },
       {
-        number: "03",
+        number: "Step 3",
         title: "Safety Guardrails",
         detail:
           "Added explicit non-medical wellness boundaries and red-flag escalation prompts inside coaching flows.",
       },
       {
-        number: "04",
+        number: "Step 4",
         title: "Prototype UI",
         detail:
           "Crafted a calm monochrome dark dashboard uniting workouts, meal logging, and routine reminders.",
@@ -1188,15 +1184,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Combined a seeded A–Z offline-capable vocabulary list with Camera/Gallery Page Check OCR and inline word-level Galat -> Sahi feedback cards.",
     wireframeBlocks: [
       {
-        label: "01 / A–Z Bilingual",
+        label: "Focus A · A–Z Bilingual",
         note: "Offline-first starter deck + custom saved word cards",
       },
       {
-        label: "02 / Handwriting OCR",
+        label: "Focus B · Handwriting OCR",
         note: "On-device Google ML Kit Latin OCR paired with Gemini Vision review",
       },
       {
-        label: "03 / Galat -> Sahi",
+        label: "Focus C · Galat -> Sahi",
         note: "Numbered page highlights synced with inline grammar fix cards",
       },
     ],
@@ -1205,25 +1201,25 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Analyzed friction for Hindi-medium learners switching between basic dictionary apps and unguided AI chatbots, then designed and built an offline-resilient study workflow.",
     processSteps: [
       {
-        number: "01",
+        number: "Step 1",
         title: "Define Workflow",
         detail:
           "Mapped two connected loops: rapid bilingual word lookup and handwritten sentence checking.",
       },
       {
-        number: "02",
+        number: "Step 2",
         title: "Offline Resilience",
         detail:
           "Designed local SharedPreferences storage and fallback states when mobile connectivity drops.",
       },
       {
-        number: "03",
+        number: "Step 3",
         title: "Visual Diff UI",
         detail:
           "Created warm paper-inspired Galat -> Sahi correction cards instead of dense text paragraphs.",
       },
       {
-        number: "04",
+        number: "Step 4",
         title: "Interactive Spec",
         detail:
           "Built a working Flutter prototype and interactive walkthrough documenting all AI & offline states.",

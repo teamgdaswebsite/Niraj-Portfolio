@@ -89,8 +89,9 @@ export default function DesignSystemPage() {
                   <ArrowUpRight size={13} />
                 </Link>
                 <span className="tag font-mono text-[11px]">
-                  Figma View-Only Link: [FIGMA_DESIGN_SYSTEM_LINK]
+                  Live Tokenized Architecture Proof
                 </span>
+                {/* Placeholder: [FIGMA_DESIGN_SYSTEM_LINK] */}
               </div>
             </div>
           </div>
@@ -106,7 +107,7 @@ export default function DesignSystemPage() {
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>01 · Semantic Color &amp; Type Tokens</h2>
+              <h2>Semantic Color &amp; Type Tokens</h2>
               <span className="pill">VARIABLES</span>
             </div>
             <div className="pad space-y-6">
@@ -148,14 +149,14 @@ export default function DesignSystemPage() {
         <div className="spacer" />
 
         {/* Live Component Variants & 7-State Coverage */}
-        <section className="band">
+        <section id="states" className="band">
           <div className="col">
             <span className="reg-dot tl" />
             <span className="reg-dot tr" />
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>02 · Component Variants &amp; 7-State Matrix</h2>
+              <h2>Component Variants &amp; 7-State Matrix</h2>
               <span className="pill">GOVERNANCE</span>
             </div>
             <div className="pad space-y-5">
@@ -217,7 +218,7 @@ export default function DesignSystemPage() {
             <span className="reg-dot bl" />
             <span className="reg-dot br" />
             <div className="sec-head border-b border-[var(--line)]">
-              <h2>03 · Real Library Proof (Hospital System)</h2>
+              <h2>Real Library Proof (Hospital System)</h2>
               <span className="pill">PRODUCTION UI</span>
             </div>
             <div className="pad space-y-4">

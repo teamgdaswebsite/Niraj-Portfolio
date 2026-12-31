@@ -11,75 +11,22 @@ interface SegmentedKpiProps {
 }
 
 export function SegmentedKpiBar({
-  percent,
   value,
   label,
   kind = "Target",
 }: SegmentedKpiProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
-
-  const bars = 18;
-  const fade = 3;
-  const clamped = Math.max(0, Math.min(100, percent));
-  const activeCount = Math.round((clamped / 100) * bars);
-
   return (
-    <div
-      ref={ref}
-      className="bp-card p-4 flex flex-col justify-between gap-4"
-    >
-      {/* Actual metric & classification FIRST — never lead with 0% */}
+    <div className="bp-card p-4 flex flex-col justify-between gap-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="pill">{kind}</span>
+      </div>
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="pill">{kind}</span>
-          <span className="font-mono text-[10px] text-[var(--soft)]">
-            {clamped}% scale
-          </span>
-        </div>
-        <p className="font-serif text-[34px] leading-none text-[var(--fg)] tabular-nums m-0 pt-1">
+        <p className="font-serif text-[36px] leading-none text-[var(--fg)] tabular-nums m-0">
           {value}
         </p>
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.04em] text-[var(--soft)] m-0">
+        <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--muted)] m-0">
           {label}
         </p>
-      </div>
-
-      <div className="flex gap-[4px] h-[36px]" aria-hidden="true">
-        {Array.from({ length: bars }).map((_, idx) => {
-          const filled = idx < activeCount;
-          const fromTip = activeCount - 1 - idx;
-          const opacity =
-            filled && fromTip < fade
-              ? 0.35 + 0.65 * ((fromTip + 1) / (fade + 1))
-              : 1;
-
-          return (
-            <div
-              key={idx}
-              className="flex-1 relative rounded-[3px] bg-[var(--chip)] border border-[var(--line)]/50 overflow-hidden"
-            >
-              {filled && (
-                <motion.div
-                  initial={{ scaleY: 0 }}
-                  animate={inView ? { scaleY: 1 } : { scaleY: 0 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 260,
-                    damping: 22,
-                    delay: idx * 0.04,
-                  }}
-                  style={{
-                    opacity,
-                    transformOrigin: "bottom",
-                    backgroundColor: "var(--green)",
-                  }}
-                  className="absolute inset-0 rounded-[2px]"
-                />
-              )}
-            </div>
-          );
-        })}
       </div>
     </div>
   );
