@@ -188,10 +188,32 @@ export default function CommandPalette() {
         id: "act-resume",
         group: "Actions",
         title: "Download Resume PDF",
-        subtitle: "1-Page Product Designer CV",
+        subtitle: "AI Product Designer — 1-Page CV",
         action: () => {
           setOpen(false);
           window.open(NIRAJ.resumeUrl, "_blank");
+        },
+      },
+      {
+        id: "act-design-system",
+        group: "Sections",
+        title: "Open Design System Proof",
+        subtitle: "100+ tokens, components & 7-state matrix",
+        action: () => {
+          setOpen(false);
+          sfx.play("open");
+          router.push("/design-system");
+        },
+      },
+      {
+        id: "act-dribbble",
+        group: "Links",
+        title: "Dribbble Portfolio",
+        subtitle: "dribbble.com/withraaj",
+        action: () => {
+          setOpen(false);
+          sfx.play("open");
+          window.open(NIRAJ.dribbble, "_blank");
         },
       },
       {
@@ -227,9 +249,9 @@ export default function CommandPalette() {
 
   const railLinks = [
     { id: "about", label: "About", icon: Layers },
-    { id: "work", label: "Projects", icon: BookOpen },
+    { id: "work", label: "Case Studies", icon: BookOpen },
     { id: "writing", label: "Writing", icon: FileDown },
-    { id: "tools", label: "Systems", icon: Activity },
+    { id: "tools", label: "Design System", icon: Activity },
     { id: "contact", label: "Contact", icon: Mail },
   ];
 

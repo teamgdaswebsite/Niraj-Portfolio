@@ -7,9 +7,15 @@ interface SegmentedKpiProps {
   percent: number;
   value: string;
   label: string;
+  kind?: "Achieved" | "Target" | "Projected" | "Sample Data" | "Deliverable";
 }
 
-export function SegmentedKpiBar({ percent, value, label }: SegmentedKpiProps) {
+export function SegmentedKpiBar({
+  percent,
+  value,
+  label,
+  kind = "Target",
+}: SegmentedKpiProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
 
@@ -23,7 +29,23 @@ export function SegmentedKpiBar({ percent, value, label }: SegmentedKpiProps) {
       ref={ref}
       className="bp-card p-4 flex flex-col justify-between gap-4"
     >
-      <div className="flex gap-[4px] h-[52px]">
+      {/* Actual metric & classification FIRST — never lead with 0% */}
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="pill">{kind}</span>
+          <span className="font-mono text-[10px] text-[var(--soft)]">
+            {clamped}% scale
+          </span>
+        </div>
+        <p className="font-serif text-[34px] leading-none text-[var(--fg)] tabular-nums m-0 pt-1">
+          {value}
+        </p>
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.04em] text-[var(--soft)] m-0">
+          {label}
+        </p>
+      </div>
+
+      <div className="flex gap-[4px] h-[36px]" aria-hidden="true">
         {Array.from({ length: bars }).map((_, idx) => {
           const filled = idx < activeCount;
           const fromTip = activeCount - 1 - idx;
@@ -59,19 +81,6 @@ export function SegmentedKpiBar({ percent, value, label }: SegmentedKpiProps) {
           );
         })}
       </div>
-
-      <div className="space-y-1">
-        <div className="flex items-center justify-between font-mono text-[10px] text-[var(--soft)]">
-          <span>0%</span>
-          <span>Benchmark: {clamped}%</span>
-        </div>
-        <p className="font-serif text-[36px] leading-none text-[var(--fg)] tabular-nums m-0 pt-1">
-          {value}
-        </p>
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.04em] text-[var(--soft)] m-0">
-          {label}
-        </p>
-      </div>
     </div>
   );
 }
@@ -79,6 +88,9 @@ export function SegmentedKpiBar({ percent, value, label }: SegmentedKpiProps) {
 interface TrendChartProps {
   title: string;
   subtitle: string;
+  status: "Achieved" | "Target" | "Projected" | "Sample Data";
+  period: string;
+  sampleSize: string;
   data: number[];
   labels: string[];
   baseline: number;
@@ -102,6 +114,9 @@ function interpolateSmooth(values: number[], count: number): number[] {
 export function ScrubbableTrendChart({
   title,
   subtitle,
+  status,
+  period,
+  sampleSize,
   data,
   labels,
   baseline,
@@ -130,11 +145,17 @@ export function ScrubbableTrendChart({
   return (
     <div ref={ref} className="bp-card p-5 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h3 className="font-serif text-[22px] font-normal text-[var(--fg)] m-0">
-            {title}
-          </h3>
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-serif text-[22px] font-normal text-[var(--fg)] m-0">
+              {title}
+            </h3>
+            <span className="pill pill-amber">{status}</span>
+          </div>
           <p className="text-[12.5px] text-[var(--muted)] m-0">{subtitle}</p>
+          <p className="font-mono text-[10.5px] text-[var(--soft)] m-0">
+            Period: {period} · Sample: {sampleSize} · Unit: {unit}
+          </p>
         </div>
         <span className="pill">HOVER TO SCRUB</span>
       </div>
@@ -142,11 +163,14 @@ export function ScrubbableTrendChart({
       <div className="space-y-2">
         <div className="flex items-center justify-between font-mono text-[10px] text-[var(--soft)]">
           <span>
+            Baseline: {baseline}
+            {unit}
+          </span>
+          <span>
             Range: {Math.round(minVal)}
             {unit} – {Math.round(maxVal)}
             {unit}
           </span>
-          <span>Baseline: {baseline}{unit}</span>
         </div>
         <div
           onPointerMove={onMove}
@@ -194,12 +218,12 @@ export function ScrubbableTrendChart({
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[12px] font-mono text-[var(--muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono text-[var(--muted)]">
         <span>
-          Before: <strong className="text-[var(--fg)]">{beforeValue}</strong>
+          Start ({status}): <strong className="text-[var(--fg)]">{beforeValue}</strong>
         </span>
         <span>
-          After:{" "}
+          End ({status}):{" "}
           <strong style={{ color: "var(--green)" }}>{afterValue}</strong>
         </span>
       </div>

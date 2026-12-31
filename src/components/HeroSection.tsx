@@ -19,9 +19,9 @@ interface ChatMsg {
 }
 
 const QUICK_PROMPTS = [
-  { label: "Experience", q: "Summarize Niraj's 3.5+ years UI/UX experience." },
-  { label: "AI Apps", q: "Tell me about Niraj's Caregiver, BodyTrack & Litto AI apps." },
-  { label: "Availability & Contact", q: "What is Niraj's notice period, location & contact info?" },
+  { label: "Experience", q: "Summarize Niraj's 3.5+ years experience at ICEM Infonet & Acad Plaza." },
+  { label: "AI Apps", q: "Tell me about Niraj's Caregiver OS, BodyTrack & Litto AI prototypes." },
+  { label: "Availability & Contact", q: "Is Niraj an Immediate Joiner? What is his location & contact info?" },
 ];
 
 function GeminiSparkIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
@@ -176,9 +176,9 @@ export default function HeroSection() {
         ...prev,
         {
           role: "assistant",
-          content:
-            data?.reply ||
-            "Niraj is a Product Designer & AI Product Designer (3.5+ yrs, Bengaluru, Notice: ≤15 Days). Email: withraaj@gmail.com.",
+            content:
+              data?.reply ||
+              "Niraj Kumar is an AI Product Designer (3.5+ yrs, Bengaluru, Immediate Joiner). Email: withraaj@gmail.com.",
         },
       ]);
       sfx.play("place");
@@ -187,8 +187,8 @@ export default function HeroSection() {
         ...prev,
         {
           role: "assistant",
-          content:
-            "Niraj Kumar is a Product Designer & AI Product Designer (UI/UX & Design Systems) in Bengaluru (3.5+ yrs, Notice: ≤15 Days). Email: withraaj@gmail.com.",
+            content:
+              "Niraj Kumar is an AI Product Designer (3.5+ yrs, Bengaluru, Immediate Joiner). Email: withraaj@gmail.com.",
         },
       ]);
     } finally {

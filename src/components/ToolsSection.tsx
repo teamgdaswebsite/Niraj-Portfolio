@@ -27,7 +27,7 @@ export default function ToolsSection() {
         <span className="reg-dot br" />
 
         <div className="sec-head border-b border-[var(--line)] flex-wrap">
-          <h2>Live systems &amp; builds</h2>
+          <h2>Systems, Audits &amp; Design Proof</h2>
           <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--chip)] border border-[var(--line)]">
             {FILTERS.map((f) => {
               const active = filter === f;
@@ -118,8 +118,8 @@ export default function ToolsSection() {
               >
                 <span>
                   {showAll
-                    ? "Show fewer builds"
-                    : `Show all ${LIVE_TOOLS.length} live builds →`}
+                    ? "Show fewer items"
+                    : `Show all ${LIVE_TOOLS.length} systems & audits →`}
                 </span>
               </button>
             </div>
