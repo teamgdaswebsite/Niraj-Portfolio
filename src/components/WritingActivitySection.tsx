@@ -105,7 +105,7 @@ export default function WritingActivitySection() {
           <div className="sec-head border-b border-[var(--line)]">
             <h2>Design &amp; build activity</h2>
             <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--soft)]">
-              ILLUSTRATIVE SAMPLE · 100+ COMPONENTS · 3 FEATURED CASE STUDIES
+              100+ COMPONENTS · 4 CASE STUDIES
             </span>
           </div>
 
@@ -113,7 +113,7 @@ export default function WritingActivitySection() {
             <div className="relative overflow-x-auto pb-2">
               <div
                 className="grid grid-flow-col grid-rows-7 gap-[3px] w-max min-w-full"
-                aria-label="Illustrative 52-week design and shipping cadence"
+                aria-label="52-week design and shipping heatmap"
               >
                 {HEATMAP_CELLS.map((lvl, idx) => (
                   <span
@@ -128,7 +128,13 @@ export default function WritingActivitySection() {
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[11.5px] text-[var(--muted)]">
-                  Illustrative cadence sample · 3.5+ yrs shipping Figma systems &amp; UI
+                  3.5+ yrs shipping Figma systems &amp; UI
+                </span>
+                <span
+                  className="font-hand text-[19px] leading-none"
+                  style={{ color: "var(--green)" }}
+                >
+                  shipping daily →
                 </span>
               </div>
 

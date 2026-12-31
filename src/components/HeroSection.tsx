@@ -21,7 +21,7 @@ interface ChatMsg {
 const QUICK_PROMPTS = [
   { label: "Experience", q: "Summarize Niraj's 3.5+ years UI/UX experience." },
   { label: "AI Apps", q: "Tell me about Niraj's Caregiver, BodyTrack & Litto AI apps." },
-  { label: "Notice & Contact", q: "What is Niraj's notice period, location & contact info?" },
+  { label: "Availability & Contact", q: "Is Niraj an immediate joiner? What is his location & contact info?" },
 ];
 
 function GeminiSparkIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
@@ -184,7 +184,7 @@ export default function HeroSection() {
           role: "assistant",
           content:
             data?.reply ||
-            "Niraj is a Senior UI/UX & Product Designer (3.5+ yrs, Bengaluru, 15-day notice). Email: withraaj@gmail.com.",
+            "Niraj is an AI Product Designer, Vibe Coder & Senior UI/UX Designer (3.5+ yrs, Bengaluru, Immediate Joiner). Email: withraaj@gmail.com.",
         },
       ]);
       sfx.play("place");
@@ -194,7 +194,7 @@ export default function HeroSection() {
         {
           role: "assistant",
           content:
-            "Niraj Kumar is an AI Product Designer in Bengaluru (3.5+ yrs, Immediate Joiner). Email: withraaj@gmail.com.",
+            "Niraj Kumar is an AI Product Designer, Vibe Coder & Senior UI/UX Designer in Bengaluru (3.5+ yrs, Immediate Joiner). Email: withraaj@gmail.com.",
         },
       ]);
     } finally {
@@ -402,39 +402,48 @@ export default function HeroSection() {
           )}
         </div>
 
-        {/* Hero Profile Identity Block — with Right-Corner Resume, LinkedIn, GitHub [ADD] & Behance */}
-        <div className="pad flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div className="flex items-start gap-4">
+        {/* Hero Profile Identity Block — with Right-Corner Resume, LinkedIn & Behance Icon Actions */}
+        <div className="pad flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center gap-4">
             <img
               src={NIRAJ.avatar}
               alt={NIRAJ.name}
               className="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-[12px] object-cover border border-[var(--line)] shrink-0"
             />
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-serif text-[34px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
-                  {NIRAJ.name}
-                </h1>
-                <span className="pill pill-live">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)]" />
-                  Immediate Joiner
-                </span>
+            <div className="space-y-1">
+              <h1 className="font-serif text-[36px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
+                {NIRAJ.name}
+              </h1>
+              <div className="text-[13px] text-[var(--muted)] h-5 flex items-center">
+                {NIRAJ.roles[roleIdx]}
               </div>
-              <p className="text-[13.5px] leading-[1.55] text-[var(--fg)] font-medium max-w-[520px] m-0">
-                AI Product Designer — I design, vibe-code and ship live products. 3.5+ years, 10 live products, Figma design systems with 100+ components.
-              </p>
-              <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[var(--soft)]">
-                <MapPin size={11} className="opacity-70 shrink-0" />
-                <span>Bengaluru | Open to relocation, remote/hybrid and contract roles</span>
+              <div className="flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--soft)]">
+                <MapPin size={11} className="opacity-70" />
+                <span>{NIRAJ.city}</span>
                 <span>·</span>
-                <Clock size={11} className="opacity-70 shrink-0" />
+                <Clock size={11} className="opacity-70" />
                 <LiveIstClock />
               </div>
             </div>
           </div>
 
-          {/* Right Corner: LinkedIn, Dribbble, X, Behance (no contradictory resume download until 1-page PDF is provided) */}
-          <div className="flex items-center gap-2 self-start shrink-0">
+          {/* Right Corner: Resume, LinkedIn, Behance Icons with Hover Tooltip Labels */}
+          <div className="flex items-center gap-2 self-start sm:self-center">
+            <a
+              href={NIRAJ.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Resume PDF"
+              title="Resume PDF"
+              onClick={() => sfx.play("open")}
+              className="group relative w-9 h-9 rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)] hover:-translate-y-0.5 flex items-center justify-center transition-all no-underline"
+            >
+              <FileText size={16} />
+              <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
+                Resume
+              </span>
+            </a>
+
             <a
               href={NIRAJ.linkedin}
               target="_blank"
@@ -449,21 +458,6 @@ export default function HeroSection() {
               </svg>
               <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
                 LinkedIn
-              </span>
-            </a>
-
-            <a
-              href={NIRAJ.dribbble}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Dribbble"
-              title="Dribbble"
-              onClick={() => sfx.play("open")}
-              className="group relative w-9 h-9 rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)] hover:-translate-y-0.5 flex items-center justify-center transition-all no-underline font-mono text-[11px] font-semibold"
-            >
-              Dr
-              <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
-                Dribbble
               </span>
             </a>
 

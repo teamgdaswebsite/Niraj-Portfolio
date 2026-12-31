@@ -2,21 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nirajportfolio-three.vercel.app"),
-  title: "Niraj Kumar — AI Product Designer, Bengaluru",
+  title: "Niraj Kumar — Product Designer & UI/UX Systems",
   description:
-    "AI Product Designer — I design, vibe-code and ship live products. 3.5+ years, 10 live products, Figma design systems with 100+ components. Immediate Joiner in Bengaluru.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Niraj Kumar — AI Product Designer, Bengaluru",
-    description:
-      "AI Product Designer — 3.5+ years, 10 live products, Figma design systems with 100+ components. Immediate Joiner.",
-    url: "https://nirajportfolio-three.vercel.app",
-    siteName: "Niraj Kumar Portfolio",
-    type: "website",
-  },
+    "Portfolio of Niraj Kumar, Senior UI/UX & Product Designer in Bengaluru: interactive Gemini AI recruiter assistant, Figma design systems, UX case studies, live shipped websites, and contact.",
   icons: {
     icon: "/icon.svg",
   },

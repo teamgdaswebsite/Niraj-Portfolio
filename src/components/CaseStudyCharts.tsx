@@ -130,11 +130,9 @@ export function ScrubbableTrendChart({
           <h3 className="font-serif text-[22px] font-normal text-[var(--fg)] m-0">
             {title}
           </h3>
-          <p className="text-[12.5px] text-[var(--muted)] m-0">
-            {subtitle} · Unit: {unit || "%"} · Period: Design Sprint · n=Illustrative Target Model
-          </p>
+          <p className="text-[12.5px] text-[var(--muted)] m-0">{subtitle}</p>
         </div>
-        <span className="pill">PROJECTED · TARGET MODEL</span>
+        <span className="pill">HOVER TO SCRUB</span>
       </div>
 
       <div className="space-y-2">
