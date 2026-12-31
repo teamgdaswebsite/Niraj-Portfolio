@@ -1,140 +1,163 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PROJECTS, LIVE_PROJECTS } from "@/data/niraj";
+import { FEATURED_CASE_STUDIES, PROJECTS, LIVE_PROJECTS } from "@/data/niraj";
 import { sfx } from "@/lib/sound";
 
-const CASE_STUDY_SLUGS = [
+const ARCHIVE_SLUGS = [
+  "bodytrack-os",
+  "litto-dictionary",
   "di-health-hospital-system",
-  "umeed-foundation",
   "hourly-rooms",
+  "umeed-foundation",
   "jivdani-hospital",
 ] as const;
 
-const AI_APP_SLUGS = [
-  "caregiver-os",
-  "bodytrack-os",
-  "litto-dictionary",
-] as const;
-
-type ProjectTab = "case-study" | "ai-apps" | "live-project";
-
 export default function WorkSection() {
-  const [activeTab, setActiveTab] = useState<ProjectTab>("case-study");
+  const [showArchive, setShowArchive] = useState(false);
 
-  useEffect(() => {
-    const syncFromHash = () => {
-      if (window.location.hash === "#ai-apps") {
-        setActiveTab("ai-apps");
-        const el = document.getElementById("work");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }
-    };
-    syncFromHash();
-
-    const onSwitch = (e: Event) => {
-      const detail = (e as CustomEvent<ProjectTab>).detail;
-      if (
-        detail === "live-project" ||
-        detail === "case-study" ||
-        detail === "ai-apps"
-      ) {
-        setActiveTab(detail);
-      }
-    };
-    window.addEventListener("hashchange", syncFromHash);
-    window.addEventListener("switch-work-tab", onSwitch);
-    return () => {
-      window.removeEventListener("hashchange", syncFromHash);
-      window.removeEventListener("switch-work-tab", onSwitch);
-    };
-  }, []);
-
-  const caseStudies = CASE_STUDY_SLUGS.map((slug) =>
+  const archiveProjects = ARCHIVE_SLUGS.map((slug) =>
     PROJECTS.find((p) => p.slug === slug)
   ).filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
-
-  const aiApps = AI_APP_SLUGS.map((slug) =>
-    PROJECTS.find((p) => p.slug === slug)
-  ).filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
-
-  const activeCaseList = activeTab === "ai-apps" ? aiApps : caseStudies;
-  const featuredCase = activeCaseList[0];
-  const restCases = activeCaseList.slice(1);
 
   return (
-    <section id="work" className="band">
-      <div id="ai-apps" className="sr-only" aria-hidden="true" />
-      <div className="col">
-        <span className="reg-dot tl" />
-        <span className="reg-dot tr" />
-        <span className="reg-dot bl" />
-        <span className="reg-dot br" />
+    <>
+      {/* 1. CASE STUDIES FIRST (Caregiver OS, GudTree, ApexChief) */}
+      <section id="work" className="band">
+        <div className="col">
+          <span className="reg-dot tl" />
+          <span className="reg-dot tr" />
+          <span className="reg-dot bl" />
+          <span className="reg-dot br" />
 
-        <div className="sec-head border-b border-[var(--line)] flex-wrap">
-          <h2>Projects</h2>
+          <div className="sec-head border-b border-[var(--line)] flex-wrap gap-2">
+            <div>
+              <h2>Case Studies</h2>
+              <span className="font-mono text-[10.5px] text-[var(--soft)]">
+                Problem · Research · Decision · Design · Result
+              </span>
+            </div>
 
-          <div
-            role="tablist"
-            aria-label="Project categories"
-            className="flex items-center gap-1 p-1 rounded-lg bg-[var(--chip)] border border-[var(--line)]"
-          >
             <button
               type="button"
-              role="tab"
-              aria-selected={activeTab === "case-study"}
               onClick={() => {
-                setActiveTab("case-study");
+                setShowArchive((v) => !v);
                 sfx.play("tap");
               }}
-              className={`px-[11px] py-[5px] rounded-[6px] text-[12px] cursor-pointer transition-colors whitespace-nowrap ${
-                activeTab === "case-study"
-                  ? "font-semibold bg-[var(--fg)] text-[var(--bg)]"
-                  : "font-medium text-[var(--muted)] hover:text-[var(--fg)] bg-transparent"
-              }`}
+              className="px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--chip)] text-[11.5px] font-mono text-[var(--muted)] hover:text-[var(--fg)] cursor-pointer transition-colors"
             >
-              Case Study
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "ai-apps"}
-              onClick={() => {
-                setActiveTab("ai-apps");
-                sfx.play("tap");
-              }}
-              className={`px-[11px] py-[5px] rounded-[6px] text-[12px] cursor-pointer transition-colors whitespace-nowrap ${
-                activeTab === "ai-apps"
-                  ? "font-semibold bg-[var(--fg)] text-[var(--bg)]"
-                  : "font-medium text-[var(--muted)] hover:text-[var(--fg)] bg-transparent"
-              }`}
-            >
-              AI Apps
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "live-project"}
-              onClick={() => {
-                setActiveTab("live-project");
-                sfx.play("tap");
-              }}
-              className={`px-[11px] py-[5px] rounded-[6px] text-[12px] cursor-pointer transition-colors whitespace-nowrap ${
-                activeTab === "live-project"
-                  ? "font-semibold bg-[var(--fg)] text-[var(--bg)]"
-                  : "font-medium text-[var(--muted)] hover:text-[var(--fg)] bg-transparent"
-              }`}
-            >
-              Live Project
+              {showArchive ? "Hide UX & AI Archive" : "More UX & AI Archive (6)"}
             </button>
           </div>
-        </div>
 
-        <div className="pad space-y-4">
-          {activeTab === "live-project" ? (
-            /* 10 Live Projects in exact order (symmetric 2-column grid matching existing card size & blueprint theme) */
+          <div className="pad space-y-4">
+            <div className="grid grid-cols-1 gap-4">
+              {FEATURED_CASE_STUDIES.map((cs) => (
+                <Link
+                  key={cs.slug}
+                  href={`/work/${cs.slug}`}
+                  onClick={() => sfx.play("open")}
+                  className="bp-card overflow-hidden grid grid-cols-1 sm:grid-cols-[240px_1fr] no-underline group"
+                >
+                  <div className="relative h-[190px] sm:h-full bg-[var(--canvas)] border-b sm:border-b-0 sm:border-r border-[var(--line)] overflow-hidden">
+                    <img
+                      src={cs.coverImage}
+                      alt={cs.title}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+
+                  <div className="p-5 flex flex-col justify-between gap-3">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="pill">{cs.category}</span>
+                        <span className="font-mono text-[11px] text-[var(--soft)]">
+                          Case Study {cs.index}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-serif text-[26px] leading-[1.15] font-normal text-[var(--fg)] m-0">
+                          {cs.title}
+                        </h3>
+                        <ArrowUpRight
+                          size={16}
+                          className="text-[var(--soft)] group-hover:text-[var(--fg)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+                        />
+                      </div>
+
+                      <p className="text-[13px] leading-[1.6] text-[var(--muted)] m-0">
+                        {cs.problem}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap gap-1.5">
+                        {cs.tools.slice(0, 3).map((t) => (
+                          <span key={t} className="tag">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="font-mono text-[11px] text-[var(--fg)] group-hover:underline">
+                        Read case study →
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {showArchive && (
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {archiveProjects.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/work/${item.slug}`}
+                    onClick={() => sfx.play("open")}
+                    className="bp-card p-4 flex flex-col justify-between gap-2.5 no-underline group"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="pill">{item.badge}</span>
+                      <ArrowUpRight
+                        size={14}
+                        className="text-[var(--soft)] group-hover:text-[var(--fg)]"
+                      />
+                    </div>
+                    <h4 className="text-[15px] font-semibold text-[var(--fg)] m-0">
+                      {item.cardTitle || item.title}
+                    </h4>
+                    <p className="text-[12.5px] leading-[1.55] text-[var(--muted)] m-0 line-clamp-2">
+                      {item.summary}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <div className="spacer" />
+
+      {/* 2. LIVE PROJECTS SECOND (exact 10-project order, Gaya Ji Pind Sewa last) */}
+      <section id="live-projects" className="band">
+        <div className="col">
+          <span className="reg-dot tl" />
+          <span className="reg-dot tr" />
+          <span className="reg-dot bl" />
+          <span className="reg-dot br" />
+
+          <div className="sec-head border-b border-[var(--line)] flex-wrap">
+            <h2>Live Projects</h2>
+            <span className="font-mono text-[11px] text-[var(--soft)]">
+              10 Live Shipped Products
+            </span>
+          </div>
+
+          <div className="pad">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {LIVE_PROJECTS.map((item) => (
                 <div
@@ -150,32 +173,45 @@ export default function WorkSection() {
                   >
                     <img
                       src={item.screenshot}
-                      alt={`${item.name} live website preview`}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                      alt={item.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
                     />
                   </a>
 
-                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="pill pill-live">
                           <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)]" />
-                          LIVE
+                          {item.badge}
                         </span>
-                        <span className="pill">{item.category}</span>
+                        <span className="font-mono text-[10px] text-[var(--soft)]">
+                          {item.category}
+                        </span>
                       </div>
 
-                      <h3 className="text-[16px] font-semibold tracking-[0.005em] text-[var(--fg)] m-0">
-                        {item.name}
-                      </h3>
+                      <div className="flex items-center justify-between gap-2 pt-0.5">
+                        <h3 className="text-[15.5px] font-semibold tracking-[0.005em] text-[var(--fg)] m-0">
+                          {item.name}
+                        </h3>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => sfx.play("open")}
+                          aria-label={`Open ${item.name}`}
+                          className="text-[var(--soft)] hover:text-[var(--fg)] transition-colors shrink-0"
+                        >
+                          <ArrowUpRight size={14} />
+                        </a>
+                      </div>
 
-                      <p className="text-[13px] leading-[1.6] text-[var(--muted)] m-0">
+                      <p className="text-[12.5px] leading-[1.55] text-[var(--muted)] m-0">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--line)]">
+                    <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between gap-2">
                       <span className="font-mono text-[10.5px] text-[var(--soft)]">
                         {item.caption}
                       </span>
@@ -184,170 +220,18 @@ export default function WorkSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => sfx.play("open")}
-                        className="btn-bp no-underline !px-3 !py-1.5 !text-[11.5px]"
+                        className="font-mono text-[11px] text-[var(--fg)] hover:underline no-underline"
                       >
-                        <span>Visit Live Site</span>
-                        <ArrowUpRight size={12} />
+                        Visit live →
                       </a>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-          ) : (
-            <>
-              {/* Featured Card (Case Study or AI Apps) */}
-              {featuredCase && (
-                <Link
-                  href={`/work/${featuredCase.slug}`}
-                  onClick={() => sfx.play("open")}
-                  className="bp-card overflow-hidden grid grid-cols-1 md:grid-cols-[1.05fr_1.15fr] no-underline group"
-                >
-                  <div className="relative h-[200px] md:h-[250px] bg-[var(--canvas)] border-b md:border-b-0 md:border-r border-[var(--line)] overflow-hidden p-3 flex items-center justify-center">
-                    <img
-                      src={featuredCase.coverImage}
-                      alt={featuredCase.cardTitle ?? featuredCase.title}
-                      className={
-                        featuredCase.interactiveUrl
-                          ? "h-full w-auto max-w-full object-contain rounded-xl border border-[var(--line)] shadow-sm group-hover:scale-[1.03] transition-transform duration-500"
-                          : "w-full h-full object-cover object-top rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
-                      }
-                    />
-                  </div>
-
-                  <div className="p-5 flex flex-col justify-between gap-4">
-                    <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="pill pill-amber">FEATURED</span>
-                        <span className="pill">{featuredCase.category}</span>
-                        <span className="pill tabular-nums">{featuredCase.year}</span>
-                      </div>
-
-                      <div className="flex items-start justify-between gap-2 pt-1">
-                        <h3 className="text-[18px] font-semibold tracking-[0.005em] text-[var(--fg)] m-0">
-                          {featuredCase.cardTitle ?? featuredCase.title}
-                        </h3>
-                        <ArrowUpRight
-                          size={15}
-                          className="text-[var(--soft)] group-hover:text-[var(--fg)] shrink-0 mt-1"
-                        />
-                      </div>
-
-                      <p className="text-[13px] leading-[1.6] text-[var(--muted)] m-0">
-                        {featuredCase.summary}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--line)]">
-                      {featuredCase.kpis.slice(0, 2).map((k) => (
-                        <span key={k.label} className="tag tabular-nums">
-                          {k.value} {k.label.toLowerCase()}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </Link>
-              )}
-
-              {/* Remaining Cards + Behance Archive (on Case Study tab) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {restCases.map((proj) => (
-                  <Link
-                    key={proj.slug}
-                    href={`/work/${proj.slug}`}
-                    onClick={() => sfx.play("open")}
-                    className="bp-card overflow-hidden flex flex-col justify-between no-underline group"
-                  >
-                    <div
-                      className={`relative h-[180px] bg-[var(--canvas)] border-b border-[var(--line)] overflow-hidden ${
-                        proj.interactiveUrl ? "p-3 flex items-center justify-center" : ""
-                      }`}
-                    >
-                      <img
-                        src={proj.coverImage}
-                        alt={proj.cardTitle ?? proj.title}
-                        loading="lazy"
-                        className={
-                          proj.interactiveUrl
-                            ? "h-full w-auto max-w-full object-contain rounded-lg border border-[var(--line)] shadow-sm group-hover:scale-[1.04] transition-transform duration-500"
-                            : `w-full h-full object-cover ${
-                                proj.coverPosition ?? "object-center"
-                              } group-hover:scale-[1.04] transition-transform duration-500`
-                        }
-                      />
-                    </div>
-
-                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                      <div className="space-y-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="pill">{proj.category}</span>
-                          <span className="pill tabular-nums">{proj.year}</span>
-                        </div>
-
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-[16px] font-semibold tracking-[0.005em] text-[var(--fg)] m-0">
-                            {proj.cardTitle ?? proj.title}
-                          </h3>
-                          <ArrowUpRight
-                            size={14}
-                            className="text-[var(--soft)] group-hover:text-[var(--fg)] shrink-0 mt-0.5"
-                          />
-                        </div>
-
-                        <p className="text-[13px] leading-[1.6] text-[var(--muted)] m-0">
-                          {proj.summary}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--line)]">
-                        {proj.tools.slice(0, 3).map((t) => (
-                          <span key={t} className="tag">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-
-                {activeTab === "case-study" && (
-                  <a
-                    href="https://www.behance.net/nirajkumar430"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => sfx.play("open")}
-                    className="bp-card sm:col-span-2 p-5 flex flex-col justify-between gap-4 no-underline group"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="pill pill-amber">ARCHIVE</span>
-                        <span className="pill">BEHANCE</span>
-                      </div>
-                      <div className="flex items-center justify-between gap-2 pt-2">
-                        <h3 className="font-serif text-[26px] font-normal leading-tight text-[var(--fg)] m-0">
-                          Full Behance Case Study Archive
-                        </h3>
-                        <ArrowUpRight
-                          size={16}
-                          className="text-[var(--soft)] group-hover:text-[var(--fg)] shrink-0"
-                        />
-                      </div>
-                      <p className="text-[13px] leading-[1.6] text-[var(--muted)] m-0">
-                        Explore complete multi-slide UI/UX decks, wireframes, design
-                        systems, and visual explorations on Behance.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--line)]">
-                      <span className="tag">4 Full Case Studies</span>
-                      <span className="tag">Figma Systems</span>
-                    </div>
-                  </a>
-                )}
-              </div>
-            </>
-          )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

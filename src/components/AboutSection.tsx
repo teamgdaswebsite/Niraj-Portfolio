@@ -1,10 +1,11 @@
-import { MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, Briefcase } from "lucide-react";
+import { EXPERIENCE, SKILLS } from "@/data/niraj";
 
 const HIGHLIGHTS = [
+  { label: "Role", value: "AI Product Designer" },
   { label: "Experience", value: "3.5+ Years" },
-  { label: "Shipped", value: "10 Live · 5 Case Studies" },
-  { label: "Background", value: "MCA & BCA · Figma" },
-  { label: "Availability", value: "15 Days Notice" },
+  { label: "Shipped", value: "10 Live · 100+ Components" },
+  { label: "Availability", value: "Immediate Joiner" },
 ];
 
 export default function AboutSection() {
@@ -16,14 +17,14 @@ export default function AboutSection() {
         <span className="reg-dot bl" />
         <span className="reg-dot br" />
 
-        <div className="sec-head border-b border-[var(--line)]">
+        <div className="sec-head border-b border-[var(--line)] flex-wrap">
           <h2>About</h2>
-          <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[var(--soft)]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[var(--soft)]">
             <MapPin size={11} />
-            <span>Bengaluru</span>
+            <span>Bengaluru | Open to relocation, remote/hybrid and contract roles</span>
             <span>·</span>
             <Clock size={11} />
-            <span>Open to Full-Time &amp; Remote</span>
+            <span>Immediate Joiner</span>
           </span>
         </div>
 
@@ -32,24 +33,24 @@ export default function AboutSection() {
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                I&apos;m <strong className="font-semibold text-[var(--fg)]">Niraj Kumar</strong>, a Senior UI/UX &amp; Product Designer with{" "}
-                <strong className="font-semibold text-[var(--fg)]">3.5+ years</strong> of experience designing web, tablet, and mobile products across healthcare, travel, and digital businesses.
+                I&apos;m <strong className="font-semibold text-[var(--fg)]">Niraj Kumar</strong>, an{" "}
+                <strong className="font-semibold text-[var(--fg)]">AI Product Designer</strong> with{" "}
+                <strong className="font-semibold text-[var(--fg)]">3.5+ years</strong> of experience designing, vibe-coding, and shipping live web and mobile products.
               </span>
             </li>
 
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                I turn complex user problems into clean, easy-to-use flows — handling research, wireframes,{" "}
-                <strong className="font-semibold text-[var(--fg)]">100+ component Figma design systems</strong>, and final production handoffs.
+                I turn complex product problems into clear flows — handling UX research, wireframes, interactive prototyping,{" "}
+                <strong className="font-semibold text-[var(--fg)]">Figma design systems with 100+ components</strong>, and developer handoff.
               </span>
             </li>
 
             <li className="flex items-start gap-3">
               <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--soft)] shrink-0" />
               <span>
-                With a Computer Science background (<strong className="font-semibold text-[var(--fg)]">MCA &amp; BCA</strong>), I work closely with developers and have designed and shipped{" "}
-                <strong className="font-semibold text-[var(--fg)]">10 live websites</strong> and <strong className="font-semibold text-[var(--fg)]">5 detailed UX case studies</strong>.
+                Across <strong className="font-semibold text-[var(--fg)]">10 live products</strong> and structured case studies, I partner closely with product and engineering teams to take ideas from discovery to shipped releases.
               </span>
             </li>
           </ul>
@@ -66,6 +67,47 @@ export default function AboutSection() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Work History (exact resume dates & companies) */}
+          <div className="space-y-2.5 pt-2">
+            <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider text-[var(--soft)]">
+              <Briefcase size={11} />
+              <span>Work History</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {EXPERIENCE.map((exp) => (
+                <div
+                  key={`${exp.company}-${exp.period}`}
+                  className="bp-card p-3.5 space-y-1"
+                >
+                  <div className="text-[13.5px] font-semibold text-[var(--fg)]">
+                    {exp.role}
+                  </div>
+                  <div className="text-[12.5px] text-[var(--muted)]">
+                    {exp.company}
+                    {exp.location ? `, ${exp.location}` : ""}
+                  </div>
+                  <div className="font-mono text-[11px] text-[var(--soft)]">
+                    {exp.period}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Core Skills aligned to Product Designer JDs */}
+          <div id="skills" className="space-y-2.5 pt-1">
+            <div className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--soft)]">
+              Core Skills
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {SKILLS.map((skill) => (
+                <span key={skill} className="tag">
+                  {skill}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>

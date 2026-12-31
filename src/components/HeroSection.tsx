@@ -194,7 +194,7 @@ export default function HeroSection() {
         {
           role: "assistant",
           content:
-            "Niraj Kumar is a Senior UI/UX & Product Designer in Bengaluru (3.5+ yrs, 15-day notice). Email: withraaj@gmail.com.",
+            "Niraj Kumar is an AI Product Designer in Bengaluru (3.5+ yrs, Immediate Joiner). Email: withraaj@gmail.com.",
         },
       ]);
     } finally {
@@ -402,45 +402,51 @@ export default function HeroSection() {
           )}
         </div>
 
-        {/* Hero Profile Identity Block — with Right-Corner Resume, LinkedIn & Behance Icon Actions */}
-        <div className="pad flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-center gap-4">
+        {/* Hero Profile Identity Block — with Right-Corner Resume, LinkedIn, GitHub [ADD] & Behance */}
+        <div className="pad flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="flex items-start gap-4">
             <img
               src={NIRAJ.avatar}
               alt={NIRAJ.name}
               className="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-[12px] object-cover border border-[var(--line)] shrink-0"
             />
-            <div className="space-y-1">
-              <h1 className="font-serif text-[36px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
-                {NIRAJ.name}
-              </h1>
-              <div className="text-[13px] text-[var(--muted)] h-5 flex items-center">
-                {NIRAJ.roles[roleIdx]}
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-serif text-[34px] sm:text-[40px] font-normal leading-none tracking-[-0.01em] text-[var(--fg)] m-0">
+                  {NIRAJ.name}
+                </h1>
+                <span className="pill pill-live">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--green)]" />
+                  Immediate Joiner
+                </span>
               </div>
-              <div className="flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--soft)]">
-                <MapPin size={11} className="opacity-70" />
-                <span>{NIRAJ.city}</span>
+              <p className="text-[13.5px] leading-[1.55] text-[var(--fg)] font-medium max-w-[520px] m-0">
+                AI Product Designer — I design, vibe-code and ship live products. 3.5+ years, 10 live products, Figma design systems with 100+ components.
+              </p>
+              <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-[var(--soft)]">
+                <MapPin size={11} className="opacity-70 shrink-0" />
+                <span>Bengaluru | Open to relocation, remote/hybrid and contract roles</span>
                 <span>·</span>
-                <Clock size={11} className="opacity-70" />
+                <Clock size={11} className="opacity-70 shrink-0" />
                 <LiveIstClock />
               </div>
             </div>
           </div>
 
-          {/* Right Corner: Resume, LinkedIn, Behance Icons with Hover Tooltip Labels */}
-          <div className="flex items-center gap-2 self-start sm:self-center">
+          {/* Right Corner: Resume, LinkedIn, GitHub [ADD], Behance (last) */}
+          <div className="flex items-center gap-2 self-start shrink-0">
             <a
               href={NIRAJ.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Resume PDF"
-              title="Resume PDF"
+              aria-label="Download Resume"
+              title="Download Resume"
               onClick={() => sfx.play("open")}
               className="group relative w-9 h-9 rounded-[10px] border border-[var(--line)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)] hover:-translate-y-0.5 flex items-center justify-center transition-all no-underline"
             >
               <FileText size={16} />
               <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
-                Resume
+                Download Resume
               </span>
             </a>
 
@@ -459,6 +465,16 @@ export default function HeroSection() {
               <span className="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-[var(--fg)] text-[var(--bg)] font-mono text-[10px] font-medium shadow-md">
                 LinkedIn
               </span>
+            </a>
+
+            <a
+              href="#contact"
+              aria-label="[ADD: GitHub link]"
+              title="[ADD: GitHub link]"
+              onClick={() => sfx.play("tap")}
+              className="group relative h-9 px-2.5 rounded-[10px] border border-dashed border-[var(--line)] bg-[var(--card)] text-[var(--soft)] hover:text-[var(--fg)] hover:border-[var(--fg)] flex items-center justify-center font-mono text-[10px] transition-all no-underline whitespace-nowrap"
+            >
+              [ADD: GitHub link]
             </a>
 
             <a

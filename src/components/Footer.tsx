@@ -380,14 +380,26 @@ export default function Footer() {
           <span className="reg-dot bl" />
           <span className="reg-dot br" />
 
-          <div className="sec-head border-b border-[var(--line)] flex-wrap">
-            <h2>Contact</h2>
-            <div className="flex items-center gap-2">
+          <div className="sec-head border-b border-[var(--line)] flex-wrap gap-3">
+            <div className="space-y-0.5">
+              <h2>Contact</h2>
+              <div className="font-mono text-[11px] text-[var(--soft)]">
+                Bengaluru | Open to relocation, remote/hybrid and contract roles · Immediate Joiner
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
               <a
                 href={`mailto:${NIRAJ.email}`}
                 className="font-mono text-[12.5px] text-[var(--fg)] hover:underline no-underline"
               >
                 {NIRAJ.email}
+              </a>
+              <span className="text-[var(--soft)]">·</span>
+              <a
+                href={`tel:${NIRAJ.phone}`}
+                className="font-mono text-[12.5px] text-[var(--fg)] hover:underline no-underline"
+              >
+                {NIRAJ.phone}
               </a>
               <button
                 type="button"
@@ -402,15 +414,25 @@ export default function Footer() {
                   <Copy size={12} />
                 )}
               </button>
+              <a
+                href={NIRAJ.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => sfx.play("open")}
+                className="btn-bp btn-bp-accent no-underline text-[12px]"
+              >
+                <span>Download Resume</span>
+                <ArrowUpRight size={12} />
+              </a>
             </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-[var(--line)] border-b border-[var(--line)]">
             {[
+              { label: "Portfolio", href: "/", icon: "↗", ext: false },
               { label: "LinkedIn", href: NIRAJ.linkedin, icon: "↗", ext: true },
+              { label: "[ADD: GitHub link]", href: "#contact", icon: "·", ext: false },
               { label: "Behance", href: NIRAJ.behance, icon: "↗", ext: true },
-              { label: "X / Twitter", href: NIRAJ.twitter, icon: "↗", ext: true },
-              { label: "Résumé", href: NIRAJ.resumeUrl, icon: "↓", ext: true },
             ].map((item) => (
               <a
                 key={item.label}
@@ -421,20 +443,14 @@ export default function Footer() {
                 className="px-5 py-5 flex items-center justify-between text-[13px] font-medium text-[var(--fg)] hover:bg-[var(--hover)] transition-colors no-underline"
               >
                 <span>{item.label}</span>
-                {item.icon === "↗" ? (
-                  <ArrowUpRight size={14} className="text-[var(--soft)]" />
-                ) : (
-                  <span className="font-mono text-[12px] text-[var(--soft)]">
-                    ↓
-                  </span>
-                )}
+                <ArrowUpRight size={14} className="text-[var(--soft)]" />
               </a>
             ))}
           </div>
 
           {/* Colophon */}
           <div className="px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono text-[var(--soft)]">
-            <span>Designed &amp; built for {NIRAJ.name}</span>
+            <span>{NIRAJ.name} · AI Product Designer</span>
             <span>{NIRAJ.copyright}</span>
             <span>
               {NIRAJ.city} · {istTime}

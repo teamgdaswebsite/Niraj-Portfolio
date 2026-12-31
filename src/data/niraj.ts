@@ -91,30 +91,321 @@ export const NIRAJ = {
   timeZone: "Asia/Kolkata",
   avatar: "/images/niraj-avatar.jpg",
   roles: [
-    "Senior UI/UX Designer",
-    "Product Designer",
-    "Design Systems Architect",
+    "AI Product Designer",
   ],
-  eyebrow: "Design, craft, ship.",
+  eyebrow:
+    "AI Product Designer — I design, vibe-code and ship live products. 3.5+ years, 10 live products, Figma design systems with 100+ components.",
   email: "withraaj@gmail.com",
   phone: "+91-9113326023",
   linkedin: "https://www.linkedin.com/in/niiraj",
   behance: "https://www.behance.net/nirajkumar430",
   twitter: "https://x.com/Im_Niiraz",
-  github: "https://github.com",
+  github: "",
   resumeUrl: "/Niraj_Kumar_Resume.pdf",
-  copyright: "© 2026 · +91-9113326023 · Available (15d notice)",
+  copyright: "© 2026 · +91-9113326023 · Immediate Joiner",
 } as const;
 
-export const CREDENTIALS: Record<string, CredentialItem> = {
-  accessibility: {
-    key: "accessibility",
-    label: "WCAG 2.1 AA Accessibility",
-    issuer: "Coursera · Accessibility & Inclusive Design",
-    year: "2024",
-    detail: "Certified in color-contrast systems, keyboard-first flows, screen-reader semantics, and inclusive clinical interfaces.",
-    verifyUrl: "https://www.linkedin.com/in/niiraj",
+export const EXPERIENCE = [
+  {
+    role: "Senior UI/UX Designer",
+    company: "ICEM Infonet Pvt. Ltd.",
+    location: "Bengaluru",
+    period: "Jun 2023 – Sep 2026",
   },
+  {
+    role: "UI/UX Design Intern",
+    company: "Acad Plaza",
+    location: "",
+    period: "Mar 2022 – Aug 2022",
+  },
+] as const;
+
+export const SKILLS = [
+  "Figma (Auto Layout, Variables, Components, Dev Mode)",
+  "UX Research",
+  "Wireframing",
+  "Interactive Prototyping",
+  "Usability Testing",
+  "Interaction Design",
+  "Information Architecture",
+  "Design Systems",
+  "Responsive Design",
+  "A/B Testing",
+  "Stakeholder Presentation",
+  "Developer Handoff",
+  "Agile Collaboration",
+  "Vibe Coding with AI Tools",
+  "GitHub",
+] as const;
+
+export interface StructuredCaseStudy {
+  slug: "caregiver-os" | "gudtree" | "apexchief";
+  index: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  role: string;
+  tools: string[];
+  coverImage: string;
+  liveUrl?: string;
+  interactiveHtmlUrl?: string;
+  prototypeUrl?: string;
+  prototypePlaceholder?: string;
+  problem: string;
+  research: {
+    method: string;
+    findings: string[];
+    placeholderNote?: string;
+  };
+  decision: {
+    summary: string;
+    tradeoffs: { title: string; rationale: string }[];
+  };
+  design: {
+    wireframeToFinal: {
+      wireframeTitle: string;
+      wireframeNotes: string[];
+      finalTitle: string;
+      finalImage: string;
+      finalCaption: string;
+    };
+    screens: { src: string; alt: string; title: string; caption: string }[];
+  };
+  result: {
+    summary: string;
+    proofItems: string[];
+  };
+}
+
+export const FEATURED_CASE_STUDIES: StructuredCaseStudy[] = [
+  {
+    slug: "caregiver-os",
+    index: "01",
+    title: "Caregiver OS",
+    subtitle: "AI Family Care & Medication Management App",
+    category: "AI HEALTHCARE PRODUCT",
+    role: "AI Product Designer",
+    tools: ["Figma", "Auto Layout", "Variables", "Vibe Coding with AI Tools", "GitHub"],
+    coverImage: "/case-studies/caregiver-cover.png",
+    interactiveHtmlUrl: "/case-studies/Caregiver_UX_Case_Study.html",
+    prototypePlaceholder: "[ADD: Figma prototype link]",
+    problem:
+      "Family caregivers managing elderly parents deal with handwritten prescriptions, multiple patients on one phone, and missed doses because passive reminder apps mix schedules and fail to warn before tablets run out.",
+    research: {
+      method:
+        "Audited existing Indian medicine-reminder apps, mapped caregiver daily routines around doctor prescriptions, and observed how families track morning/night doses, meal timings, and medical reports across multiple dependents.",
+      findings: [
+        "Handwritten prescriptions contain brand names and abbreviations that family members struggle to enter manually.",
+        "Single-list reminder apps create cross-patient confusion when one phone tracks both parents.",
+        "Generic push notifications get dismissed without Taken/Snooze confirmation or remaining tablet stock tracking.",
+      ],
+      placeholderNote: "[ADD: research numbers]",
+    },
+    decision: {
+      summary:
+        "Chose a patient-scoped Home Queue with a mandatory Human-in-the-Loop Rx Review gate instead of auto-scheduling raw AI OCR output.",
+      tradeoffs: [
+        {
+          title: "Human review before alarm creation",
+          rationale:
+            "Auto-creating alarms straight from OCR risks wrong dosage times; adding a review sheet catches mistakes before any alarm fires.",
+        },
+        {
+          title: "Pending-first Home Queue with Taken / Snooze",
+          rationale:
+            "Surfacing due medicines at the top instead of burying them inside a calendar reduces missed doses during busy mornings.",
+        },
+        {
+          title: "Patient context switcher at top of Home",
+          rationale:
+            "Scoping the entire Home feed, Vault, and monthly health summary to one selected patient avoids cross-patient taps.",
+        },
+      ],
+    },
+    design: {
+      wireframeToFinal: {
+        wireframeTitle: "Wireframe: Flat Reminder List → Scoped Queue",
+        wireframeNotes: [
+          "Early wireframe tested a chronological timeline of all family members together, which caused visual clutter.",
+          "Moved to a top patient switcher + urgent Pending Today cards with explicit Taken / Snooze actions and stock counters.",
+          "Separated prescription scanning into a dedicated Review stage before writing to the daily schedule.",
+        ],
+        finalTitle: "Final UI: Patient-Scoped Caregiver Home",
+        finalImage: "/case-studies/caregiver-home.jpg",
+        finalCaption:
+          "Top patient switcher isolates Mom/Dad context; overdue banner, Taken/Snooze actions, and low-stock indicators stay visible above the fold.",
+      },
+      screens: [
+        {
+          src: "/case-studies/caregiver-rx.jpg",
+          alt: "Caregiver OS Prescription Scanning and Review",
+          title: "Prescription Scanning & Verification",
+          caption:
+            "Prescription capture routes extracted medicines into an editable review list with dosage, meal timing, and low-stock baseline.",
+        },
+        {
+          src: "/case-studies/caregiver-screen-2.jpeg",
+          alt: "Caregiver OS Daily Briefing and Monthly Health Summary",
+          title: "Daily Briefing & Low-Stock Warnings",
+          caption:
+            "Morning summary highlights due doses, low-stock refill warnings, reports vault access, and monthly health summary.",
+        },
+      ],
+    },
+    result: {
+      summary:
+        "Shipped Caregiver OS as a working product with medicine alarms (Taken/Snooze), low-stock warnings, prescription scanning, reports vault, and monthly health summary.",
+      proofItems: [
+        "Medicine alarms with Taken and Snooze actions",
+        "Low-stock warnings before medicines run out",
+        "Prescription scanning with verification flow",
+        "Reports vault and monthly health summary",
+      ],
+    },
+  },
+  {
+    slug: "gudtree",
+    index: "02",
+    title: "GudTree",
+    subtitle: "Clean-Eating & Healthy Snacking Label-Audit Platform for India",
+    category: "CONSUMER HEALTH & CONTENT",
+    role: "AI Product Designer",
+    tools: ["Figma", "Information Architecture", "Responsive Design", "Vibe Coding with AI Tools"],
+    coverImage: "/projects/gudtree.png",
+    liveUrl: "https://www.gudtree.in/",
+    problem:
+      "Indian shoppers looking for clean packaged snacks struggle with misleading front-of-pack claims and dense ingredient tables, making it hard to tell truly clean products from heavily processed alternatives.",
+    research: {
+      method:
+        "Reviewed packaged food label patterns across Indian grocery categories, compared how ingredient breakdowns are presented on nutrition blogs, and structured reader journeys from quick verdict scanning to deep ingredient education.",
+      findings: [
+        "Readers want a clear verdict and ingredient callout before reading long-form nutrition breakdowns.",
+        "Category-first browsing (snacks, beverages, staples) helps repeat visitors compare everyday pantry items quickly.",
+        "Mobile readability of dense ingredient lists requires strict typographic hierarchy and scannable summary cards.",
+      ],
+      placeholderNote: "[ADD: research numbers]",
+    },
+    decision: {
+      summary:
+        "Structured GudTree as a fast editorial label-audit directory with scannable category filters rather than a heavy forum or e-commerce store.",
+      tradeoffs: [
+        {
+          title: "Audit cards over long-form walls of text",
+          rationale:
+            "Leading with clean-label verdicts and clear article cards lets users scan 170+ audits without fatigue.",
+        },
+        {
+          title: "Responsive editorial grid",
+          rationale:
+            "Designed mobile-first reading widths and clean category taxonomy so shoppers can check labels mid-aisle.",
+        },
+      ],
+    },
+    design: {
+      wireframeToFinal: {
+        wireframeTitle: "Wireframe: Category Taxonomy & Article Card Anatomy",
+        wireframeNotes: [
+          "Tested multi-column dense tables on mobile, which forced horizontal scrolling.",
+          "Simplified cards to Thumbnail + Category Tag + Clear Verdict Headline + Read Time.",
+          "Organized 170 articles into clean, predictable content hubs for rapid discovery.",
+        ],
+        finalTitle: "Final UI: GudTree Live Platform",
+        finalImage: "/projects/gudtree.png",
+        finalCaption:
+          "Live GudTree interface balancing calm editorial typography, clear category navigation, and scannable label-audit cards.",
+      },
+      screens: [
+        {
+          src: "/projects/gudtree.png",
+          alt: "GudTree Live Label-Audit Platform",
+          title: "Label-Audit Directory & Article System",
+          caption:
+            "Consistent card grammar and responsive layout supporting 170 published articles on clean eating and ingredient transparency.",
+        },
+      ],
+    },
+    result: {
+      summary:
+        "Designed, vibe-coded, and shipped GudTree live as a label-audit platform for India with 170 published articles.",
+      proofItems: [
+        "Live shipped product at gudtree.in",
+        "170 published articles structured into scannable label-audit categories",
+        "Part of 10 live shipped products and a 100+ component design system workflow",
+      ],
+    },
+  },
+  {
+    slug: "apexchief",
+    index: "03",
+    title: "ApexChief",
+    subtitle: "Business, Technology & Global News Platform",
+    category: "MEDIA & PUBLISHING",
+    role: "AI Product Designer",
+    tools: ["Figma", "Information Architecture", "Design Systems", "Responsive Design"],
+    coverImage: "/projects/apexchief.png",
+    liveUrl: "https://www.apexchief.com/",
+    problem:
+      "Busy founders and tech readers abandon news sites overloaded with popups, competing ad slots, and flat chronological feeds that hide high-signal business and technology stories.",
+    research: {
+      method:
+        "Benchmarked global business and tech publications for above-the-fold hierarchy, category navigation, and mobile article reading comfort.",
+      findings: [
+        "Clear visual separation between lead stories, trending briefs, and topic verticals prevents homepage overwhelm.",
+        "Predictable headline hierarchy and generous whitespace improve scan speed across desktop and mobile.",
+      ],
+      placeholderNote: "[ADD: research numbers]",
+    },
+    decision: {
+      summary:
+        "Built a modular editorial grid with strict card variants (Lead Hero, Compact Brief, Category Rail) instead of ad-heavy masonry layouts.",
+      tradeoffs: [
+        {
+          title: "Modular story hierarchy over uniform cards",
+          rationale:
+            "Giving the lead story clear visual weight anchors the reader's eye immediately while secondary briefs stay compact.",
+        },
+        {
+          title: "Tokenized typography scale",
+          rationale:
+            "Used consistent display and body tokens across desktop and mobile breakpoints for fast scanning.",
+        },
+      ],
+    },
+    design: {
+      wireframeToFinal: {
+        wireframeTitle: "Wireframe: Modular Editorial Grid",
+        wireframeNotes: [
+          "Early layouts gave equal visual weight to every article, making the homepage feel flat.",
+          "Introduced a 3-tier visual hierarchy: Lead Story, Category Rail, and Compact Feed.",
+        ],
+        finalTitle: "Final UI: ApexChief Live Platform",
+        finalImage: "/projects/apexchief.png",
+        finalCaption:
+          "Live ApexChief homepage organizing business, technology, and global news into a clean, readable editorial system.",
+      },
+      screens: [
+        {
+          src: "/projects/apexchief.png",
+          alt: "ApexChief Live News Platform",
+          title: "Editorial Hierarchy & Category Navigation",
+          caption:
+            "Responsive newsroom layout balancing lead story prominence with fast category switching.",
+        },
+      ],
+    },
+    result: {
+      summary:
+        "Designed, built, and shipped ApexChief live as a business, technology, and global news platform.",
+      proofItems: [
+        "Live shipped product at apexchief.com",
+        "Responsive editorial card system across desktop and mobile",
+        "Part of 10 live shipped products total",
+      ],
+    },
+  },
+];
+
+export const CREDENTIALS: Record<string, CredentialItem> = {
   research: {
     key: "research",
     label: "UX Research & Testing",
@@ -289,14 +580,14 @@ export const LIVE_TOOLS: LiveToolItem[] = [
     metrics: "48% → 93% Task Success",
   },
   {
-    id: "wcag-kit",
+    id: "handoff-kit",
     name: "7-State Handoff Checklist",
     status: "LIVE",
     category: "Systems",
     tag: "DESIGN OPS",
     summary: "Production Figma handoff protocol covering Ideal, Empty, Loading, Error, Offline, Partial & Long-Text Overflow states before dev sprint review.",
     href: "/work/jivdani-hospital",
-    metrics: "WCAG 2.1 AA · Zero Gaps",
+    metrics: "7 States · Zero Handoff Gaps",
   },
   {
     id: "umeed-flows",
