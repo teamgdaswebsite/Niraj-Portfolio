@@ -186,7 +186,7 @@ export const FEATURED_CASE_STUDIES: StructuredCaseStudy[] = [
     category: "AI HEALTHCARE PRODUCT",
     role: "AI Product Designer",
     tools: ["Figma", "Auto Layout", "Variables", "Vibe Coding with AI Tools", "GitHub"],
-    coverImage: "/case-studies/caregiver-cover.png",
+    coverImage: "/case-studies/caregiver-screen-1.jpeg",
     interactiveHtmlUrl: "/case-studies/Caregiver_UX_Case_Study.html",
     prototypePlaceholder: "[ADD: Figma prototype link]",
     problem:
@@ -231,20 +231,20 @@ export const FEATURED_CASE_STUDIES: StructuredCaseStudy[] = [
           "Separated prescription scanning into a dedicated Review stage before writing to the daily schedule.",
         ],
         finalTitle: "Final UI: Patient-Scoped Caregiver Home",
-        finalImage: "/case-studies/caregiver-home.jpg",
+        finalImage: "/case-studies/caregiver-screen-1.jpeg",
         finalCaption:
           "Top patient switcher isolates Mom/Dad context; overdue banner, Taken/Snooze actions, and low-stock indicators stay visible above the fold.",
       },
       screens: [
         {
-          src: "/case-studies/caregiver-rx.jpg",
+          src: "/case-studies/caregiver-screen-2.jpeg",
           alt: "Caregiver OS Prescription Scanning and Review",
           title: "Prescription Scanning & Verification",
           caption:
             "Prescription capture routes extracted medicines into an editable review list with dosage, meal timing, and low-stock baseline.",
         },
         {
-          src: "/case-studies/caregiver-screen-2.jpeg",
+          src: "/case-studies/caregiver-screen-3.jpeg",
           alt: "Caregiver OS Daily Briefing and Monthly Health Summary",
           title: "Daily Briefing & Low-Stock Warnings",
           caption:
